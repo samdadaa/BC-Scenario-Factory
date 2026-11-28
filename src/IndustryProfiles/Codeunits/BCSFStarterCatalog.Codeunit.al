@@ -81,6 +81,42 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedItemTemplates(Setup);
         SeedSalesTemplate(Setup);
         SeedWholesaleReference();
+        SeedDrugstoreReference();
+    end;
+
+    // Drugstore retail package (ECOMMERCE 1): own assortment with variants, retail partners, warehouse, 10 % returns.
+    local procedure SeedDrugstoreReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('ECOMMERCE');
+        for VariantNo := 1 to 4 do begin
+            Evaluate(Id, '{B55C4600-AB51-4046-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3: Mode := Mode::PostedMovements;
+                    4: Mode := Mode::FollowUpProcesses;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := DrugstoreMasterLbl;
+                    2: Scenario.Description := DrugstoreUnpostedLbl;
+                    3: Scenario.Description := DrugstorePostedLbl;
+                    4: Scenario.Description := DrugstoreFollowUpLbl;
+                end;
+                // Loading a test template never grants posting or payment approval.
+                Scenario.Modify(true);
+            end;
+        end;
     end;
 
     local procedure SeedWholesaleReference()
@@ -639,6 +675,20 @@ codeunit 90155 "BCSF Starter Catalog"
             Name := TechnicalBinsLbl;
             exit;
         end;
+        // Drugstore starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'ECOMMERCE') and (Scenario."Profile Version" = '1') then
+            for VariantNo := 1 to 4 do begin
+                Evaluate(Id, '{B55C4600-AB51-4046-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1: if Scenario.Description in [DrugstoreMasterLbl, 'Drogerie-Test: Stammdaten (klein)', 'Drugstore test: master data (small)'] then Name := DrugstoreMasterLbl;
+                        2: if Scenario.Description in [DrugstoreUnpostedLbl, 'Drogerie-Test: ungebuchte Belege (klein)', 'Drugstore test: unposted documents (small)'] then Name := DrugstoreUnpostedLbl;
+                        3: if Scenario.Description in [DrugstorePostedLbl, 'Drogerie-Test: gebuchte Belege mit Bestandsaufbau (klein)', 'Drugstore test: posted documents with stock build-up (small)'] then Name := DrugstorePostedLbl;
+                        4: if Scenario.Description in [DrugstoreFollowUpLbl, 'Drogerie-Test: Zahlungen, Ausgleich und Retouren (klein)', 'Drugstore test: payments, application and returns (small)'] then Name := DrugstoreFollowUpLbl;
+                    end;
+                    exit;
+                end;
+            end;
         for Industry := 1 to 8 do
             for VariantNo := 1 to 7 do begin
                 Id := GetStarterId(Industry, VariantNo);
@@ -764,6 +814,10 @@ codeunit 90155 "BCSF Starter Catalog"
         SalesSourceWholesaleLbl: Label 'Wholesale: 20 sales orders (select master-data source)';
         WholesaleReferenceLbl: Label 'Wholesale company';
         PostedWholesaleLbl: Label 'Wholesale - mixed posted documents';
+        DrugstoreMasterLbl: Label 'Drugstore test: master data (small)';
+        DrugstoreUnpostedLbl: Label 'Drugstore test: unposted documents (small)';
+        DrugstorePostedLbl: Label 'Drugstore test: posted documents with stock build-up (small)';
+        DrugstoreFollowUpLbl: Label 'Drugstore test: payments, application and returns (small)';
         PaidWholesaleLbl: Label 'Wholesale - payments and application';
         TechnicalItemsLbl: Label 'Technical Wholesale – Item Assortment';
         TechnicalBinsLbl: Label 'Technical Wholesale – Item Assortment with Bins';

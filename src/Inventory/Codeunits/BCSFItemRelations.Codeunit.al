@@ -21,6 +21,7 @@ codeunit 90479 "BCSF Item Relations"
     Setup: Codeunit "BCSF Item Setup";
     Contract: Codeunit "BCSF Contract JSON";
     Catalog: Codeunit "BCSF Item Catalog";
+    Drugstore: Codeunit "BCSF Drugstore Catalog";
     ParentId: Guid;
     Settings: JsonObject;
     German: Boolean;
@@ -34,20 +35,41 @@ codeunit 90479 "BCSF Item Relations"
     if LogicalKey = 1 then begin
       AddReference(Item, '', CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, 10), Setup.ResolveVendor(Context, 2), LogicalKey, 'SUPPLIER2', RunId, BatchId, ParentId, '<7D>');
       AddSKU(Item, CopyStr(Contract.GetCode(Settings, 'location'), 1, 10), RunId, BatchId, LogicalKey, ParentId);
-      if Setup.Quantity(Context, "BCSF Entity Type"::Customer) > 0 then
+      if (Setup.Quantity(Context, "BCSF Entity Type"::Customer) > 0) and not Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
         AddCustomerReference(Item, RunId, BatchId, ParentId);
     end;
+    if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
+      CreateDrugstoreVariants(Item, German, RunId, BatchId, LogicalKey, ParentId)
+    else
     if ((LogicalKey - 1) mod 8) = 2 then begin
       AddVariant(Item, 'ROT', Catalog.Choose(German, 'Hebel rot', 'Red lever'), RunId, BatchId, LogicalKey, ParentId);
       AddVariant(Item, 'BLAU', Catalog.Choose(German, 'Hebel blau', 'Blue lever'), RunId, BatchId, LogicalKey, ParentId);
-      AddBarcode(Item, 'ROT', 1, RunId, BatchId, LogicalKey, ParentId);
-      AddBarcode(Item, 'BLAU', 2, RunId, BatchId, LogicalKey, ParentId);
+      AddBarcode(Item, 'ROT', 1, RunId, BatchId, LogicalKey, ParentId, '20');
+      AddBarcode(Item, 'BLAU', 2, RunId, BatchId, LogicalKey, ParentId, '20');
       AddReference(Item, 'ROT', Item."Base Unit of Measure", Setup.PrimaryVendor(Context, LogicalKey), LogicalKey, 'VARIANT-REF', RunId, BatchId, ParentId, '<3D>');
     end;
     if LogicalKey = 2 then
       AddSubstitution(Item, RunId, BatchId, ParentId);
     if Catalog.UsesBins(Contract.GetText(Context, 'profileCode')) and (LogicalKey in [1, 3]) then
       AddBin(Item, CopyStr(Contract.GetCode(Settings, 'location'), 1, 10), RunId, BatchId, LogicalKey, ParentId);
+  end;
+
+  local procedure CreateDrugstoreVariants(Item: Record Item; German: Boolean; RunId: Guid; BatchId: Guid; LogicalKey: Integer; ParentId: Guid)
+  var
+    Drugstore: Codeunit "BCSF Drugstore Catalog";
+    Codes: Text;
+    VariantCode: Text;
+    Index: Integer;
+  begin
+    Codes := Drugstore.VariantCodes(LogicalKey);
+    if Codes = '' then
+      exit;
+    foreach VariantCode in Codes.Split(',') do begin
+      Index += 1;
+      AddVariant(Item, CopyStr(VariantCode, 1, 10), Drugstore.VariantCaption(CopyStr(VariantCode, 1, 10), German), RunId, BatchId, LogicalKey, ParentId);
+      // A distinct number range keeps drugstore bar codes apart from wholesale bar codes in the same company.
+      AddBarcode(Item, CopyStr(VariantCode, 1, 10), Index, RunId, BatchId, LogicalKey, ParentId, '29');
+    end;
   end;
 
   local procedure AddReference(Item: Record Item; VariantCode: Code[10]; UnitCode: Code[10]; VendorNo: Code[20]; LogicalKey: Integer; Role: Code[30]; RunId: Guid; BatchId: Guid; ParentId: Guid; LeadTime: Text)
@@ -105,7 +127,7 @@ codeunit 90479 "BCSF Item Relations"
     Registry.RegisterResult(RunId, 'ITEM', 1, 'CUSTOMER-REF', BatchId, Reference.RecordId(), ParentId);
   end;
 
-  local procedure AddBarcode(Item: Record Item; VariantCode: Code[10]; VariantIndex: Integer; RunId: Guid; BatchId: Guid; LogicalKey: Integer; ParentId: Guid)
+  local procedure AddBarcode(Item: Record Item; VariantCode: Code[10]; VariantIndex: Integer; RunId: Guid; BatchId: Guid; LogicalKey: Integer; ParentId: Guid; Prefix: Text)
   var
     Reference: Record "Item Reference";
     Registry: Codeunit "BCSF Record Registry";
@@ -115,7 +137,7 @@ codeunit 90479 "BCSF Item Relations"
     Index: Integer;
   begin
     Value := '0000000' + Format(LogicalKey mod 1000000, 0, 9);
-    Value := '20' + CopyStr(Value, StrLen(Value) - 6, 7) + Format(VariantIndex, 0, 9) + '00';
+    Value := Prefix + CopyStr(Value, StrLen(Value) - 6, 7) + Format(VariantIndex, 0, 9) + '00';
     for Index := 1 to 12 do begin
       Evaluate(Digit, CopyStr(Value, Index, 1));
       if Index mod 2 = 0 then
@@ -221,8 +243,11 @@ codeunit 90479 "BCSF Item Relations"
     Setup: Codeunit "BCSF Item Setup";
     Contract: Codeunit "BCSF Contract JSON";
     Catalog: Codeunit "BCSF Item Catalog";
+    Drugstore: Codeunit "BCSF Drugstore Catalog";
     Settings: JsonObject;
     LocationCode: Code[10];
+    Codes: Text;
+    VariantCode: Text;
   begin
     Settings := Setup.ReadSettings(Context);
     LocationCode := CopyStr(Contract.GetCode(Settings, 'location'), 1, 10);
@@ -245,6 +270,15 @@ codeunit 90479 "BCSF Item Relations"
       SKU.TestField("Reorder Point", 48);
       SKU.TestField("Reorder Quantity", 96);
     end;
+    if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
+      Codes := Drugstore.VariantCodes(LogicalKey);
+      if Codes <> '' then
+        foreach VariantCode in Codes.Split(',') do begin
+          Variant.Get(Item."No.", CopyStr(VariantCode, 1, 10));
+          Variant.TestField(Blocked, false);
+          Entry.Get(RunId, 'ITEM', LogicalKey, 'BARCODE-' + VariantCode);
+        end;
+    end else
     if ((LogicalKey - 1) mod 8) = 2 then begin
       Variant.Get(Item."No.", 'ROT');
       Variant.TestField(Blocked, false);

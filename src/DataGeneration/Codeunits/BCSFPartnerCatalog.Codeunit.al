@@ -50,6 +50,15 @@ codeunit 90257 "BCSF Partner Catalog"
     if Contract.GetText(Context, 'profileCode') in ['CONSULTING', 'CONSTRUCTION', 'SERVICE', 'MANUFACTURING', 'DISTRIBUTION', 'ECOMMERCE'] then
       ActivityCount := 8;
     Index := Permutation(Context, Entity, LogicalKey, 'COMPANY', 32 * ActivityCount * 4);
+    if IsDrugstore(Context) then begin
+      // The drugstore package has its own company name pool; wholesale partner names are never reused.
+      if German then
+        Company := SelectStr((Index mod 32) + 1, DrugCompanyNamesDETok) + ' ' +
+          Activity(Context, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
+      else
+        Company := SelectStr((Index mod 32) + 1, DrugCompanyNamesENTok) + ' ' +
+          Activity(Context, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
+    end else
     if German then
       Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
         Activity(Context, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
@@ -58,10 +67,24 @@ codeunit 90257 "BCSF Partner Catalog"
         Activity(Context, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
     Values.Replace('companyName', Company);
     Values.Replace('personName', Person);
+    if IsDrugstore(Context) then begin
+      if German then
+        Values.Replace('itemDescription', 'Duschgel')
+      else
+        Values.Replace('itemDescription', 'Shower gel');
+      exit;
+    end;
     if German then
       Values.Replace('itemDescription', 'Präzisionsverbinder')
     else
       Values.Replace('itemDescription', 'Precision connector');
+  end;
+
+  procedure IsDrugstore(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1'));
   end;
 
   procedure AddressValues(Context: JsonObject; Entity: Code[30]; LogicalKey: Integer; Role: Text): JsonObject
@@ -79,8 +102,8 @@ codeunit 90257 "BCSF Partner Catalog"
     Country := Contract.GetText(Settings, 'countryCode');
     if not (Country in ['DE', 'GB']) then
       Error(CountryErr, Country);
-    if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6') then
+    if IsDrugstore(Context) or ((Contract.GetText(Context, 'profileCode') = 'TRADE') and
+      (Contract.GetText(Context, 'profileVersion') = '6')) then
       // Cycle through all 20 matching city/postcode pairs before repeating.
       // The seed changes the start position, not the uniform distribution.
       Region := 1 + (((LogicalKey - 1) * 7 +
@@ -139,6 +162,11 @@ codeunit 90257 "BCSF Partner Catalog"
     Profile: Text;
   begin
     Profile := Contract.GetText(Context, 'profileCode');
+    if IsDrugstore(Context) then begin
+      if German then
+        exit(SelectStr((Index mod 8) + 1, DrugActivitiesDETok));
+      exit(SelectStr((Index mod 8) + 1, DrugActivitiesENTok));
+    end;
     if Profile in ['CONSULTING', 'CONSTRUCTION', 'SERVICE', 'MANUFACTURING', 'DISTRIBUTION', 'ECOMMERCE'] then
       if German then
         case Profile of
@@ -188,6 +216,10 @@ codeunit 90257 "BCSF Partner Catalog"
     DistributionENTok: Label 'Logistics,Goods Distribution,Warehouse Services,Distribution,Procurement,Specialist Distribution,Trade Logistics,Material Supply', Locked = true;
     EcommerceDETok: Label 'Onlinehandel,Direktvertrieb,Versandhandel,Digitalvertrieb,Einzelhandel,Onlineshop,Warenvertrieb,Handel', Locked = true;
     EcommerceENTok: Label 'Online Retail,Direct Sales,Mail Order,Digital Sales,Retail,Online Store,Distribution,Trading', Locked = true;
+    DrugActivitiesDETok: Label 'Drogeriebedarf,Kosmetikvertrieb,Körperpflege,Haushaltsbedarf,Hygieneartikel,Babybedarf,Tierbedarf,Gesundheitsprodukte', Locked = true;
+    DrugActivitiesENTok: Label 'Drugstore Supplies,Cosmetics Distribution,Personal Care,Household Goods,Hygiene Products,Baby Supplies,Pet Supplies,Health Products', Locked = true;
+    DrugCompanyNamesDETok: Label 'Lavendelhain,Seifenwerk,Klarwasser,Rosenblatt,Pflegehof,Mandelblüte,Duftgarten,Reinheim,Aloenau,Kamillental,Honigquell,Sanftwerk,Frischbach,Lindenduft,Veilchenau,Nordpflege,Birkenhauch,Sonnenhain,Wiesenduft,Perlquell,Kräuterhof,Salbeiwerk,Minzgrund,Blütenfeld,Zitronenau,Teebaumhof,Wacholderau,Orchideenhain,Lilienberg,Sternenduft,Morgentau,Klee und Mohn', Locked = true;
+    DrugCompanyNamesENTok: Label 'Lavender Mill,Soapworks,Clearwater,Rosepetal,Carehouse,Almond Blossom,Scentgarden,Purewell,Aloe Vale,Chamomile Row,Honeyspring,Softcraft,Freshbrook,Lime Scent,Violet Vale,Northcare,Birchbreath,Sunhaven,Meadowscent,Pearlwell,Herb Farm,Sagemill,Mintfield,Blossom Lane,Lemon Vale,Teatree Farm,Juniper Vale,Orchid Haven,Lily Hill,Starscent,Morning Dew,Clover Poppy', Locked = true;
     CountryErr: Label 'Partner catalog version 2 supports address countries DE and GB. Configure a supported country instead of generating inconsistent addresses for %1.', Comment = '%1 = country code';
     KeyErr: Label 'Partner catalog logical keys must be positive.';
     GermanFirstNamesTok: Label 'Jonas,Lea,Clara,Felix,Emma,Leon,Marie,Paul,Anna,Lukas,Lina,Max,Laura,Elias,Sophie,Noah,Hannah,David,Mia,Julian,Julia,Simon,Elena,Tim,Luisa,Jakob,Amelie,Niklas,Charlotte,Philipp,Johanna,Alexander', Locked = true;

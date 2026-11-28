@@ -38,11 +38,15 @@ page 90101 "BCSF Factory Setup Card"
       {
         Caption = '2 - Industry';
         Visible = WizardStep = 2;
-        field(Industry; IndustryName)
+        field(Industry; IndustryChoice)
         {
           Caption = 'Industry';
-          Editable = false;
-          ToolTip = 'Wholesale is the first supported company package. Other industries are not yet executable.';
+          OptionCaption = 'Wholesale,Drugstore';
+          ToolTip = 'Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
+          trigger OnValidate()
+          begin
+            ApplyIndustry();
+          end;
         }
       }
       group(GenerationStep)
@@ -55,7 +59,6 @@ page 90101 "BCSF Factory Setup Card"
           ToolTip = 'Choose a complete scenario, master data only, or transactions using eligible existing master records in this company.';
           trigger OnValidate()
           begin
-            PostingApproved := false;
             if GenerationKind <> GenerationKind::Transactions then
               Clear(MasterSourceId);
             if GenerationKind = GenerationKind::MasterData then
@@ -126,7 +129,7 @@ page 90101 "BCSF Factory Setup Card"
         {
           Caption = 'Data size';
           OptionCaption = 'Small,Medium,Large';
-          ToolTip = 'Select the versioned wholesale quantities. Exact planned quantities appear before starting.';
+          ToolTip = 'Select the versioned quantities of the chosen industry package. Exact planned quantities appear before starting.';
           trigger OnValidate()
           begin
             SetDocumentQuantities();
@@ -186,7 +189,6 @@ page 90101 "BCSF Factory Setup Card"
             Profile: Codeunit "BCSF Wholesale Profile";
           begin
             Profile.CheckDateRange(StartingDate, EndingDate, Today() - 1);
-            PostingApproved := false;
           end;
         }
         field(EndingDate; EndingDate)
@@ -200,21 +202,7 @@ page 90101 "BCSF Factory Setup Card"
           Caption = 'Data and processes';
           Editable = GenerationKind <> GenerationKind::MasterData;
           OptionCaption = 'Master data only,With unposted documents,With posted documents,With payments and application';
-          ToolTip = 'Select unposted documents, standard purchase and sales posting, or additional payments and application. Posting requires explicit approval.';
-          trigger OnValidate()
-          begin
-            PostingApproved := false;
-          end;
-        }
-      }
-      group(PostingConsent)
-      {
-        Caption = 'Posting approval';
-        Visible = (WizardStep = 6) and (ProcessChoice >= 2);
-        field(PostingApproved; PostingApproved)
-        {
-          Caption = 'Approve posting and selected follow-up processes';
-          ToolTip = 'Explicitly authorizes standard receipts, shipments and invoices. Payment mode also posts and applies customer and vendor payments using a synthetic bank account without bank transmission.';
+          ToolTip = 'Select unposted documents, standard purchase and sales posting, or additional payments and application. Choosing a posting option authorizes standard receipts, shipments and invoices; with payments, customer and vendor payments are also posted and applied using a synthetic bank account without bank transmission.';
         }
       }
       group(ReviewStep)
@@ -317,8 +305,10 @@ page 90101 "BCSF Factory Setup Card"
           Initialization: Codeunit "BCSF Company Initialization";
         begin
           CaptureModules();
+          // Choosing a posting process in this wizard is the explicit authorization; there is no second confirmation.
+          PostingApproved := SelectedProcess().AsInteger() >= 2;
           Initialization.StartConfigured(SelectedChart(), SizeChoice, SelectedProcess(), PostingApproved, AdditionalModules, StartingDate, EndingDate,
-            GenerationKind, MasterSourceId, PurchaseSelected, SalesSelected, PurchaseQuantity, SalesOrderQuantity, SalesQuoteQuantity, SalesInvoiceQuantity, SalesBlanketQuantity);
+            GenerationKind, MasterSourceId, PurchaseSelected, SalesSelected, PurchaseQuantity, SalesOrderQuantity, SalesQuoteQuantity, SalesInvoiceQuantity, SalesBlanketQuantity, IndustryCodeValue());
           CurrPage.Close();
         end;
       }
@@ -367,6 +357,7 @@ page 90101 "BCSF Factory Setup Card"
         "BCSF Finance Mode"::SKR03: ChartChoice := ChartChoice::SKR03;
         "BCSF Finance Mode"::Existing: ChartChoice := ChartChoice::Existing;
       end;
+    IndustryChoice := IndustryChoice::Wholesale;
     IndustryName := WholesaleLbl;
     StartingDate := CalcDate('<-1Y>', Today());
     EndingDate := Today() - 1;
@@ -444,10 +435,29 @@ page 90101 "BCSF Factory Setup Card"
     exit("BCSF Process Mode"::SetupAndMasterData);
   end;
 
+  local procedure IndustryCodeValue(): Code[20]
+  begin
+    if IndustryChoice = IndustryChoice::Drugstore then
+      exit('ECOMMERCE');
+    exit('');
+  end;
+
+  local procedure ApplyIndustry()
+  begin
+    if IndustryChoice = IndustryChoice::Drugstore then
+      IndustryName := DrugstoreLbl
+    else
+      IndustryName := WholesaleLbl;
+    InitializeModules();
+    SetDocumentQuantities();
+    UpdateReview();
+  end;
+
   local procedure InitializeModules()
   var
     Profile: Codeunit "BCSF Wholesale Profile";
   begin
+    Profile.UseIndustry(IndustryCodeValue());
     Profile.LoadModules('', TempBaseModules);
     Profile.LoadModules('', TempSelectedModules);
     CurrPage.CompanyModules.Page.LoadSelection(TempSelectedModules, TempBaseModules);
@@ -457,6 +467,7 @@ page 90101 "BCSF Factory Setup Card"
   var
     Profile: Codeunit "BCSF Wholesale Profile";
   begin
+    Profile.UseIndustry(IndustryCodeValue());
     if GenerationKind = GenerationKind::Transactions then begin
       AdditionalModules := '';
       exit;
@@ -469,6 +480,7 @@ page 90101 "BCSF Factory Setup Card"
   var
     Profile: Codeunit "BCSF Wholesale Profile";
   begin
+    Profile.UseIndustry(IndustryCodeValue());
     PurchaseQuantity := Profile.Quantity(SizeChoice, "BCSF Entity Type"::PurchaseOrder);
     SalesOrderQuantity := Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesOrder);
     SalesQuoteQuantity := Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesQuote);
@@ -480,6 +492,7 @@ page 90101 "BCSF Factory Setup Card"
   var
     Profile: Codeunit "BCSF Wholesale Profile";
   begin
+    Profile.UseIndustry(IndustryCodeValue());
     ReviewText := NewDatasetLbl + StrSubstNo(ReviewLbl, Format(SelectedChart()), IndustryName, SelectStr(SizeChoice + 1, SizesLbl), SelectStr(ProcessChoice + 1, ProcessesLbl),
       Profile.Quantity(SizeChoice, "BCSF Entity Type"::Customer), Profile.Quantity(SizeChoice, "BCSF Entity Type"::Vendor),
       Profile.Quantity(SizeChoice, "BCSF Entity Type"::Item));
@@ -489,8 +502,12 @@ page 90101 "BCSF Factory Setup Card"
         Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesQuote), Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesOrder),
         Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesInvoice)) +
         StrSubstNo(BlanketReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesBlanketOrder));
-    if ProcessChoice >= ProcessChoice::Posted then
-      ReviewText += PostingMixLbl + CostPostingLbl;
+    if ProcessChoice >= ProcessChoice::Posted then begin
+      if IndustryChoice = IndustryChoice::Drugstore then
+        ReviewText += PostingMixDrugstoreLbl + CostPostingLbl
+      else
+        ReviewText += PostingMixLbl + CostPostingLbl;
+    end;
     if ProcessChoice = ProcessChoice::Payments then
       ReviewText += PaymentsReviewLbl;
     ReviewText := Format(GenerationKind) + ' · ' + ReviewText;
@@ -566,6 +583,7 @@ page 90101 "BCSF Factory Setup Card"
     ProcessChoice: Option Master,Documents,Posted,Payments;
     PostingApproved: Boolean;
     IndustryName: Text;
+    IndustryChoice: Option Wholesale,Drugstore;
     ReviewText: Text;
     ExistingFoundationLbl: Label ' Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.';
     NewDatasetLbl: Label 'A new run creates the displayed synthetic records in this company. ';
@@ -575,6 +593,8 @@ page 90101 "BCSF Factory Setup Card"
     SizesLbl: Label 'Small,Medium,Large';
     ProcessesLbl: Label 'Master data only,With unposted documents,With posted documents,With payments and application';
     WholesaleLbl: Label 'Wholesale';
+    DrugstoreLbl: Label 'Drugstore';
+    PostingMixDrugstoreLbl: Label ' Purchase orders (stock for the whole assortment, three to six positions each): 10% unposted, 20% partial, 70% fully invoiced; sales orders: 20% unposted, 20% partial, 60% fully invoiced; sales invoices: 20% unposted, 80% posted. Returns: 5% of the sales documents completely, 5% single lines. Rounded down per target; remaining units stay unposted.';
     ReviewLbl: Label '%1 · %2 · %3 · %4. Customers: %5; vendors: %6; items: %7.', Comment = '%1 = chart, %2 = industry, %3 = size, %4 = process, %5 = customers, %6 = vendors, %7 = items';
     DocumentsLbl: Label ' Planned purchase orders: %1; sales quotes: %2; sales orders: %3; sales invoices: %4. Quotes remain unposted; posting follows the selected process and approval.', Comment = '%1 = purchases, %2 = quotes, %3 = orders, %4 = invoices';
     BlanketReviewLbl: Label ' Sales blanket orders: %1 (at least three lines each, always unposted).', Comment = '%1 = blanket orders';

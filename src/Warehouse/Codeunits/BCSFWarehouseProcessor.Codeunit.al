@@ -203,7 +203,9 @@ codeunit 90489 "BCSF Warehouse Processor"
     exit(false);
   end;
 
-  [CommitBehavior(CommitBehavior::Error)]
+  // The standard report behind "Get Source Doc. Inbound" commits internally (CreateReceiptHeader) and offers no
+  // suppress option. Ignore keeps this unit part of the surrounding batch transaction instead of failing it.
+  [CommitBehavior(CommitBehavior::Ignore)]
   procedure CreateForPurchaseInvoice(Context: JsonObject; RunId: Guid; NodeCode: Code[30]; LogicalKey: Integer; BatchId: Guid; Invoice: Record "Purch. Inv. Header"; Date: Date; ParentId: Guid)
   var
     Item: Record Item;
@@ -212,12 +214,12 @@ codeunit 90489 "BCSF Warehouse Processor"
     Line: Record "Purchase Line";
     ReceiptLine: Record "Warehouse Receipt Line";
     ActivityLine: Record "Warehouse Activity Line";
-    ActivityHeader: Record "Warehouse Activity Header";
     Receipt: Record "Purch. Rcpt. Header";
     Registered: Record "Registered Whse. Activity Hdr.";
     Registry: Codeunit "BCSF Record Registry";
     ReleaseDoc: Codeunit "Release Purchase Document";
     GetSource: Codeunit "Get Source Doc. Inbound";
+    CommitGuard: Codeunit "BCSF Warehouse Commit Guard";
     PostReceipt: Codeunit "Whse.-Post Receipt";
     PutAwayRegister: Codeunit "Whse.-Activity-Register";
     Quantity: Decimal;
@@ -263,8 +265,11 @@ codeunit 90489 "BCSF Warehouse Processor"
     Line.Validate("Direct Unit Cost", Item."Unit Cost");
     Line.Modify(true);
     ReleaseDoc.PerformManualRelease(Header);
+    // The standard report commits internally unless told otherwise; the guard sets SuppressCommit for this one call.
+    BindSubscription(CommitGuard);
     if not GetSource.CreateFromPurchOrderHideDialog(Header) then
       Error(ResultErr);
+    UnbindSubscription(CommitGuard);
     ReceiptLine.SetRange("Source Type", Database::"Purchase Line");
     ReceiptLine.SetRange("Source No.", Header."No.");
     ReceiptLine.FindFirst();
@@ -273,13 +278,16 @@ codeunit 90489 "BCSF Warehouse Processor"
     ReceiptLine.TestField("Qty. to Receive", Quantity);
     PostReceipt.SetSuppressCommit(true);
     PostReceipt.Run(ReceiptLine);
-    // The standard receipt posting creates the put-away document of this receipt.
-    ActivityHeader.SetRange(Type, ActivityHeader.Type::"Put-away");
-    ActivityHeader.SetRange("Location Code", LocationCode());
-    ActivityHeader.SetRange("Source No.", Header."No.");
-    if not ActivityHeader.FindFirst() then
-      Error(ResultErr);
-    PutAwayNo := ActivityHeader."No.";
+    // The standard receipt posting creates the put-away document of this receipt. The lines always carry the source
+    // order; the header may leave the source empty, so the put-away is located through its lines.
+    ActivityLine.SetRange("Activity Type", ActivityLine."Activity Type"::"Put-away");
+    ActivityLine.SetRange("Location Code", LocationCode());
+    ActivityLine.SetRange("Source Type", Database::"Purchase Line");
+    ActivityLine.SetRange("Source No.", Header."No.");
+    if not ActivityLine.FindFirst() then
+      Error(NoPutAwayErr, Header."No.");
+    PutAwayNo := ActivityLine."No.";
+    ActivityLine.Reset();
     ActivityLine.SetRange("Activity Type", ActivityLine."Activity Type"::"Put-away");
     ActivityLine.SetRange("No.", PutAwayNo);
     ActivityLine.SetRange("Action Type", ActivityLine."Action Type"::Place);
@@ -378,5 +386,6 @@ codeunit 90489 "BCSF Warehouse Processor"
   var
     LocationLbl: Label 'Scenario Factory warehouse';
     BinLbl: Label 'Scenario Factory bin';
+    NoPutAwayErr: Label 'The standard receipt posting did not create a put-away document for purchase order %1. Check that the synthetic location requires put-away and does not use a put-away worksheet.', Comment = '%1 = purchase order number';
     ResultErr: Label 'Warehouse results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.';
 }

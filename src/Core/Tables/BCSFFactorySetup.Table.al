@@ -100,6 +100,8 @@ table 90100 "BCSF Factory Setup"
     field(35; "Industry Sales Quote Quantity"; Integer) { Caption = 'Industry Sales Quote Quantity', Locked = true; Editable = false; }
     field(36; "Industry Sales Inv Quantity"; Integer) { Caption = 'Industry Sales Inv Quantity', Locked = true; Editable = false; }
     field(37; "Industry Sales Blanket Quantity"; Integer) { Caption = 'Industry Sales Blanket Quantity', Locked = true; Editable = false; }
+    // Additive: blank means the original wholesale package (TRADE), so existing requests and stored runs stay valid.
+    field(38; "Industry Code"; Code[20]) { Caption = 'Industry Code', Locked = true; Editable = false; }
 
 
   }

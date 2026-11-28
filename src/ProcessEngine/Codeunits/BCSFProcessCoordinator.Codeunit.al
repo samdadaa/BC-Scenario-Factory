@@ -230,22 +230,39 @@ codeunit 90275 "BCSF Process Coordinator"
   var
     Contract: Codeunit "BCSF Contract JSON";
   begin
-    exit((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6'));
+    // The drugstore package (ECOMMERCE 1) uses the same assortment-wide, demand-based planning as wholesale 6.
+    exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
+      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context));
+  end;
+
+  procedure IsDrugstore(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1'));
   end;
 
   procedure IsWholesaleQualityProfile(Context: JsonObject): Boolean
   var
     Contract: Codeunit "BCSF Contract JSON";
   begin
-    exit((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') in ['5', '6']));
+    exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
+      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context));
   end;
 
   procedure WholesaleLineCount(Context: JsonObject; EntityCode: Code[30]; LogicalKey: Integer): Integer
   begin
     if not IsWholesaleQualityProfile(Context) then
       exit(1);
+    // Stock-building purchase documents of the drugstore package group three to six positions.
+    if IsDrugstore(Context) then begin
+      if EntityCode = 'PURCHASE.ORDER' then
+        exit(3 + ((LogicalKey - 1) mod 4));
+      if EntityCode = 'SALES.BLANKET' then
+        exit(3 + ((LogicalKey - 1) mod 3));
+      // Retail baskets are small.
+      exit(1 + ((LogicalKey - 1) mod 3));
+    end;
     if EntityCode = 'PURCHASE.ORDER' then
       exit(2 + ((LogicalKey - 1) mod 3));
     // Blanket orders always carry at least three lines (three to five).

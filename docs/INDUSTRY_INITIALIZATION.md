@@ -2,7 +2,7 @@
 
 ## Aktueller Folgeumfang 1.0.7.0 – Einkauf, Buchung und Ausgleich
 
-**Status: Zur Prüfung.** Diese Ergänzung ersetzt die unten dokumentierten Grenzen des Erststands 1.0.6.0. Großhandel `TRADE` Version **4** bietet vier Stufen: Stammdaten, ungebuchte Belege, gebuchte Bewegungen und Zahlungen/Ausgleich. Weitere Branchen bleiben gesperrt. Der bestehende Assistent enthält bei Buchungsstufen eine ausdrückliche Zustimmung; eine Vorlagenkopie oder ein Import übernimmt keine Buchungsfreigabe. Nach einem abgeschlossenen Lauf kann **Unternehmensdaten erzeugen** einen neuen Datensatz mit gleicher Mandanteneinrichtung starten. Laufhistorie, eigene Vorlagen und archivierte/entfernte Starter bleiben erhalten. Laufende, fehlgeschlagene oder unklare Arbeit wird dadurch nicht ersetzt.
+**Status: Zur Prüfung.** Diese Ergänzung ersetzt die unten dokumentierten Grenzen des Erststands 1.0.6.0. Großhandel `TRADE` Version **4** bietet vier Stufen: Stammdaten, ungebuchte Belege, gebuchte Bewegungen und Zahlungen/Ausgleich. Weitere Branchen bleiben gesperrt. Die Wahl einer Buchungsstufe im Assistenten (gebuchte Belege oder Zahlungen und Ausgleich) ist die ausdrückliche Freigabe; es gibt keine zweite Bestätigung mehr (28.11.2026); eine Vorlagenkopie oder ein Import übernimmt keine Buchungsfreigabe. Nach einem abgeschlossenen Lauf kann **Unternehmensdaten erzeugen** einen neuen Datensatz mit gleicher Mandanteneinrichtung starten. Laufhistorie, eigene Vorlagen und archivierte/entfernte Starter bleiben erhalten. Laufende, fehlgeschlagene oder unklare Arbeit wird dadurch nicht ersetzt.
 
 Der maximale Umfang enthält absichtlich unterschiedliche Belegzustände. Angebote bleiben ungebucht; Teilquoten gelten nur für Aufträge. Prozentquoten werden je Zielmenge abgerundet.
 

@@ -186,6 +186,11 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     Item.Modify(true);
     Masters.RegisterInherited(RunId, BatchId, LogicalKey, Item, ParentId);
     German := Contract.GetInteger(Context, 'dataLanguage') = 1;
+    // Branch packages with their own assortment describe an item by generic attributes only.
+    if Values.Contains('attributes') then begin
+      AssignAttributes(Context, RunId, BatchId, LogicalKey, Item, Values, ParentId);
+      exit;
+    end;
     // In TRADE v5 the material is an article-specific attribute instead of a
     // category default, because multiple materials share the same category.
     if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
@@ -206,6 +211,37 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
           Catalog.Choose(German, 'Baulänge', 'Length'), Contract.GetText(Values, 'dimension'), 'DIMENSION', ParentId);
       Masters.Assign(Context, RunId, BatchId, LogicalKey, Database::Item, Item."No.",
         Catalog.Choose(German, 'Druckstufe', 'Pressure rating'), Contract.GetText(Values, 'rating'), 'RATING', ParentId);
+    end;
+  end;
+
+  local procedure AssignAttributes(Context: JsonObject; RunId: Guid; BatchId: Guid; LogicalKey: Integer; Item: Record Item; Values: JsonObject; ParentId: Guid)
+  var
+    Masters: Codeunit "BCSF Item Masters";
+    Contract: Codeunit "BCSF Contract JSON";
+    Source: JsonToken;
+    Token: JsonToken;
+    Entry: JsonObject;
+  begin
+    Values.Get('attributes', Source);
+    foreach Token in Source.AsArray() do begin
+      Entry := Token.AsObject();
+      Masters.Assign(Context, RunId, BatchId, LogicalKey, Database::Item, Item."No.",
+        Contract.GetText(Entry, 'name'), Contract.GetText(Entry, 'value'), CopyStr(Contract.GetText(Entry, 'role'), 1, 30), ParentId);
+    end;
+  end;
+
+  local procedure CheckAttributes(Item: Record Item; Values: JsonObject)
+  var
+    Masters: Codeunit "BCSF Item Masters";
+    Contract: Codeunit "BCSF Contract JSON";
+    Source: JsonToken;
+    Token: JsonToken;
+    Entry: JsonObject;
+  begin
+    Values.Get('attributes', Source);
+    foreach Token in Source.AsArray() do begin
+      Entry := Token.AsObject();
+      Masters.CheckAttribute(Item, Contract.GetText(Entry, 'name'), Contract.GetText(Entry, 'value'));
     end;
   end;
 
@@ -262,6 +298,9 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
       Measure.TestField("Qty. per Unit of Measure", 1);
       Measure.Get(Item."No.", Item."Purch. Unit of Measure");
       Measure.TestField("Qty. per Unit of Measure", Contract.GetInteger(Values, 'packQuantity'));
+      if Values.Contains('attributes') then
+        CheckAttributes(Item, Values)
+      else begin
       Masters.CheckAttribute(Item, 'Material', Contract.GetText(Values, 'material'));
       Masters.CheckAttribute(Item, Catalog.Choose(German, 'Durchmesser', 'Diameter'), Contract.GetText(Values, 'diameter'));
       if Contract.GetInteger(Values, 'family') <> 5 then
@@ -273,6 +312,7 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
           Masters.CheckAttribute(Item, Catalog.Choose(German, 'Baulänge', 'Length'), Contract.GetText(Values, 'dimension'));
         Masters.CheckAttribute(Item, Catalog.Choose(German, 'Druckstufe', 'Pressure rating'), Contract.GetText(Values, 'rating'));
         Item.TestField("Reorder Point", Contract.GetInteger(Values, 'reorderPoint'));
+      end;
       end;
       Relations.Validate(Context, RunId, LogicalKey, Item);
     end;

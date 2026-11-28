@@ -7642,8 +7642,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale is the first supported company package. Other industries are not yet executable.</source>
-          <target state="translated">Großhandel ist das erste unterstützte Unternehmenspaket. Andere Branchen sind noch nicht ausführbar.</target>
+          <source>Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
+          <target state="translated">Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel und Drogerie (Einzelhandel) sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -7708,8 +7708,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control SizeStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3857723770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select the versioned wholesale quantities. Exact planned quantities appear before starting.</source>
-          <target state="translated">Die versionierten Großhandelsmengen wählen. Die genauen Planmengen werden vor dem Start angezeigt.</target>
+          <source>Select the versioned quantities of the chosen industry package. Exact planned quantities appear before starting.</source>
+          <target state="translated">Wählen Sie die versionierten Mengen des gewählten Branchenpakets. Die genau geplanten Mengen werden vor dem Start angezeigt.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control SizeChoice - Property ToolTip</note>
         </trans-unit>
@@ -9566,6 +9566,72 @@
           <target state="translated">Die Lagerergebnisse fehlen, wurden geändert oder sind nicht prüfbar. Lassen Sie das Paket zur Prüfung gesperrt und wiederholen Sie keine unsichere Buchung.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Warehouse Processor - NamedType ResultErr</note>
+        </trans-unit>
+      <trans-unit id="Page 1896398021 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore</source>
+          <target state="translated">Drogerie</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType DrugstoreLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 4101769199" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Purchase orders (stock for the whole assortment, three to six positions each): 10% unposted, 20% partial, 70% fully invoiced; sales orders: 20% unposted, 20% partial, 60% fully invoiced; sales invoices: 20% unposted, 80% posted. Returns: 5% of the sales documents completely, 5% single lines. Rounded down per target; remaining units stay unposted.</source>
+          <target state="translated"> Einkaufsbestellungen (Bestand für das gesamte Sortiment, je drei bis sechs Positionen): 10 % ungebucht, 20 % teilgebucht, 70 % vollständig fakturiert; Verkaufsaufträge: 20 % ungebucht, 20 % teilgebucht, 60 % vollständig fakturiert; Verkaufsrechnungen: 20 % ungebucht, 80 % gebucht. Retouren: 5 % der Verkaufsbelege komplett, 5 % einzelne Zeilen. Je Ziel abgerundet; übrige Einheiten bleiben ungebucht.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PostingMixDrugstoreLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wholesale,Drugstore</source>
+          <target state="translated">Großhandel,Drogerie</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2953460591" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: payments, application and returns (small)</source>
+          <target state="translated">Drogerie-Test: Zahlungen, Ausgleich und Retouren (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreFollowUpLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 777207359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: master data (small)</source>
+          <target state="translated">Drogerie-Test: Stammdaten (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 695508380" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: posted documents with stock build-up (small)</source>
+          <target state="translated">Drogerie-Test: gebuchte Belege mit Bestandsaufbau (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstorePostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2643894237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: unposted documents (small)</source>
+          <target state="translated">Drogerie-Test: ungebuchte Belege (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreUnpostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore company</source>
+          <target state="translated">Drogerieunternehmen</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType DrugstoreLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 2048034025" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected industry package is not supported.</source>
+          <target state="translated">Das gewählte Branchenpaket wird nicht unterstützt.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType IndustryErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1777064832 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The drugstore assortment supports up to %1 unique products. Requested item key %2 is out of range.</source>
+          <target state="translated">Das Drogeriesortiment unterstützt bis zu %1 eindeutige Artikel. Der angeforderte Artikelschlüssel %2 liegt außerhalb des Bereichs.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = logical item key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Drugstore Catalog - NamedType CapacityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore</source>
+          <target state="translated">Drogerie</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DrugstoreLbl</note>
         </trans-unit>
       </group>
     </body>

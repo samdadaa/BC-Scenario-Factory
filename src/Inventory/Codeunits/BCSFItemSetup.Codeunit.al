@@ -330,8 +330,8 @@ codeunit 90478 "BCSF Item Setup"
     Contract: Codeunit "BCSF Contract JSON";
     VendorCount: Integer;
   begin
-    if (Contract.GetText(Context, 'profileCode') <> 'TRADE') or
-      not (Contract.GetText(Context, 'profileVersion') in ['5', '6']) then
+    if not ((Contract.GetText(Context, 'profileCode') = 'TRADE') and (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) and
+      not ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) then
       exit(ResolveVendor(Context, 1));
     if not Contract.GetBoolean(ReadSettings(Context), 'generatedVendors') then
       exit(ResolveVendor(Context, 1));

@@ -667,7 +667,9 @@ codeunit 90482 "BCSFInventoryMovementProcessor"
       // A documented skip carries a stable reason and no posted movement.
       Entry.TestField("Posting Skipped", true);
       Entry.TestField("Table Id", Database::"Purch. Inv. Header");
-      if not (Entry."Skip Reason Code" in ['STOCK', 'DIMENSION']) then
+      // SOURCE is registered by the assembly and project processors when their read-only preflight rejects a case;
+      // the central registry accepts the same three reasons for this artifact.
+      if not (Entry."Skip Reason Code" in ['STOCK', 'DIMENSION', 'SOURCE']) then
         Error(ResultErr);
       Entry.SetFilter("Artifact Code", 'MOVEMENT-1|TRANSFER-*|ASSEMBLY-*|PROJECT*');
       if not Entry.IsEmpty() then

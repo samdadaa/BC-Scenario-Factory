@@ -68,11 +68,58 @@ codeunit 90492 "BCSF Return Processor"
     Roll: Integer;
   begin
     Roll := Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'RETURN-PLAN', 1, 100);
+    // Drugstore retail: 10 % of the sales documents come back (5 % complete, 5 % single line), always posted.
+    if IsRetailSales(Context, NodeCode) then begin
+      if Roll <= 90 then
+        exit(0);
+      exit(2);
+    end;
     if Roll <= 88 then
       exit(0);
     if Roll <= 94 then
       exit(1);
     exit(2);
+  end;
+
+  local procedure IsRetailSales(Context: JsonObject; NodeCode: Code[30]): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((NodeCode <> 'PURCHASE.ORDER') and (Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and
+      (Contract.GetText(Context, 'profileVersion') = '1'));
+  end;
+
+  /// <summary>0 = legacy (all lines, half quantity), 1 = complete document (all lines, full quantity), 2 = a single line (half quantity).</summary>
+  procedure ReturnScope(Context: JsonObject; NodeCode: Code[30]; LogicalKey: Integer): Integer
+  var
+    Seed: Codeunit "BCSF Seed Engine";
+    Roll: Integer;
+  begin
+    if not IsRetailSales(Context, NodeCode) then
+      exit(0);
+    Roll := Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'RETURN-PLAN', 1, 100);
+    if Roll <= 90 then
+      exit(0);
+    if Roll <= 95 then
+      exit(1);
+    exit(2);
+  end;
+
+  /// <summary>Whether the invoice line (1-based position of LineCount) comes back for the scope.</summary>
+  procedure LineReturns(Context: JsonObject; NodeCode: Code[30]; LogicalKey: Integer; Scope: Integer; LineIndex: Integer; LineCount: Integer): Boolean
+  var
+    Seed: Codeunit "BCSF Seed Engine";
+  begin
+    if Scope <> 2 then
+      exit(true);
+    exit(LineIndex = Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'RETURN-LINE', 1, LineCount));
+  end;
+
+  procedure ScopedQuantity(Scope: Integer; InvoicedQuantity: Decimal): Decimal
+  begin
+    if Scope = 1 then
+      exit(InvoicedQuantity);
+    exit(ReturnQuantity(InvoicedQuantity, true));
   end;
 
   procedure ReturnDate(Context: JsonObject; NodeCode: Code[30]; LogicalKey: Integer; InvoiceDate: Date): Date
@@ -121,11 +168,15 @@ codeunit 90492 "BCSF Return Processor"
     Registry: Codeunit "BCSF Record Registry";
     SalesPost: Codeunit "Sales-Post";
     Kind: Integer;
+    Scope: Integer;
+    LineIndex: Integer;
+    LineCount: Integer;
     Date: Date;
   begin
     Kind := PlanKind(Context, NodeCode, LogicalKey);
     if Kind = 0 then
       exit;
+    Scope := ReturnScope(Context, NodeCode, LogicalKey);
     if not SetupUsable(true) or not Header.WritePermission() then begin
       Registry.RegisterResult(RunId, NodeCode, LogicalKey, 'RETURN-SKIP', BatchId, Invoice.RecordId(), ParentId, 'SOURCE');
       exit;
@@ -133,6 +184,7 @@ codeunit 90492 "BCSF Return Processor"
     Date := ReturnDate(Context, NodeCode, LogicalKey, Invoice."Posting Date");
     InvoiceLine.SetRange("Document No.", Invoice."No.");
     InvoiceLine.SetRange(Type, InvoiceLine.Type::Item);
+    LineCount := InvoiceLine.Count();
     if not InvoiceLine.FindSet() then
       Error(ResultErr);
     Header.Init();
@@ -147,21 +199,24 @@ codeunit 90492 "BCSF Return Processor"
     Header."External Document No." := CopyStr(Invoice."No.", 1, MaxStrLen(Header."External Document No."));
     Header.Modify(true);
     repeat
-      Line.Init();
-      Line.SetHideValidationDialog(true);
-      Line.Validate("Document Type", Header."Document Type");
-      Line.Validate("Document No.", Header."No.");
-      Line.Validate("Line No.", InvoiceLine."Line No.");
-      Line.Insert(true);
-      Line.Validate(Type, Line.Type::Item);
-      Line.Validate("No.", InvoiceLine."No.");
-      Line.Validate("Location Code", InvoiceLine."Location Code");
-      Line.Validate("Unit of Measure Code", InvoiceLine."Unit of Measure Code");
-      Line.Validate(Quantity, ReturnQuantity(InvoiceLine.Quantity, true));
-      Line.Validate("Unit Price", InvoiceLine."Unit Price");
-      Line.Validate("Line Discount %", InvoiceLine."Line Discount %");
-      CheckDimensions(Line."Dimension Set ID");
-      Line.Modify(true);
+      LineIndex += 1;
+      if LineReturns(Context, NodeCode, LogicalKey, Scope, LineIndex, LineCount) then begin
+        Line.Init();
+        Line.SetHideValidationDialog(true);
+        Line.Validate("Document Type", Header."Document Type");
+        Line.Validate("Document No.", Header."No.");
+        Line.Validate("Line No.", InvoiceLine."Line No.");
+        Line.Insert(true);
+        Line.Validate(Type, Line.Type::Item);
+        Line.Validate("No.", InvoiceLine."No.");
+        Line.Validate("Location Code", InvoiceLine."Location Code");
+        Line.Validate("Unit of Measure Code", InvoiceLine."Unit of Measure Code");
+        Line.Validate(Quantity, ScopedQuantity(Scope, InvoiceLine.Quantity));
+        Line.Validate("Unit Price", InvoiceLine."Unit Price");
+        Line.Validate("Line Discount %", InvoiceLine."Line Discount %");
+        CheckDimensions(Line."Dimension Set ID");
+        Line.Modify(true);
+      end;
     until InvoiceLine.Next() = 0;
     CheckDimensions(Header."Dimension Set ID");
     if Kind = 1 then begin
@@ -368,8 +423,12 @@ codeunit 90492 "BCSF Return Processor"
     InvoiceLine: Record "Sales Invoice Line";
     Line: Record "Sales Line";
     Kind: Integer;
+    Scope: Integer;
+    LineIndex: Integer;
+    LineCount: Integer;
   begin
     Kind := PlanKind(Context, NodeCode, LogicalKey);
+    Scope := ReturnScope(Context, NodeCode, LogicalKey);
     Entry.SetRange("Run Id", RunId);
     Entry.SetRange("Node Code", NodeCode);
     Entry.SetRange("Logical Key", LogicalKey);
@@ -391,6 +450,7 @@ codeunit 90492 "BCSF Return Processor"
     end;
     InvoiceLine.SetRange("Document No.", Invoice."No.");
     InvoiceLine.SetRange(Type, InvoiceLine.Type::Item);
+    LineCount := InvoiceLine.Count();
     InvoiceLine.FindSet();
     Entry.SetRange("Artifact Code", 'RETURN');
     Entry.FindFirst();
@@ -400,9 +460,12 @@ codeunit 90492 "BCSF Return Processor"
       Header.TestField("Document Type", Header."Document Type"::"Return Order");
       Header.TestField("Sell-to Customer No.", Invoice."Sell-to Customer No.");
       repeat
-        Line.Get(Header."Document Type", Header."No.", InvoiceLine."Line No.");
-        Line.TestField("No.", InvoiceLine."No.");
-        Line.TestField(Quantity, ReturnQuantity(InvoiceLine.Quantity, true));
+        LineIndex += 1;
+        if LineReturns(Context, NodeCode, LogicalKey, Scope, LineIndex, LineCount) then begin
+          Line.Get(Header."Document Type", Header."No.", InvoiceLine."Line No.");
+          Line.TestField("No.", InvoiceLine."No.");
+          Line.TestField(Quantity, ScopedQuantity(Scope, InvoiceLine.Quantity));
+        end;
       until InvoiceLine.Next() = 0;
       exit;
     end;
@@ -410,9 +473,12 @@ codeunit 90492 "BCSF Return Processor"
     Receipt.GetBySystemId(Entry."Record SystemId");
     Receipt.TestField("Sell-to Customer No.", Invoice."Sell-to Customer No.");
     repeat
-      ReceiptLine.Get(Receipt."No.", InvoiceLine."Line No.");
-      ReceiptLine.TestField("No.", InvoiceLine."No.");
-      ReceiptLine.TestField(Quantity, ReturnQuantity(InvoiceLine.Quantity, true));
+      LineIndex += 1;
+      if LineReturns(Context, NodeCode, LogicalKey, Scope, LineIndex, LineCount) then begin
+        ReceiptLine.Get(Receipt."No.", InvoiceLine."Line No.");
+        ReceiptLine.TestField("No.", InvoiceLine."No.");
+        ReceiptLine.TestField(Quantity, ScopedQuantity(Scope, InvoiceLine.Quantity));
+      end;
     until InvoiceLine.Next() = 0;
     Entry.SetRange("Artifact Code", 'RETURN-CREDIT');
     Entry.FindFirst();

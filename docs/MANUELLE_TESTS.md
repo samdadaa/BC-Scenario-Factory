@@ -35,7 +35,7 @@ Protokoll je Fall (ohne sensible Daten): BC-Version/Lokalisierung, Firma, Rolle,
 | ID | Funktion | Schritte | Erwartetes Ergebnis | Ergebnis |
 | --- | --- | --- | --- | --- |
 | MT-20 | Ungebuchte Belege | Großhandel Klein, Stufe „ungebuchte Belege“ starten. | Docs-Referenz: 15 Einkaufsbestellungen, 5 Verkaufsangebote, 12 Verkaufsaufträge, 3 Verkaufsrechnungen; keine Posten; Partner/Artikel stammen aus demselben Lauf. |  |
-| MT-21 | Gebuchte Belege (mit Zustimmung) | Stufe „gebuchte Belege“, Buchungszustimmung erteilen, starten. | Ohne Zustimmung Start gesperrt. Mit Zustimmung: Einkaufsrechnungen/Wareneingänge, Verkaufsrechnungen, Teilquoten nur bei Aufträgen; Angebote bleiben ungebucht. |  |
+| MT-21 | Gebuchte Belege | Stufe „gebuchte Belege“ wählen (keine separate Buchungsfreigabe mehr im Assistenten), starten. | Die Wahl der Stufe ist die Freigabe; bei „Nur Stammdaten“/„ungebuchte Belege“ wird nicht gebucht. Bei gebuchter Stufe: Einkaufsrechnungen/Wareneingänge, Verkaufsrechnungen, Teilquoten nur bei Aufträgen; Angebote bleiben ungebucht. |  |
 | MT-22 | Zahlungen und Ausgleich | Stufe Zahlungen/Ausgleich. | Zahlungen auf Bankkonto; Mix aus voll, Raten, Teilzahlung und offen; Rechnungsdatum ≤ Zahlungsdatum; Restbeträge nachvollziehbar. |  |
 | MT-23 | Gutschriften und Retouren | Folgeprozess Gutschriften/Retouren aktivieren. | Ungebuchte sowie teil-/vollgebuchte Gutschriften zu gebuchten Rechnungen; Rücksendebelege. |  |
 | MT-24 | Lagerbewegungen ohne WMS | Folgeprozess Lagerbewegungen aktivieren. | Zu-/Abgang, Inventurdifferenz, Umlagerung über Transitlager; Bestand je Lagerort/Datum nicht negativ. |  |
@@ -72,6 +72,18 @@ Protokoll je Fall (ohne sensible Daten): BC-Version/Lokalisierung, Firma, Rolle,
 | MT-54 | Qualitätsabschluss | Abgeschlossenen Lauf: Validierungsergebnisse öffnen. | Pflichtprüfungen Bestanden; Warnungen separat; Herkunft je Ergebnis nachvollziehbar. |  |
 | MT-55 | Sprache | Sitzung Deutsch, dann Englisch: Einrichtung, Assistent, Dashboard, Fehlermeldungen. | Alle Texte in der Sprache; keine unübersetzten Texte. |  |
 | MT-56 | Tastaturbedienung | Dashboard nur per Tastatur bedienen. | Fokus sichtbar, Aktionen erreichbar. |  |
+
+## E2. Drogerie (SF-059, nicht nativ geprüft)
+
+| ID | Funktion | Schritte | Erwartetes Ergebnis | Ergebnis |
+| --- | --- | --- | --- | --- |
+| MT-70 | Branchenwahl | Assistent: Kontenplan → Branche Drogerie → Klein → Stammdaten → Start. | Zusammenfassung nennt Drogerie, 30 Debitoren, 4 Kreditoren, 40 Artikel; Lager als Pflichtmodul gesperrt vorgewählt. |  |
+| MT-71 | Eigene Daten | Lauf Großhandel und Drogerie mit gleichem Seed vergleichen. | Artikel, Kategorien, Debitoren und Kreditoren unterscheiden sich vollständig; Artikel haben Attribute Marke/Produktlinie/Inhalt. |  |
+| MT-72 | Varianten | Artikel der Familien Duschgel, Lippenpflege, Tiersnack öffnen. | Zwei Artikelvarianten mit Barcode (Nummernbereich 29…); Artikel ohne Varianten (z. B. Müllbeutel) haben keine. |  |
+| MT-73 | Bestandsaufbau | Stufe gebuchte Belege, Klein/Mittel. | Einkaufsbelege mit 3–6 Zeilen; kein Verkaufsbeleg bleibt wegen fehlendem Bestand ungebucht (STOCK-Zähler 0, sonst dokumentieren). |  |
+| MT-74 | Retouren | Stufe Zahlungen/Ausgleich, Mittel. | Rund 10 % der Verkaufsrechnungen mit Retoure: 5 % alle Zeilen (volle Menge), 5 % eine Zeile (halbe Menge); gebuchte Rücklieferung und Gutschrift. |  |
+| MT-75 | Vorlagen | Vorlagenliste öffnen. | Vier Drogerie-Starter vorhanden; keine Buchungsfreigabe in den Vorlagen. |  |
+| MT-76 | Sprache | Assistent und Dashboard in DE und EN. | Branchenname und neue Texte übersetzt. |  |
 
 ## F. Konfigurationspaket und Test-App
 

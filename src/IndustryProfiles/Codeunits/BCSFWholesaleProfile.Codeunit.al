@@ -15,9 +15,47 @@ codeunit 90153 "BCSF Wholesale Profile"
       Error(DateRangeErr);
   end;
 
+  /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
+  procedure UseIndustry(NewIndustryCode: Code[20])
+  begin
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE']) then
+      Error(IndustryErr);
+    IndustryCode := NewIndustryCode;
+  end;
+
+  procedure IndustryCodeOrDefault(): Code[20]
+  begin
+    if IndustryCode = '' then
+      exit('TRADE');
+    exit(IndustryCode);
+  end;
+
+  procedure ProfileCode(): Code[20]
+  begin
+    exit(IndustryCodeOrDefault());
+  end;
+
+  procedure ProfileVersion(): Text[10]
+  begin
+    // ECOMMERCE version 1 is the drugstore package; version 3 of the same code is the older technical planning template.
+    if IndustryCodeOrDefault() = 'ECOMMERCE' then
+      exit('1');
+    exit('6');
+  end;
+
+  procedure IndustryCaption(): Text
+  begin
+    if IndustryCodeOrDefault() = 'ECOMMERCE' then
+      exit(DrugstoreLbl);
+    exit(WholesaleLbl);
+  end;
+
   procedure IsRequiredModule(ModuleType: Enum "BCSF Module Type"): Boolean
   begin
-    exit(ModuleType in [ModuleType::Sales, ModuleType::Purchasing, ModuleType::Inventory, ModuleType::Finance]);
+    if ModuleType in [ModuleType::Sales, ModuleType::Purchasing, ModuleType::Inventory, ModuleType::Finance] then
+      exit(true);
+    // The drugstore package always works with a warehouse location.
+    exit((IndustryCodeOrDefault() = 'ECOMMERCE') and (ModuleType = ModuleType::Warehouse));
   end;
 
   procedure LoadModules(AdditionalModules: Text; var TempModules: Record "BCSF Scenario Module" temporary)
@@ -109,6 +147,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       2: Factor := 100;
       else Error(SizeErr);
     end;
+    if IndustryCodeOrDefault() = 'ECOMMERCE' then
+      exit(DrugstoreQuantity(Size, Factor, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -119,6 +159,23 @@ codeunit 90153 "BCSF Wholesale Profile"
       Entity::SalesBlanketOrder: exit(BlanketQuantity(Size));
       Entity::SalesOrder: exit(12 * Factor);
       Entity::SalesInvoice: exit(3 * Factor);
+    end;
+    Error(SizeErr);
+  end;
+
+  // Retail: many customers and small baskets. Purchase documents group three to six positions, so about two purchase
+  // documents per five items (90 % posted or partially received) cover the stock of the whole assortment.
+  local procedure DrugstoreQuantity(Size: Integer; Factor: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(30 * Factor);
+      Entity::Vendor: exit(4 * Factor);
+      Entity::Item: exit(40 * Factor);
+      Entity::PurchaseOrder: exit(16 * Factor);
+      Entity::SalesQuote: exit(2 * Factor);
+      Entity::SalesBlanketOrder: exit(BlanketQuantity(Size));
+      Entity::SalesOrder: exit(12 * Factor);
+      Entity::SalesInvoice: exit(6 * Factor);
     end;
     Error(SizeErr);
   end;
@@ -192,10 +249,10 @@ codeunit 90153 "BCSF Wholesale Profile"
     if IsNullGuid(ScenarioId) then
       Error(SizeErr);
     Scenario."Scenario Id" := ScenarioId;
-    Scenario.Description := WholesaleLbl;
-    // Reuse the versioned trade assortment, partner catalog and immutable snapshot contract.
-    Scenario."Profile Code" := 'TRADE';
-    Scenario."Profile Version" := '6';
+    Scenario.Description := CopyStr(IndustryCaption(), 1, MaxStrLen(Scenario.Description));
+    // Reuse the versioned assortment, partner catalog and immutable snapshot contract of the selected package.
+    Scenario."Profile Code" := ProfileCode();
+    Scenario."Profile Version" := ProfileVersion();
     Scenario."Usage Mode" := "BCSF Usage Mode"::Functional;
     Scenario."Process Mode" := Mode;
     Scenario.Seed := Setup."Default Seed";
@@ -206,6 +263,9 @@ codeunit 90153 "BCSF Wholesale Profile"
       Scenario."Batch Size" := Setup."Default Batch Size";
     Scenario."Data Language" := Setup."Default Data Language";
     Scenario."B2C Percent" := 0;
+    // Retail: 90 % private customers, 10 % business customers.
+    if IndustryCodeOrDefault() = 'ECOMMERCE' then
+      Scenario."B2C Percent" := 90;
     if Packages.GetAppliedMode() = "BCSF Finance Mode"::Existing then
       Foundation.BindExistingScenario(Scenario);
     Scenario.Insert(true);
@@ -236,19 +296,34 @@ codeunit 90153 "BCSF Wholesale Profile"
         end;
         Target."Unposted Percent" := 100;
         if (Mode.AsInteger() >= 2) and Policy.IsDocument(Entity) and not (Entity in [Entity::SalesQuote, Entity::SalesBlanketOrder]) then begin
-          case Entity of
-            Entity::PurchaseOrder:
-              begin
-                Target."Posted Percent" := 60;
-                Target."Partial Percent" := 20;
-              end;
-            Entity::SalesOrder:
-              begin
-                Target."Posted Percent" := 50;
-                Target."Partial Percent" := 25;
-              end;
-            Entity::SalesInvoice: Target."Posted Percent" := 67;
-          end;
+          if IndustryCodeOrDefault() = 'ECOMMERCE' then
+            case Entity of
+              Entity::PurchaseOrder:
+                begin
+                  Target."Posted Percent" := 70;
+                  Target."Partial Percent" := 20;
+                end;
+              Entity::SalesOrder:
+                begin
+                  Target."Posted Percent" := 60;
+                  Target."Partial Percent" := 20;
+                end;
+              Entity::SalesInvoice: Target."Posted Percent" := 80;
+            end
+          else
+            case Entity of
+              Entity::PurchaseOrder:
+                begin
+                  Target."Posted Percent" := 60;
+                  Target."Partial Percent" := 20;
+                end;
+              Entity::SalesOrder:
+                begin
+                  Target."Posted Percent" := 50;
+                  Target."Partial Percent" := 25;
+                end;
+              Entity::SalesInvoice: Target."Posted Percent" := 67;
+            end;
           Target."Unposted Percent" := 100 - Target."Posted Percent" - Target."Partial Percent";
         end;
         Target.Insert(true);
@@ -280,7 +355,7 @@ codeunit 90153 "BCSF Wholesale Profile"
       Source.CaptureExisting(PurchaseSelected and (Purchases > 0), SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)))
     else begin
       SourceHeader.Get(SourceId);
-      Source.Capture(SourceId, 'TRADE', SourceHeader."Profile Version");
+      Source.Capture(SourceId, ProfileCode(), SourceHeader."Profile Version");
       Scenario."Profile Version" := SourceHeader."Profile Version";
     end;
     Scenario."Master Source Run Id" := SourceId;
@@ -342,6 +417,9 @@ codeunit 90153 "BCSF Wholesale Profile"
   end;
 
   var
+    IndustryCode: Code[20];
+    IndustryErr: Label 'The selected industry package is not supported.';
+    DrugstoreLbl: Label 'Drugstore company';
     GenerationErr: Label 'Select at least one executable process module and positive document quantities. Transactions require an unposted, posted or payment process mode.';
     DateRangeErr: Label 'Enter a starting date no later than yesterday and an ending date within the approved period.';
     ModulesErr: Label 'Select valid additional modules once. Required wholesale modules must remain selected.';

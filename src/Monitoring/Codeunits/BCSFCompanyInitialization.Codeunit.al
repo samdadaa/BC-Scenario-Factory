@@ -57,6 +57,7 @@ codeunit 90361 "BCSF Company Initialization"
             Error(JobErr);
         if not IsNullGuid(Setup."Industry Run Id") then
             exit;
+        Profile.UseIndustry(Setup."Industry Code");
         Profile.CheckSelection(Setup."Industry Size", Setup."Industry Process Mode");
         Profile.LoadModules(Setup."Industry Additional Modules", TempModules);
         CheckGenerationRequest(Setup."Industry Generation Kind", Setup."Industry Master Source Id", Setup."Industry Process Mode",
@@ -108,12 +109,14 @@ codeunit 90361 "BCSF Company Initialization"
                 PlanningProcessor.PrepareFoundation();
             if Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::CRM) then
                 CrmProcessor.PrepareFoundation();
-            if Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::Warehouse) then
+            // The drugstore package requires the warehouse module; required modules are not part of the additional-module list.
+            if (Setup."Industry Code" = 'ECOMMERCE') or Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::Warehouse) then
                 WarehouseProcessor.PrepareFoundation();
         end;
         EndingDate := Setup."Industry Ending Date";
         if EndingDate = 0D then
             EndingDate := Setup."Industry Date"; // Preserve already scheduled legacy requests.
+        Profile.UseIndustry(Setup."Industry Code");
         ScenarioId := Profile.CreateTemplateForId(CreateGuid(), Setup."Industry Size", Setup."Industry Process Mode", Setup."Industry Date", EndingDate, Setup."Industry Additional Modules");
         Profile.ConfigureGeneration(ScenarioId, Setup."Industry Generation Kind", Setup."Industry Master Source Id",
           Setup."Industry Purchase Selected", Setup."Industry Sales Selected", Setup."Industry Purchase Quantity",
@@ -163,6 +166,13 @@ codeunit 90361 "BCSF Company Initialization"
 
     [CommitBehavior(CommitBehavior::Error)]
     procedure StartConfigured(Mode: Enum "BCSF Finance Mode"; Size: Integer; ProcessMode: Enum "BCSF Process Mode"; PostingApproved: Boolean; AdditionalModules: Text; StartingDate: Date; EndingDate: Date; Kind: Enum "BCSF Generation Kind"; SourceId: Guid; PurchaseSelected: Boolean; SalesSelected: Boolean; Purchases: Integer; Orders: Integer; Quotes: Integer; Invoices: Integer; Blankets: Integer)
+    begin
+        StartConfigured(Mode, Size, ProcessMode, PostingApproved, AdditionalModules, StartingDate, EndingDate, Kind, SourceId,
+          PurchaseSelected, SalesSelected, Purchases, Orders, Quotes, Invoices, Blankets, '');
+    end;
+
+    [CommitBehavior(CommitBehavior::Error)]
+    procedure StartConfigured(Mode: Enum "BCSF Finance Mode"; Size: Integer; ProcessMode: Enum "BCSF Process Mode"; PostingApproved: Boolean; AdditionalModules: Text; StartingDate: Date; EndingDate: Date; Kind: Enum "BCSF Generation Kind"; SourceId: Guid; PurchaseSelected: Boolean; SalesSelected: Boolean; Purchases: Integer; Orders: Integer; Quotes: Integer; Invoices: Integer; Blankets: Integer; IndustryCode: Code[20])
     var
         Setup: Record "BCSF Factory Setup";
         Scenario: Record "BCSF Scenario";
@@ -175,6 +185,7 @@ codeunit 90361 "BCSF Company Initialization"
         Enqueue: Codeunit "Job Queue - Enqueue";
         Selection: Codeunit "BCSF Module Selection";
     begin
+        Profile.UseIndustry(IndustryCode);
         // Zero document quantities intentionally disable that process without invalidating the request.
         PurchaseSelected := PurchaseSelected and (Purchases > 0);
         SalesSelected := SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0));
@@ -213,6 +224,7 @@ codeunit 90361 "BCSF Company Initialization"
             Setup.Validate("Posting Enabled", true);
         Setup."Industry Finance Mode" := Mode;
         Setup."Industry Size" := Size;
+        Setup."Industry Code" := IndustryCode;
         Setup."Industry Additional Modules" := CopyStr(AdditionalModules, 1, MaxStrLen(Setup."Industry Additional Modules"));
         Setup."Industry Generation Kind" := Kind;
         Setup."Industry Master Source Id" := SourceId;
@@ -257,6 +269,7 @@ codeunit 90361 "BCSF Company Initialization"
         if (Previous."Industry Job Id" = Rec."Industry Job Id") and not IsNullGuid(Previous."Industry Job Id") then begin
             Rec.TestField("Industry Finance Mode", Previous."Industry Finance Mode");
             Rec.TestField("Industry Size", Previous."Industry Size");
+            Rec.TestField("Industry Code", Previous."Industry Code");
             Rec.TestField("Industry Additional Modules", Previous."Industry Additional Modules");
             Rec.TestField("Industry Process Mode", Previous."Industry Process Mode");
             Rec.TestField("Industry Date", Previous."Industry Date");
@@ -284,6 +297,7 @@ codeunit 90361 "BCSF Company Initialization"
         end else
             if not IsNullGuid(Rec."Industry Job Id") then begin
                 EnsureCanStartNewRequest(Previous);
+                Profile.UseIndustry(Rec."Industry Code");
                 Profile.LoadModules(Rec."Industry Additional Modules", TempModules);
                 Rec.TestField("Industry Run Id", CreateEmptyGuid());
                 Rec.TestField("Industry Date");
@@ -368,7 +382,7 @@ codeunit 90361 "BCSF Company Initialization"
             Source.CaptureExisting(PurchaseSelected and (Purchases > 0), SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)))
         else begin
             Header.Get(SourceId);
-            Source.Capture(SourceId, 'TRADE', Header."Profile Version");
+            Source.Capture(SourceId, Header."Profile Code", Header."Profile Version");
         end;
     end;
 
@@ -379,7 +393,7 @@ codeunit 90361 "BCSF Company Initialization"
         Source: Codeunit "BCSF Master Data Source";
     begin
         Header.Get(SourceId);
-        Source.Capture(SourceId, 'TRADE', Header."Profile Version");
+        Source.Capture(SourceId, Header."Profile Code", Header."Profile Version");
     end;
 
     procedure SelectMasterSource(var SourceId: Guid): Boolean
@@ -387,8 +401,8 @@ codeunit 90361 "BCSF Company Initialization"
         Header: Record "BCSF Run Header";
         Lookup: Page "BCSF Factory Dashboard";
     begin
-        Header.SetRange("Profile Code", 'TRADE');
-        Header.SetFilter("Profile Version", '5|6');
+        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE');
+        Header.SetFilter("Profile Version", '1|5|6');
         if Header.FindSet() then
             repeat
                 if CanUseSource(Header."Run Id") then

@@ -21,7 +21,11 @@ codeunit 90477 "BCSF Item Catalog"
   end;
 
   procedure SupportsProfile(Profile: Text; Version: Text): Boolean
+  var
+    Drugstore: Codeunit "BCSF Drugstore Catalog";
   begin
+    if Drugstore.Supports(Profile, Version) then
+      exit(true);
     if Version = '1' then
       exit(Profile in ['TECH-TRADE', 'TECH-BINS']);
     if (Version in ['4', '5', '6']) and (Profile = 'TRADE') then
@@ -38,6 +42,7 @@ codeunit 90477 "BCSF Item Catalog"
   var
     Contract: Codeunit "BCSF Contract JSON";
     Seed: Codeunit "BCSF Seed Engine";
+    Drugstore: Codeunit "BCSF Drugstore Catalog";
     Result: JsonObject;
     SampleContext: JsonObject;
     German: Boolean;
@@ -51,6 +56,9 @@ codeunit 90477 "BCSF Item Catalog"
   begin
     if not SupportsProfile(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) or (LogicalKey <= 0) then
       Error(ProfileErr);
+    // Branch packages with their own assortment never share the wholesale catalog.
+    if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
+      exit(Drugstore.BuildValues(Context, LogicalKey));
     if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6']) then
       exit(BuildWholesaleValues(Context, LogicalKey));

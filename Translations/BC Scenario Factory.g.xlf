@@ -978,6 +978,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = purchases, %2 = quotes, %3 = orders, %4 = invoices</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType DocumentsLbl</note>
         </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType DrugstoreLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 208276886" size-unit="char" translate="yes" xml:space="preserve">
           <source> Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1012,6 +1017,11 @@
           <source>Business dates: %1 to %2 (inclusive). Technical creation timestamps remain the actual creation time.</source>
           <note from="Developer" annotates="general" priority="2">%1 = starting date, %2 = ending date</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PeriodLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 4101769199" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Purchase orders (stock for the whole assortment, three to six positions each): 10% unposted, 20% partial, 70% fully invoiced; sales orders: 20% unposted, 20% partial, 60% fully invoiced; sales invoices: 20% unposted, 80% posted. Returns: 5% of the sales documents completely, 5% single lines. Rounded down per target; remaining units stay unposted.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PostingMixDrugstoreLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 3123272234" size-unit="char" translate="yes" xml:space="preserve">
           <source> Purchase orders: 20% unposted, 20% partial, 60% fully invoiced; sales orders: 25% unposted, 25% partial, 50% fully invoiced; sales invoices: 33% unposted, 67% posted. Rounded down per target; remaining units stay unposted.</source>
@@ -1099,7 +1109,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale is the first supported company package. Other industries are not yet executable.</source>
+          <source>Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -1107,6 +1117,11 @@
           <source>Industry</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wholesale,Drugstore</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 2333062506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Limits</source>
@@ -1133,21 +1148,6 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control ModuleExplanation - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 3451286186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posting approval</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingConsent - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 78775189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Explicitly authorizes standard receipts, shipments and invoices. Payment mode also posts and applies customer and vendor payments using a synthetic bank account without bank transmission.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingApproved - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 78775189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approve posting and selected follow-up processes</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingApproved - Property Caption</note>
-        </trans-unit>
         <trans-unit id="Page 1896398021 - Control 558393067 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>6 - Data and processes</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1164,7 +1164,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control EndingDate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 681458388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select unposted documents, standard purchase and sales posting, or additional payments and application. Posting requires explicit approval.</source>
+          <source>Select unposted documents, standard purchase and sales posting, or additional payments and application. Choosing a posting option authorizes standard receipts, shipments and invoices; with payments, customer and vendor payments are also posted and applied using a synthetic bank account without bank transmission.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control ProcessChoice - Property ToolTip</note>
         </trans-unit>
@@ -1219,7 +1219,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control SizeStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3857723770 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select the versioned wholesale quantities. Exact planned quantities appear before starting.</source>
+          <source>Select the versioned quantities of the chosen industry package. Exact planned quantities appear before starting.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control SizeChoice - Property ToolTip</note>
         </trans-unit>
@@ -2808,6 +2808,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DocumentsLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2953460591" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: payments, application and returns (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreFollowUpLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 777207359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: master data (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 695508380" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: posted documents with stock build-up (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstorePostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2643894237" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore test: unposted documents (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreUnpostedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 2707171134" size-unit="char" translate="yes" xml:space="preserve">
           <source>E-Commerce</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2943,6 +2963,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType DateRangeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore company</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType DrugstoreLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 1968610181" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select at least one executable process module and positive document quantities. Transactions require an unposted, posted or payment process mode.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2952,6 +2977,11 @@
           <source>Industry modules: %1.</source>
           <note from="Developer" annotates="general" priority="2">%1 = included module names</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType IncludedModulesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 2048034025" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The selected industry package is not supported.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType IndustryErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 2836870124" size-unit="char" translate="yes" xml:space="preserve">
           <source>This size exceeds the configured entity limit. Select a smaller size or review Factory Setup.</source>
@@ -2982,6 +3012,11 @@
           <source>Wholesale company</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType WholesaleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1777064832 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The drugstore assortment supports up to %1 unique products. Requested item key %2 is out of range.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = logical item key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Drugstore Catalog - NamedType CapacityErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1051735679 - NamedType 1981706351" size-unit="char" translate="yes" xml:space="preserve">
           <source>Technical Wholesale Items</source>
@@ -3897,6 +3932,11 @@
           <source>Diagnostics</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DiagnosticsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DrugstoreLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3898954772 - NamedType 2602988357" size-unit="char" translate="yes" xml:space="preserve">
           <source>Earliest start</source>
@@ -7967,6 +8007,11 @@
           <source>Scenario Factory warehouse</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Warehouse Processor - NamedType LocationLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2652049209 - NamedType 1360333109" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The standard receipt posting did not create a put-away document for purchase order %1. Check that the synthetic location requires put-away and does not use a put-away worksheet.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Warehouse Processor - NamedType NoPutAwayErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2652049209 - NamedType 2714761632" size-unit="char" translate="yes" xml:space="preserve">
           <source>Warehouse results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.</source>
