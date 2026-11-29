@@ -109,6 +109,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-057](#sf-057) | P2 | Zur Prüfung | Dashboard als Live Control Center (Laufstatus, Modulkarten, Aktivitätsfeed); native Abnahme offen |
 | [SF-058](#sf-058) | P2 | Zur Prüfung | Dashboard in drei Ansichten (Generierung, Mandantendaten, Läufe), Detail-Overlay, kompakter Kopf; native Abnahme offen; Kompaktierung 26.11.2026 (Logo, einzeiliger Kopf, kleinere Karten/Kacheln, flache Laufliste) lokal geprüft, nativ offen |
 | [SF-059](#sf-059) | P2 | Offen | Branchenpaket E-Commerce/Einzelhandel (Drogerie, 10 % Retouren, Varianten, Lager): Spezifikation und Umsetzung offen; Großhandel-Daten dürfen nicht wiederverwendet werden |
+| [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
 
 
 ## Ticketdetails
@@ -1087,6 +1088,22 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 - [ ] Offen: AL-Build, XLIFF-Sync, Laufzeitmessung, native Prüfung (klein/mittel, SKR03/SKR04/vorhandene Firma, Rechte, DE/EN, Dashboard-Drilldowns), Testobjekte nur auf ausdrücklichen Auftrag.
 
 **Abnahme:** [ ] Menschliche Abnahme offen.
+
+### SF-060 — Kontenplan: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix
+**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-017 (Finanzbasis) · Nutzerauftrag 29.11.2026
+
+**Ausgangslage:** Die Pakete 1.0.0–3.0.0 legten nur eine Buchungsgruppe (`INLAND03/04`), zwölf Konten (nur Erlös- und Wareneinkaufskonto mit Buchungsverknüpfung), eine MwSt.-Zeile (19 %) und eine Zeile der Buchungsmatrix an. Einkaufsrechnungen mit Sachkonten (Aufwand, Miete, 7 %-Ware) scheiterten, weil die Konten keine Gen./MwSt.-Produktbuchungsgruppe trugen und Matrixzeilen fehlten.
+
+**Umsetzung (Paketversion 4.0.0, nur für neu angewendete Kontenpläne; Mandanten mit 3.0.0 bleiben unverändert):** Reihenfolge wie beauftragt:
+1. **Buchungsgruppen:** MwSt.-Geschäftsgruppen `INLAND`, `EU`, `DRITT`; MwSt.-Produktgruppen 19 % (`INLAND`), `ERM` (7 %), `NULL` (0 %); Geschäftsbuchungsgruppen `INLAND`, `EU`, `DRITT`; Produktbuchungsgruppen `INLAND` (Waren 19 %), `DIENST` (Dienstleistung/Aufwand 19 %), `ERM`, `NULL` (jeweils mit Standard-MwSt.-Gruppe, Suffix `03`/`04`).
+2. **Sachkonten mit Verknüpfung:** neu `INPUTVAT7` (1571/1401), `OUTPUTVAT7` (1771/3801), `SALES7` (8300/4300), `SALES0` (8120/4120), `PURCH7` (3300/5300), `RENT` (4210/6310); Aufwandskonten `EXPENSE` und `OFFICE` erhalten Buchungsart Einkauf, `DIENST`, 19 %. Summenkonten und Berichtszeilen (Bilanz, GuV, BWA) enthalten die neuen Konten (unveränderte Formeln für 3.0.0).
+3. **MwSt.-Buchungsmatrix:** Inland 19 % (vorhanden), 7 % (mit Vor-/Umsatzsteuerkonto), 0 %; EU und Drittland für alle Produktgruppen mit 0 % (vereinfachte Testeinrichtung, ausdrücklich keine steuerrechtlich vollständige Abbildung).
+4. **Buchungsmatrix (Allgemeine Buchungsmatrix):** Geschäfts-/Produktgruppenkombinationen für Inland, EU, Drittland und leere Geschäftsgruppe mit Erlös-, Einkaufs-, Kosten- und Abgrenzungskonten.
+
+**Nicht umgesetzt / Grenzen:** Kein Nachrüsten bestehender Mandanten (Paket 3.0.0 oder Mandanten mit Sachposten). Keine Reverse-Charge-/Innergemeinschaftliche-Logik, keine weiteren Steuersätze, keine Kontenplanerweiterung über die genannten Konten hinaus. Option „Vorhandene BC-Einrichtung verwenden“ unverändert. **Zu prüfen:** native Prüfung SKR03 und SKR04 (frische Firma): Einkaufsrechnung mit Sachkonto (19 %, 7 %, 0 %), Verkaufsrechnung mit Sachkonto, Bilanz/GuV/BWA ohne Differenz, vorhandene 3.0.0-Firma unverändert, DE/EN.
+
+**Belege:** [BCSFFinancePackageMgt.Codeunit.al](src/Finance/Codeunits/BCSFFinancePackageMgt.Codeunit.al) (`ExtendedGroups`, `AccountLink`, `ExtendedVATMatrix`, `ExtendedGeneralMatrix`), `Translations/sf059.de.json`.
+**Abnahme:** [ ] Menschliche Abnahme offen; nicht kompiliert.
 
 ### Detaillierte Arbeitspakete für bereits bestehende offene Modultickets
 

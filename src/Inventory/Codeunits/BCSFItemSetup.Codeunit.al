@@ -65,9 +65,13 @@ codeunit 90478 "BCSF Item Setup"
     General.SetRange("Gen. Bus. Posting Group", Contract.GetCode(Settings, 'genBus'));
     CodeValue := Scenario."Item Product Group";
     if CodeValue = '' then begin
-      if General.Count() <> 1 then
-        Error(AmbiguousErr, General.TableCaption());
-      General.FindFirst();
+      if General.Count() = 1 then
+        General.FindFirst()
+      else
+        // The extended chart package (4.0.0) has several rows per business group; its trade default uses the
+        // same code for business and product group. Anything else stays ambiguous and must be selected.
+        if not General.Get(Contract.GetCode(Settings, 'genBus'), Contract.GetCode(Settings, 'genBus')) then
+          Error(AmbiguousErr, General.TableCaption());
       CodeValue := General."Gen. Prod. Posting Group";
     end;
     Settings.Add('genProduct', CodeValue);
@@ -75,9 +79,12 @@ codeunit 90478 "BCSF Item Setup"
     VAT.SetRange("VAT Bus. Posting Group", Contract.GetCode(Settings, 'vatBus'));
     CodeValue := Scenario."Item VAT Product Group";
     if CodeValue = '' then begin
-      if VAT.Count() <> 1 then
-        Error(AmbiguousErr, VAT.TableCaption());
-      VAT.FindFirst();
+      if VAT.Count() = 1 then
+        VAT.FindFirst()
+      else
+        // Same rule as for the general posting matrix: the package default uses one code for business and product group.
+        if not VAT.Get(Contract.GetCode(Settings, 'vatBus'), Contract.GetCode(Settings, 'vatBus')) then
+          Error(AmbiguousErr, VAT.TableCaption());
       CodeValue := VAT."VAT Prod. Posting Group";
     end;
     Settings.Add('vatProduct', CodeValue);

@@ -84,6 +84,7 @@ Protokoll je Fall (ohne sensible Daten): BC-Version/Lokalisierung, Firma, Rolle,
 | MT-74 | Retouren | Stufe Zahlungen/Ausgleich, Mittel. | Rund 10 % der Verkaufsrechnungen mit Retoure: 5 % alle Zeilen (volle Menge), 5 % eine Zeile (halbe Menge); gebuchte Rücklieferung und Gutschrift. |  |
 | MT-75 | Vorlagen | Vorlagenliste öffnen. | Vier Drogerie-Starter vorhanden; keine Buchungsfreigabe in den Vorlagen. |  |
 | MT-76 | Sprache | Assistent und Dashboard in DE und EN. | Branchenname und neue Texte übersetzt. |  |
+| MT-80 | Kontenplan 4.0.0 | Frische Firma, SKR03 und SKR04 einrichten; Einkaufsrechnung mit Sachkonto (Aufwand 19 %, Miete 0 %, Wareneingang 7 %) und Verkaufsrechnung mit Erlöskonto 7 % buchen. | Buchung ohne Fehler zu Buchungsgruppen oder MwSt.-Matrix; Bilanz, GuV und BWA ohne Differenz; Firma mit Paket 3.0.0 bleibt unverändert. |  |
 
 ## F. Konfigurationspaket und Test-App
 

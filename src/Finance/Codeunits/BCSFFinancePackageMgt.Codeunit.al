@@ -12,6 +12,7 @@ using Microsoft.Finance.GeneralLedger.Journal;
 using Microsoft.Finance.GeneralLedger.Ledger;
 using Microsoft.Finance.GeneralLedger.Setup;
 using Microsoft.Finance.VAT.Setup;
+using Microsoft.Foundation.Enums;
 using Microsoft.Foundation.NoSeries;
 using Microsoft.Foundation.Address;
 using Microsoft.Foundation.PaymentTerms;
@@ -232,7 +233,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
             Ledger.LockTable();
         AllowCreate := Ledger.IsEmpty();
         if Package.Get(PackageKeyTok) then begin
-            if (Package.Mode <> Mode) or (Package."Reference Year" <> 2026) or not (Package.Version in ['1.0.0', '2.0.0', VersionTok]) then begin
+            if (Package.Mode <> Mode) or (Package."Reference Year" <> 2026) or not (Package.Version in ['1.0.0', '2.0.0', '3.0.0', VersionTok]) then begin
                 if Write then
                     Error(ApplyBlockedErr);
                 SetupManager.AddFinding(TempDiff, Format(Mode), true, DifferentPackageLbl, ResolveLbl);
@@ -261,15 +262,22 @@ codeunit 90400 "BCSF Finance Package Mgt"
         GenBusiness(GroupCode, Write, AllowCreate, TempDiff);
         GenProduct(GroupCode, Write, AllowCreate, TempDiff);
         InventoryGroup(GroupCode, Write, AllowCreate, TempDiff);
+        // Order of the extended setup: posting groups, then G/L accounts linked to them, then the VAT and general posting matrices.
+        if IsExtended(Mode) then
+            ExtendedGroups(Mode, Write, AllowCreate, TempDiff);
         BuildAccounts(Mode, AccountNos, Write, AllowCreate, TempDiff);
         CustomerGroup(GroupCode, AccountNos.Get('AR'), Write, AllowCreate, TempDiff);
         VendorGroup(GroupCode, AccountNos.Get('AP'), Write, AllowCreate, TempDiff);
         VATMatrix(GroupCode, AccountNos.Get('INPUTVAT'), AccountNos.Get('OUTPUTVAT'), Write, AllowCreate, TempDiff);
+        if IsExtended(Mode) then
+            ExtendedVATMatrix(Mode, AccountNos, Write, AllowCreate, TempDiff);
         GenMatrix(GroupCode, GroupCode, AccountNos.Get('SALES'), AccountNos.Get('PURCHASES'),
           AccountNos.Get('COST'), AccountNos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
         // BC also uses the blank business group for inventory-only adjustments.
         GenMatrix('', GroupCode, AccountNos.Get('SALES'), AccountNos.Get('PURCHASES'),
           AccountNos.Get('COST'), AccountNos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+        if IsExtended(Mode) then
+            ExtendedGeneralMatrix(Mode, AccountNos, Write, AllowCreate, TempDiff);
         InventoryMatrix('', GroupCode, AccountNos.Get('STOCK'), AccountNos.Get('INTERIMSTOCK'), Write, AllowCreate, TempDiff);
         if Inventory.ReadPermission() then
             if Inventory.Get() and (Initializing or Inventory."Location Mandatory") and Location.ReadPermission() then begin
@@ -289,6 +297,222 @@ codeunit 90400 "BCSF Finance Package Mgt"
             if SetupManager.HasBlockers(TempDiff) then
                 ThrowFirstBlocker(TempDiff);
         end;
+    end;
+
+    local procedure IsExtended(Mode: Enum "BCSF Finance Mode"): Boolean
+    begin
+        // Version 4.0.0 adds the posting group set, linked accounts and matrices below. Companies with 3.0.0 stay as they are.
+        exit((Mode in [Mode::SKR03, Mode::SKR04]) and (GetVersion(Mode) = VersionTok));
+    end;
+
+    local procedure GroupSuffix(Mode: Enum "BCSF Finance Mode"): Code[2]
+    begin
+        if Mode = Mode::SKR03 then
+            exit('03');
+        exit('04');
+    end;
+
+    /// <summary>Posting group codes of the extended set. Domestic 19% is the existing common code.</summary>
+    local procedure ExtraGroup(Mode: Enum "BCSF Finance Mode"; Kind: Text): Code[20]
+    begin
+        exit(CopyStr(Kind + GroupSuffix(Mode), 1, 20));
+    end;
+
+    /// <summary>Links a G/L account role to its posting type and product groups. False when the role carries no link in this package version.</summary>
+    local procedure AccountLink(Mode: Enum "BCSF Finance Mode"; RoleCode: Code[20]; var PostingType: Enum "General Posting Type"; var GenProduct: Code[20]; var VATProduct: Code[20]): Boolean
+    begin
+        if GetVersion(Mode) = '1.0.0' then
+            exit(false);
+        case RoleCode of
+            'SALES':
+                begin
+                    PostingType := PostingType::Sale;
+                    GenProduct := GetTestPostingGroup(Mode);
+                    VATProduct := GetTestPostingGroup(Mode);
+                    exit(true);
+                end;
+            'PURCHASES':
+                begin
+                    PostingType := PostingType::Purchase;
+                    GenProduct := GetTestPostingGroup(Mode);
+                    VATProduct := GetTestPostingGroup(Mode);
+                    exit(true);
+                end;
+        end;
+        if not IsExtended(Mode) then
+            exit(false);
+        case RoleCode of
+            'EXPENSE', 'OFFICE':
+                begin
+                    PostingType := PostingType::Purchase;
+                    GenProduct := ExtraGroup(Mode, 'DIENST');
+                    VATProduct := GetTestPostingGroup(Mode);
+                    exit(true);
+                end;
+            'RENT':
+                begin
+                    PostingType := PostingType::Purchase;
+                    GenProduct := ExtraGroup(Mode, 'NULL');
+                    VATProduct := ExtraGroup(Mode, 'NULL');
+                    exit(true);
+                end;
+            'PURCH7':
+                begin
+                    PostingType := PostingType::Purchase;
+                    GenProduct := ExtraGroup(Mode, 'ERM');
+                    VATProduct := ExtraGroup(Mode, 'ERM');
+                    exit(true);
+                end;
+            'SALES7':
+                begin
+                    PostingType := PostingType::Sale;
+                    GenProduct := ExtraGroup(Mode, 'ERM');
+                    VATProduct := ExtraGroup(Mode, 'ERM');
+                    exit(true);
+                end;
+            'SALES0':
+                begin
+                    PostingType := PostingType::Sale;
+                    GenProduct := ExtraGroup(Mode, 'NULL');
+                    VATProduct := ExtraGroup(Mode, 'NULL');
+                    exit(true);
+                end;
+        end;
+        exit(false);
+    end;
+
+    /// <summary>Account numbers of the given roles that exist in this package version, joined for a totaling filter.</summary>
+    local procedure Pick(Nos: Dictionary of [Code[20], Code[20]]; Roles: Text): Text
+    var
+        Role: Text;
+        Result: Text;
+    begin
+        foreach Role in Roles.Split(',') do
+            if Nos.ContainsKey(CopyStr(Role, 1, 20)) then begin
+                if Result <> '' then
+                    Result += '|';
+                Result += Nos.Get(CopyStr(Role, 1, 20));
+            end;
+        exit(Result);
+    end;
+
+    local procedure ExtendedGroups(Mode: Enum "BCSF Finance Mode"; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Domestic: Code[20];
+    begin
+        Domestic := GetTestPostingGroup(Mode);
+        // VAT business, VAT product, general business and general product groups. EU and third country are simplified tests with 0% VAT.
+        VATBusinessNamed(ExtraGroup(Mode, 'EU'), EuGroupLbl, Write, AllowCreate, TempDiff);
+        VATBusinessNamed(ExtraGroup(Mode, 'DRITT'), ThirdGroupLbl, Write, AllowCreate, TempDiff);
+        VATProductNamed(ExtraGroup(Mode, 'ERM'), ReducedGroupLbl, Write, AllowCreate, TempDiff);
+        VATProductNamed(ExtraGroup(Mode, 'NULL'), ZeroGroupLbl, Write, AllowCreate, TempDiff);
+        GenBusinessNamed(ExtraGroup(Mode, 'EU'), EuGroupLbl, ExtraGroup(Mode, 'EU'), Write, AllowCreate, TempDiff);
+        GenBusinessNamed(ExtraGroup(Mode, 'DRITT'), ThirdGroupLbl, ExtraGroup(Mode, 'DRITT'), Write, AllowCreate, TempDiff);
+        GenProductNamed(ExtraGroup(Mode, 'DIENST'), ServiceGroupLbl, Domestic, Write, AllowCreate, TempDiff);
+        GenProductNamed(ExtraGroup(Mode, 'ERM'), ReducedGroupLbl, ExtraGroup(Mode, 'ERM'), Write, AllowCreate, TempDiff);
+        GenProductNamed(ExtraGroup(Mode, 'NULL'), ZeroGroupLbl, ExtraGroup(Mode, 'NULL'), Write, AllowCreate, TempDiff);
+    end;
+
+    local procedure VATBusinessNamed(GroupCode: Code[20]; Description: Text[100]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Expected: Record "VAT Business Posting Group";
+        MatchFields: List of [Integer];
+    begin
+        Expected.Init();
+        Expected."Code" := GroupCode;
+        Expected.Description := Description;
+        if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff) then
+            Expected.Insert(true);
+    end;
+
+    local procedure VATProductNamed(GroupCode: Code[20]; Description: Text[100]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Expected: Record "VAT Product Posting Group";
+        MatchFields: List of [Integer];
+    begin
+        Expected.Init();
+        Expected."Code" := GroupCode;
+        Expected.Description := Description;
+        if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff) then
+            Expected.Insert(true);
+    end;
+
+    local procedure GenBusinessNamed(GroupCode: Code[20]; Description: Text[100]; DefaultVATBusiness: Code[20]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Expected: Record "Gen. Business Posting Group";
+        MatchFields: List of [Integer];
+    begin
+        Expected.Init();
+        Expected."Code" := GroupCode;
+        Expected.Description := Description;
+        Expected."Def. VAT Bus. Posting Group" := DefaultVATBusiness;
+        Expected."Auto Insert Default" := true;
+        MatchFields.Add(Expected.FieldNo("Def. VAT Bus. Posting Group"));
+        MatchFields.Add(Expected.FieldNo("Auto Insert Default"));
+        if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff) then
+            Expected.Insert(true);
+    end;
+
+    local procedure GenProductNamed(GroupCode: Code[20]; Description: Text[100]; DefaultVATProduct: Code[20]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Expected: Record "Gen. Product Posting Group";
+        MatchFields: List of [Integer];
+    begin
+        Expected.Init();
+        Expected."Code" := GroupCode;
+        Expected.Description := Description;
+        Expected."Def. VAT Prod. Posting Group" := DefaultVATProduct;
+        Expected."Auto Insert Default" := true;
+        MatchFields.Add(Expected.FieldNo("Def. VAT Prod. Posting Group"));
+        MatchFields.Add(Expected.FieldNo("Auto Insert Default"));
+        if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff) then
+            Expected.Insert(true);
+    end;
+
+    local procedure ExtendedVATMatrix(Mode: Enum "BCSF Finance Mode"; Nos: Dictionary of [Code[20], Code[20]]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Domestic: Code[20];
+        Reduced: Code[20];
+        Zero: Code[20];
+        EU: Code[20];
+        Third: Code[20];
+    begin
+        Domestic := GetTestPostingGroup(Mode);
+        Reduced := ExtraGroup(Mode, 'ERM');
+        Zero := ExtraGroup(Mode, 'NULL');
+        EU := ExtraGroup(Mode, 'EU');
+        Third := ExtraGroup(Mode, 'DRITT');
+        // Domestic: 7% and 0% next to the existing 19% row.
+        VATMatrixRow(Domestic, Reduced, 'BCSF7', 7, Nos.Get('INPUTVAT7'), Nos.Get('OUTPUTVAT7'), Write, AllowCreate, TempDiff);
+        VATMatrixRow(Domestic, Zero, 'BCSF0', 0, '', '', Write, AllowCreate, TempDiff);
+        // EU and third country: every product group exists with 0% so that no document stops on a missing matrix row.
+        VATMatrixRow(EU, Domestic, 'BCSFEU', 0, '', '', Write, AllowCreate, TempDiff);
+        VATMatrixRow(EU, Reduced, 'BCSFEU', 0, '', '', Write, AllowCreate, TempDiff);
+        VATMatrixRow(EU, Zero, 'BCSFEU', 0, '', '', Write, AllowCreate, TempDiff);
+        VATMatrixRow(Third, Domestic, 'BCSFNON', 0, '', '', Write, AllowCreate, TempDiff);
+        VATMatrixRow(Third, Reduced, 'BCSFNON', 0, '', '', Write, AllowCreate, TempDiff);
+        VATMatrixRow(Third, Zero, 'BCSFNON', 0, '', '', Write, AllowCreate, TempDiff);
+    end;
+
+    local procedure ExtendedGeneralMatrix(Mode: Enum "BCSF Finance Mode"; Nos: Dictionary of [Code[20], Code[20]]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    var
+        Domestic: Code[20];
+        Business: Code[20];
+        BusinessCodes: List of [Code[20]];
+    begin
+        Domestic := GetTestPostingGroup(Mode);
+        BusinessCodes.Add(Domestic);
+        BusinessCodes.Add(ExtraGroup(Mode, 'EU'));
+        BusinessCodes.Add(ExtraGroup(Mode, 'DRITT'));
+        BusinessCodes.Add('');
+        foreach Business in BusinessCodes do begin
+            GenMatrix(Business, ExtraGroup(Mode, 'DIENST'), Nos.Get('SALES'), Nos.Get('EXPENSE'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+            GenMatrix(Business, ExtraGroup(Mode, 'ERM'), Nos.Get('SALES7'), Nos.Get('PURCH7'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+            GenMatrix(Business, ExtraGroup(Mode, 'NULL'), Nos.Get('SALES0'), Nos.Get('RENT'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+        end;
+        // Goods (19%) for the EU and third country partners; the domestic and blank rows already exist.
+        GenMatrix(ExtraGroup(Mode, 'EU'), Domestic, Nos.Get('SALES'), Nos.Get('PURCHASES'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+        GenMatrix(ExtraGroup(Mode, 'DRITT'), Domestic, Nos.Get('SALES'), Nos.Get('PURCHASES'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
     end;
 
     local procedure BuildAccounts(Mode: Enum "BCSF Finance Mode"; var Nos: Dictionary of [Code[20], Code[20]]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
@@ -329,11 +553,26 @@ codeunit 90400 "BCSF Finance Package Mgt"
                 false, Write, AllowCreate, TempDiff);
             AddAccount(Mode, Nos, 'CASH', '1000', '1600', CashLbl, "G/L Account Category"::Assets,
                 true, Write, AllowCreate, TempDiff);
-            TotalAccount('1998', AssetsLbl, Nos.Get('BANK') + '|' + Nos.Get('CASH') + '|' + Nos.Get('AR') + '|' + Nos.Get('STOCK') + '|' + Nos.Get('INTERIMSTOCK') + '|' + Nos.Get('INPUTVAT'),
+            if IsExtended(Mode) then begin
+                // Accounts of the other tax rates and typical expense types, linked to the posting groups created before.
+                AddAccount(Mode, Nos, 'INPUTVAT7', '1571', '1401', InputVAT7Lbl, "G/L Account Category"::Assets,
+                    false, Write, AllowCreate, TempDiff);
+                AddAccount(Mode, Nos, 'OUTPUTVAT7', '1771', '3801', OutputVAT7Lbl, "G/L Account Category"::Liabilities,
+                    false, Write, AllowCreate, TempDiff);
+                AddAccount(Mode, Nos, 'SALES7', '8300', '4300', Sales7Lbl, "G/L Account Category"::Income,
+                    true, Write, AllowCreate, TempDiff);
+                AddAccount(Mode, Nos, 'SALES0', '8120', '4120', Sales0Lbl, "G/L Account Category"::Income,
+                    true, Write, AllowCreate, TempDiff);
+                AddAccount(Mode, Nos, 'PURCH7', '3300', '5300', Purchases7Lbl, "G/L Account Category"::"Cost of Goods Sold",
+                    true, Write, AllowCreate, TempDiff);
+                AddAccount(Mode, Nos, 'RENT', '4210', '6310', RentLbl, "G/L Account Category"::Expense,
+                    true, Write, AllowCreate, TempDiff);
+            end;
+            TotalAccount('1998', AssetsLbl, Pick(Nos, 'BANK,CASH,AR,STOCK,INTERIMSTOCK,INPUTVAT,INPUTVAT7'),
                 "G/L Account Category"::Assets, Write, AllowCreate, TempDiff);
-            TotalAccount('3998', LiabEquityLbl, Nos.Get('AP') + '|' + Nos.Get('OUTPUTVAT') + '|' + Nos.Get('ACCRUAL') + '|' + Nos.Get('EQUITY'),
+            TotalAccount('3998', LiabEquityLbl, Pick(Nos, 'AP,OUTPUTVAT,OUTPUTVAT7,ACCRUAL,EQUITY'),
                 "G/L Account Category"::Liabilities, Write, AllowCreate, TempDiff);
-            TotalAccount('9998', ProfitLbl, Nos.Get('SALES') + '|' + Nos.Get('PURCHASES') + '|' + Nos.Get('COST') + '|' + Nos.Get('EXPENSE') + '|' + Nos.Get('OFFICE'),
+            TotalAccount('9998', ProfitLbl, Pick(Nos, 'SALES,SALES7,SALES0,PURCHASES,PURCH7,COST,EXPENSE,OFFICE,RENT'),
                 "G/L Account Category"::Income, Write, AllowCreate, TempDiff);
         end;
     end;
@@ -342,8 +581,13 @@ codeunit 90400 "BCSF Finance Package Mgt"
     var
         Expected: Record "G/L Account";
         MatchFields: List of [Integer];
+        PostingType: Enum "General Posting Type";
+        LinkGenProduct: Code[20];
+        LinkVATProduct: Code[20];
+        HasLink: Boolean;
     begin
         Expected.Init();
+        HasLink := AccountLink(Mode, RoleCode, PostingType, LinkGenProduct, LinkVATProduct);
         if Mode = Mode::SKR03 then
             Expected."No." := SKR03No
         else
@@ -357,13 +601,10 @@ codeunit 90400 "BCSF Finance Package Mgt"
             Expected."Income/Balance" := Expected."Income/Balance"::"Income Statement"
         else
             Expected."Income/Balance" := Expected."Income/Balance"::"Balance Sheet";
-        if (GetVersion(Mode) <> '1.0.0') and (RoleCode in ['SALES', 'PURCHASES']) then begin
-            Expected."Gen. Prod. Posting Group" := GetTestPostingGroup(Mode);
-            Expected."VAT Prod. Posting Group" := GetTestPostingGroup(Mode);
-            if RoleCode = 'SALES' then
-                Expected."Gen. Posting Type" := Expected."Gen. Posting Type"::Sale
-            else
-                Expected."Gen. Posting Type" := Expected."Gen. Posting Type"::Purchase;
+        if HasLink then begin
+            Expected."Gen. Prod. Posting Group" := LinkGenProduct;
+            Expected."VAT Prod. Posting Group" := LinkVATProduct;
+            Expected."Gen. Posting Type" := PostingType;
         end;
         MatchFields.Add(Expected.FieldNo("Account Type"));
         MatchFields.Add(Expected.FieldNo("Account Category"));
@@ -379,9 +620,9 @@ codeunit 90400 "BCSF Finance Package Mgt"
         if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff)
         then begin
             Expected.Validate(Name, AccountName);
-            if (GetVersion(Mode) <> '1.0.0') and (RoleCode in ['SALES', 'PURCHASES']) then begin
-                Expected.Validate("Gen. Prod. Posting Group", GetTestPostingGroup(Mode));
-                Expected.Validate("VAT Prod. Posting Group", GetTestPostingGroup(Mode));
+            if HasLink then begin
+                Expected.Validate("Gen. Prod. Posting Group", LinkGenProduct);
+                Expected.Validate("VAT Prod. Posting Group", LinkVATProduct);
             end;
             Expected.Insert(true);
         end;
@@ -537,15 +778,20 @@ codeunit 90400 "BCSF Finance Package Mgt"
     end;
 
     local procedure VATMatrix(GroupCode: Code[20]; PurchaseVATNo: Code[20]; SalesVATNo: Code[20]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+    begin
+        VATMatrixRow(GroupCode, GroupCode, 'BCSF19', 19, PurchaseVATNo, SalesVATNo, Write, AllowCreate, TempDiff);
+    end;
+
+    local procedure VATMatrixRow(BusinessCode: Code[20]; ProductCode: Code[20]; Identifier: Code[20]; Percent: Decimal; PurchaseVATNo: Code[20]; SalesVATNo: Code[20]; Write: Boolean; AllowCreate: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
     var
         Expected: Record "VAT Posting Setup";
         MatchFields: List of [Integer];
     begin
         Expected.Init();
-        Expected."VAT Bus. Posting Group" := GroupCode;
-        Expected."VAT Prod. Posting Group" := GroupCode;
-        Expected."VAT Identifier" := 'BCSF19';
-        Expected."VAT %" := 19;
+        Expected."VAT Bus. Posting Group" := BusinessCode;
+        Expected."VAT Prod. Posting Group" := ProductCode;
+        Expected."VAT Identifier" := Identifier;
+        Expected."VAT %" := Percent;
         Expected."VAT Calculation Type" := Expected."VAT Calculation Type"::"Normal VAT";
         Expected."Sales VAT Account" := SalesVATNo;
         Expected."Purchase VAT Account" := PurchaseVATNo;
@@ -773,18 +1019,18 @@ codeunit 90400 "BCSF Finance Package Mgt"
             ReportLine(BS, 10000, 'BANK', BankLbl, Nos.Get('BANK'), false, Write, AllowCreate, TempDiff);
         ReportLine(BS, 20000, 'AR', ReceivableLbl, Nos.Get('AR'), false, Write, AllowCreate, TempDiff);
         ReportLine(BS, 30000, 'STOCK', StockLbl, Nos.Get('STOCK') + '|' + Nos.Get('INTERIMSTOCK'), false, Write, AllowCreate, TempDiff);
-        ReportLine(BS, 40000, 'INVAT', InputVATLbl, Nos.Get('INPUTVAT'), false, Write, AllowCreate, TempDiff);
+        ReportLine(BS, 40000, 'INVAT', InputVATLbl, Pick(Nos, 'INPUTVAT,INPUTVAT7'), false, Write, AllowCreate, TempDiff);
         ReportLine(BS, 50000, 'ASSETS', AssetsLbl, 'BANK+AR+STOCK+INVAT', true, Write, AllowCreate, TempDiff);
         ReportLine(BS, 60000, 'AP', PayableLbl, Nos.Get('AP') + '|' + Nos.Get('ACCRUAL'), false, Write, AllowCreate, TempDiff);
-        ReportLine(BS, 70000, 'OUTVAT', OutputVATLbl, Nos.Get('OUTPUTVAT'), false, Write, AllowCreate, TempDiff);
+        ReportLine(BS, 70000, 'OUTVAT', OutputVATLbl, Pick(Nos, 'OUTPUTVAT,OUTPUTVAT7'), false, Write, AllowCreate, TempDiff);
         ReportLine(BS, 80000, 'EQUITY', EquityLbl, Nos.Get('EQUITY'), false, Write, AllowCreate, TempDiff);
-        ReportLine(BS, 90000, 'RESULT', ProfitLbl, Nos.Get('SALES') + '|' + Nos.Get('PURCHASES') + '|' + Nos.Get('COST') + '|' + Nos.Get('EXPENSE') + '|' + Nos.Get('OFFICE'), false, Write, AllowCreate, TempDiff);
+        ReportLine(BS, 90000, 'RESULT', ProfitLbl, Pick(Nos, 'SALES,SALES7,SALES0,PURCHASES,PURCH7,COST,EXPENSE,OFFICE,RENT'), false, Write, AllowCreate, TempDiff);
         ReportLine(BS, 100000, 'TOTAL', LiabEquityLbl, 'AP+OUTVAT+EQUITY+RESULT', true, Write, AllowCreate, TempDiff);
-        ReportLine(PL, 10000, 'SALES', SalesLbl, Nos.Get('SALES'), false, Write, AllowCreate, TempDiff);
-        ReportLine(PL, 20000, 'COGS', CostLbl, Nos.Get('PURCHASES') + '|' + Nos.Get('COST'), false, Write, AllowCreate, TempDiff);
-        ReportLine(PL, 30000, 'OPEX', ExpenseLbl, Nos.Get('EXPENSE') + '|' + Nos.Get('OFFICE'), false, Write, AllowCreate, TempDiff);
+        ReportLine(PL, 10000, 'SALES', SalesLbl, Pick(Nos, 'SALES,SALES7,SALES0'), false, Write, AllowCreate, TempDiff);
+        ReportLine(PL, 20000, 'COGS', CostLbl, Pick(Nos, 'PURCHASES,PURCH7,COST'), false, Write, AllowCreate, TempDiff);
+        ReportLine(PL, 30000, 'OPEX', ExpenseLbl, Pick(Nos, 'EXPENSE,OFFICE,RENT'), false, Write, AllowCreate, TempDiff);
         ReportLine(PL, 40000, 'RESULT', ProfitLbl, 'SALES+COGS+OPEX', true, Write, AllowCreate, TempDiff);
-        if GetVersion(GetAppliedModeForPrefix(Prefix)) = '3.0.0' then
+        if GetVersion(GetAppliedModeForPrefix(Prefix)) in ['3.0.0', VersionTok] then
             BuildOperatingReport(Prefix, PLCol, Nos, Write, AllowCreate, TempDiff);
         Report(BS, BSCol, BalanceLbl, Write, AllowCreate, TempDiff);
         Report(PL, PLCol, IncomeLbl, Write, AllowCreate, TempDiff);
@@ -804,10 +1050,10 @@ codeunit 90400 "BCSF Finance Package Mgt"
         Code := Prefix + '-BWA';
         CheckReportKeys(Code, ColumnCode, 60000, Write, TempDiff);
         RowHeader(Code, OperatingLbl, Write, AllowCreate, TempDiff);
-        ReportLine(Code, 10000, 'SALES', SalesLbl, Nos.Get('SALES'), false, Write, AllowCreate, TempDiff);
-        ReportLine(Code, 20000, 'COGS', CostLbl, Nos.Get('PURCHASES') + '|' + Nos.Get('COST'), false, Write, AllowCreate, TempDiff);
+        ReportLine(Code, 10000, 'SALES', SalesLbl, Pick(Nos, 'SALES,SALES7,SALES0'), false, Write, AllowCreate, TempDiff);
+        ReportLine(Code, 20000, 'COGS', CostLbl, Pick(Nos, 'PURCHASES,PURCH7,COST'), false, Write, AllowCreate, TempDiff);
         ReportLine(Code, 30000, 'GROSS', GrossLbl, 'SALES+COGS', true, Write, AllowCreate, TempDiff);
-        ReportLine(Code, 40000, 'OPEX', ExpenseLbl, Nos.Get('EXPENSE') + '|' + Nos.Get('OFFICE'), false, Write, AllowCreate, TempDiff);
+        ReportLine(Code, 40000, 'OPEX', ExpenseLbl, Pick(Nos, 'EXPENSE,OFFICE,RENT'), false, Write, AllowCreate, TempDiff);
         ReportLine(Code, 50000, 'RESULT', ProfitLbl, 'GROSS+OPEX', true, Write, AllowCreate, TempDiff);
         ReportLine(Code, 60000, 'CHECK', ReconcileLbl, 'RESULT-(SALES+COGS+OPEX)', true, Write, AllowCreate, TempDiff);
         Report(Code, ColumnCode, OperatingLbl, Write, AllowCreate, TempDiff);
@@ -1364,7 +1610,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
         OperatingLbl: Label 'Operating statement (limited test scope)';
         GrossLbl: Label 'Gross operating result';
         ReconcileLbl: Label 'Reconciliation difference (expected zero)';
-        VersionTok: Label '3.0.0', Locked = true;
+        VersionTok: Label '4.0.0', Locked = true;
         PackageLbl: Label '%1 / reference year %2 / package version %3', Comment = '%1 = package name, %2 = reference year, %3 = package version';
         SourceLbl: Label 'Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.';
         TestOnlyLbl: Label 'For sandbox trade tests only. This is not a complete DATEV chart or statutory report.';
@@ -1404,6 +1650,17 @@ codeunit 90400 "BCSF Finance Package Mgt"
         CostLbl: Label 'Merchandise Cost and Stock Change';
         ExpenseLbl: Label 'Other Operating Expense';
         OfficeLbl: Label 'Office Supplies';
+        EuGroupLbl: Label 'EU business partner (simplified test setup, 0% VAT)';
+        ThirdGroupLbl: Label 'Third country (simplified test setup, 0% VAT)';
+        ReducedGroupLbl: Label 'Domestic reduced rate 7%';
+        ZeroGroupLbl: Label 'Domestic tax-free / 0%';
+        ServiceGroupLbl: Label 'Services and expenses 19%';
+        InputVAT7Lbl: Label 'Input VAT 7%';
+        OutputVAT7Lbl: Label 'Output VAT 7%';
+        Sales7Lbl: Label 'Domestic Sales 7%';
+        Sales0Lbl: Label 'Tax-exempt Sales';
+        Purchases7Lbl: Label 'Merchandise Purchases 7%';
+        RentLbl: Label 'Rent';
         InterimStockLbl: Label 'Inventory interim account';
         AccrualLbl: Label 'Inventory accrual account';
 }

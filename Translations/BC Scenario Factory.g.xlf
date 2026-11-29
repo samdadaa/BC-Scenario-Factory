@@ -2518,6 +2518,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType EquityLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 1137424183" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EU business partner (simplified test setup, 0% VAT)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType EuGroupLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3594324102" size-unit="char" translate="yes" xml:space="preserve">
           <source>Other Operating Expense</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2537,6 +2542,11 @@
           <source>Scenario Factory Test Income Statement</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType IncomeLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2907128764" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Input VAT 7%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType InputVAT7Lbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 2884604841" size-unit="char" translate="yes" xml:space="preserve">
           <source>Input VAT 19%</source>
@@ -2583,6 +2593,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType OperatingLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 578574355" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output VAT 7%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType OutputVAT7Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3387379098" size-unit="char" translate="yes" xml:space="preserve">
           <source>Output VAT 19%</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2618,6 +2633,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ProfitLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2381731999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Merchandise Purchases 7%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Purchases7Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 1471092654" size-unit="char" translate="yes" xml:space="preserve">
           <source>Merchandise Purchases 19%</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2633,6 +2653,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ReconcileLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3222433683" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic reduced rate 7%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ReducedGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 453033153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rent</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType RentLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 129197026" size-unit="char" translate="yes" xml:space="preserve">
           <source>Review the standard BC setup or permissions before applying. No existing setup will be overwritten.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2643,10 +2673,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ReuseLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3396470854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax-exempt Sales</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Sales0Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 1419913183" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic Sales 7%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Sales7Lbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3096777198" size-unit="char" translate="yes" xml:space="preserve">
           <source>Domestic Sales 19%</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType SalesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2468045820" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Services and expenses 19%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ServiceGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 1895768393" size-unit="char" translate="yes" xml:space="preserve">
           <source>Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.</source>
@@ -2668,10 +2713,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType TestOnlyLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 1222665762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Third country (simplified test setup, 0% VAT)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ThirdGroupLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3505229649" size-unit="char" translate="yes" xml:space="preserve">
           <source>Company setup stopped at %1. %2 %3</source>
           <note from="Developer" annotates="general" priority="2">%1 = requirement, %2 = error cause, %3 = next action</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType UsePackageQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3733293185" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic tax-free / 0%</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ZeroGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3024334983 - NamedType 3552262928" size-unit="char" translate="yes" xml:space="preserve">
           <source>Review the exact posting group and account in BC. Retain unrelated configuration; obtain approval before changes and rerun preflight.</source>

@@ -12,5 +12,16 @@
   "Drugstore test: posted documents with stock build-up (small)": "Drogerie-Test: gebuchte Belege mit Bestandsaufbau (klein)",
   "Drugstore test: payments, application and returns (small)": "Drogerie-Test: Zahlungen, Ausgleich und Retouren (klein)",
   "The standard receipt posting did not create a put-away document for purchase order %1. Check that the synthetic location requires put-away and does not use a put-away worksheet.": "Die Standardbuchung des Wareneingangs hat für die Einkaufsbestellung %1 kein Einlagerungsdokument erzeugt. Prüfen Sie, ob der synthetische Lagerort Einlagerung verlangt und kein Einlagerungsarbeitsblatt verwendet.",
-  "Select unposted documents, standard purchase and sales posting, or additional payments and application. Choosing a posting option authorizes standard receipts, shipments and invoices; with payments, customer and vendor payments are also posted and applied using a synthetic bank account without bank transmission.": "Wählen Sie ungebuchte Belege, die Standardbuchung von Einkauf und Verkauf oder zusätzlich Zahlungen und Ausgleich. Die Wahl einer Buchungsoption gibt Standard-Wareneingänge, -Lieferungen und -Rechnungen frei; mit Zahlungen werden außerdem Debitoren- und Kreditorenzahlungen über ein synthetisches Bankkonto ohne Bankübertragung gebucht und ausgeglichen."
+  "Select unposted documents, standard purchase and sales posting, or additional payments and application. Choosing a posting option authorizes standard receipts, shipments and invoices; with payments, customer and vendor payments are also posted and applied using a synthetic bank account without bank transmission.": "Wählen Sie ungebuchte Belege, die Standardbuchung von Einkauf und Verkauf oder zusätzlich Zahlungen und Ausgleich. Die Wahl einer Buchungsoption gibt Standard-Wareneingänge, -Lieferungen und -Rechnungen frei; mit Zahlungen werden außerdem Debitoren- und Kreditorenzahlungen über ein synthetisches Bankkonto ohne Bankübertragung gebucht und ausgeglichen.",
+  "EU business partner (simplified test setup, 0% VAT)": "EU-Geschäftspartner (vereinfachte Testeinrichtung, 0 % MwSt.)",
+  "Third country (simplified test setup, 0% VAT)": "Drittland (vereinfachte Testeinrichtung, 0 % MwSt.)",
+  "Domestic reduced rate 7%": "Inland ermäßigt 7 %",
+  "Domestic tax-free / 0%": "Inland steuerfrei / 0 %",
+  "Services and expenses 19%": "Dienstleistungen und Aufwand 19 %",
+  "Input VAT 7%": "Vorsteuer 7 %",
+  "Output VAT 7%": "Umsatzsteuer 7 %",
+  "Domestic Sales 7%": "Inlandserlöse 7 %",
+  "Tax-exempt Sales": "Steuerfreie Umsätze",
+  "Merchandise Purchases 7%": "Wareneingang 7 %",
+  "Rent": "Miete"
 }
