@@ -319,3 +319,10 @@ button.sf-chip .sf-chip-value { color: color-mix(in srgb, var(--sf-accent) 78%, 
 /* Section spacing: about 3 mm between toolbar rows, status row and the card grid. */
 .sf-subbar, .sf-stock .sf-data-bar, .sf-hero, .sf-summary, .sf-run-list { margin-bottom: var(--sf-section-gap); }
 .sf-chip-wide { grid-column: 1 / -1; }
+
+/* Full screen: the add-in container itself fills the screen; the content uses the width instead of scaling up. */
+.sf-fullscreen { padding: 0 6px; min-width: var(--sf-btn-h); }
+.sf-toolbar .sf-fullscreen { margin-left: 0; }
+#controlAddIn:fullscreen { width: 100vw; height: 100vh; background: #fff; overflow: auto; }
+#controlAddIn:fullscreen .sf-dashboard, #controlAddIn.sf-dashboard:fullscreen { max-width: none; }
+#controlAddIn:fullscreen .sf-overlay { position: fixed; }

@@ -7660,8 +7660,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control ProcessStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 681458388 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select unposted documents, standard purchase and sales posting, or additional payments and application. Posting requires explicit approval.</source>
-          <target state="translated">Ungebuchte Belege, Standard-Einkaufs- und Verkaufsbuchungen oder zusätzliche Zahlungen und Ausgleich wählen. Buchungen benötigen eine ausdrückliche Freigabe.</target>
+          <source>Select unposted documents, standard purchase and sales posting, or additional payments and application. Choosing a posting option authorizes standard receipts, shipments and invoices; with payments, customer and vendor payments are also posted and applied using a synthetic bank account without bank transmission.</source>
+          <target state="translated">Wählen Sie ungebuchte Belege, die Standardbuchung von Einkauf und Verkauf oder zusätzlich Zahlungen und Ausgleich. Die Wahl einer Buchungsoption gibt Standard-Wareneingänge, -Lieferungen und -Rechnungen frei; mit Zahlungen werden außerdem Debitoren- und Kreditorenzahlungen über ein synthetisches Bankkonto ohne Bankübertragung gebucht und ausgeglichen.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control ProcessChoice - Property ToolTip</note>
         </trans-unit>
@@ -7928,24 +7928,6 @@
           <target state="translated"> Einkaufsbestellungen: 20% ungebucht, 20% teilweise, 60% vollständig fakturiert; Verkaufsaufträge: 25% ungebucht, 25% teilweise, 50% vollständig fakturiert; Verkaufsrechnungen: 33% ungebucht, 67% gebucht. Je Ziel wird abgerundet; verbleibende Einheiten bleiben ungebucht.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PostingMixLbl</note>
-        </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 3451286186 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Posting approval</source>
-          <target state="translated">Buchungsfreigabe</target>
-          <note from="Developer" annotates="general" priority="2" />
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingConsent - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 78775189 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Explicitly authorizes standard receipts, shipments and invoices. Payment mode also posts and applies customer and vendor payments using a synthetic bank account without bank transmission.</source>
-          <target state="translated">Gibt Standardwareneingänge, Lieferungen und Rechnungen ausdrücklich frei. Der Zahlungsmodus bucht und gleicht zusätzlich Debitoren- und Kreditorenzahlungen über ein synthetisches Bankkonto ohne Bankübermittlung aus.</target>
-          <note from="Developer" annotates="general" priority="2" />
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingApproved - Property ToolTip</note>
-        </trans-unit>
-        <trans-unit id="Page 1896398021 - Control 78775189 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Approve posting and selected follow-up processes</source>
-          <target state="translated">Buchungen und gewählte Folgeprozesse freigeben</target>
-          <note from="Developer" annotates="general" priority="2" />
-          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control PostingApproved - Property Caption</note>
         </trans-unit>
         <trans-unit id="Codeunit 2583907404 - NamedType 1698880782" size-unit="char" translate="yes" xml:space="preserve">
           <source>Payments require the captured follow-up approval and enabled posting in this sandbox.</source>
@@ -9632,6 +9614,78 @@
           <target state="translated">Drogerie</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DrugstoreLbl</note>
+        </trans-unit>
+      <trans-unit id="Codeunit 2902468460 - NamedType 1137424183" size-unit="char" translate="yes" xml:space="preserve">
+          <source>EU business partner (simplified test setup, 0% VAT)</source>
+          <target state="translated">EU-Geschäftspartner (vereinfachte Testeinrichtung, 0 % MwSt.)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType EuGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2907128764" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Input VAT 7%</source>
+          <target state="translated">Vorsteuer 7 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType InputVAT7Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 578574355" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Output VAT 7%</source>
+          <target state="translated">Umsatzsteuer 7 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType OutputVAT7Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2381731999" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Merchandise Purchases 7%</source>
+          <target state="translated">Wareneingang 7 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Purchases7Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3222433683" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic reduced rate 7%</source>
+          <target state="translated">Inland ermäßigt 7 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ReducedGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 453033153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rent</source>
+          <target state="translated">Miete</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType RentLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3396470854" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tax-exempt Sales</source>
+          <target state="translated">Steuerfreie Umsätze</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Sales0Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 1419913183" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic Sales 7%</source>
+          <target state="translated">Inlandserlöse 7 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType Sales7Lbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 2468045820" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Services and expenses 19%</source>
+          <target state="translated">Dienstleistungen und Aufwand 19 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ServiceGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 1222665762" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Third country (simplified test setup, 0% VAT)</source>
+          <target state="translated">Drittland (vereinfachte Testeinrichtung, 0 % MwSt.)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ThirdGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2902468460 - NamedType 3733293185" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Domestic tax-free / 0%</source>
+          <target state="translated">Inland steuerfrei / 0 %</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ZeroGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2652049209 - NamedType 1360333109" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The standard receipt posting did not create a put-away document for purchase order %1. Check that the synthetic location requires put-away and does not use a put-away worksheet.</source>
+          <target state="translated">Die Standardbuchung des Wareneingangs hat für die Einkaufsbestellung %1 kein Einlagerungsdokument erzeugt. Prüfen Sie, ob der synthetische Lagerort Einlagerung verlangt und kein Einlagerungsarbeitsblatt verwendet.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = purchase order number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Warehouse Processor - NamedType NoPutAwayErr</note>
         </trans-unit>
       </group>
     </body>

@@ -23,5 +23,8 @@
   "Domestic Sales 7%": "Inlandserlöse 7 %",
   "Tax-exempt Sales": "Steuerfreie Umsätze",
   "Merchandise Purchases 7%": "Wareneingang 7 %",
-  "Rent": "Miete"
+  "Rent": "Miete",
+  "Open full screen": "Vollbild öffnen",
+  "Exit full screen": "Vollbild verlassen",
+  "Full screen is not available in this browser or Business Central session.": "Vollbild ist in diesem Browser oder dieser Business-Central-Sitzung nicht verfügbar."
 }

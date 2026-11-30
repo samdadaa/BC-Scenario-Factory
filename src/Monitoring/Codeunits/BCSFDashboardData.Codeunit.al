@@ -519,6 +519,9 @@ codeunit 90365 "BCSF Dashboard Data"
     Texts.Add('eyebrow', EyebrowLbl);
     Texts.Add('subtitle', SubtitleLbl);
     Texts.Add('refresh', RefreshLbl);
+    Texts.Add('fullscreenOpen', FullscreenOpenLbl);
+    Texts.Add('fullscreenExit', FullscreenExitLbl);
+    Texts.Add('fullscreenUnavailable', FullscreenUnavailableLbl);
     Texts.Add('navigation', NavigationLbl);
     Texts.Add('scenarios', ScenariosLbl);
     Texts.Add('scenariosHint', ScenariosHintLbl);
@@ -710,6 +713,9 @@ codeunit 90365 "BCSF Dashboard Data"
     EyebrowLbl: Label 'SCENARIO WORKSPACE';
     SubtitleLbl: Label 'Define scenarios. Plan with confidence. Follow every run.';
     RefreshLbl: Label 'Refresh';
+    FullscreenOpenLbl: Label 'Open full screen';
+    FullscreenExitLbl: Label 'Exit full screen';
+    FullscreenUnavailableLbl: Label 'Full screen is not available in this browser or Business Central session.';
     NavigationLbl: Label 'Your workspace';
     ScenariosLbl: Label 'Scenario templates';
     ScenariosHintLbl: Label 'Define modules, targets, seed and process scope.';

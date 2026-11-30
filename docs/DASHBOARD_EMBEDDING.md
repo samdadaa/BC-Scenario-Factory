@@ -125,3 +125,13 @@ Reine Darstellungsoptimierung im bestehenden Control Add-in (`dashboard.js`, `da
 - **Mandantendaten:** gleiche Karten, Filter in einer Zeile, ohne wiederholten Geltungsbereichssatz.
 - **Läufe:** flache Zeilen (Name/Branche/Modus/Kontenplan, Status, Datum, Laufzeit, Fehler/Warnungen) mit eigener Aktion „Ergebnisse öffnen“ / „Fortschritt“ / „Fehler anzeigen“ je Lauf; Start eines Laufs bleibt in der Diagnose des gewählten Laufs. Diagnose und Expertenwerkzeuge teilen sich eine Überschrift.
 - **Grenzen:** Hell-/Dunkelmodus nicht geprüft; es gibt nur ein Logo und das Dashboard setzt weiterhin `color-scheme: light`. Die Mindestanzahl sichtbarer Karten (8) wurde im lokalen Chrome-Test bei 1440×900 mit 12 Modulen geprüft, nicht in BC.
+
+## Vollbildmodus (30.11.2026, Zur Prüfung)
+
+- **Bedienung:** Ein Symbol (Maximieren/Minimieren, nur Tooltip „Vollbild öffnen“/„Vollbild verlassen“) steht als letztes Element in der Haupttoolbar und bleibt auch während einer Verarbeitung bedienbar. Verlassen zusätzlich über Escape (Browser-Standard).
+- **Technik:** `requestFullscreen()` auf dem Add-in-Container `#controlAddIn`, `document.exitFullscreen()`, Zustand ausschließlich aus `fullscreenchange`/`document.fullscreenElement`; `fullscreenerror` oder abgelehnte Anforderung zeigt die Meldung „Vollbild ist in diesem Browser oder dieser Business-Central-Sitzung nicht verfügbar.“. Ohne `document.fullscreenEnabled` wird das Symbol nicht angezeigt. Kein Zugriff auf das BC-DOM, kein neuer Tab.
+- **Zustand:** Der Wechsel löst nur ein Neuzeichnen per bestehendem `patchChildren` aus (kein `Ready`, keine Serveranfrage, kein neuer Listener pro Wechsel; Fullscreen-Listener einmal je Seite). Tab, Filter, Suche, Scroll, Overlay und Polling bleiben.
+- **Layout:** Im Vollbild entfällt die Breitenbegrenzung (`max-width: 1800px`); die vorhandenen Raster mit `auto-fill` zeigen mehr Karten statt größerer Karten. Das Detail-Overlay liegt innerhalb des Containers.
+- **Texte:** Drei neue Labels (`BCSF Dashboard Data`), Deutsch in `Translations/sf059.de.json`; XLIFF nach AL-Build mit `python3 Translations/sync_sf_translations.py` und `scripts/build_dashboard_translations.py` abgleichen.
+- **Einbettung:** Die Seite hostet das Add-in in einem BC-iframe; ob der Host `allowfullscreen` setzt, ist **Zu prüfen** (MT-90/MT-93). Wird es blockiert, erscheint die Meldung; es gibt keine Umgehung.
+- **Standard-BC-Seiten:** Jede Aktion, die eine Standardseite oder einen Dialog öffnet (Einrichtung, Vorlagen, Datenexportpaket, Workflow, Kennzahl-/Bestandslisten, Lauf-Aktionen), beendet zuerst das Vollbild und öffnet dann die BC-Seite. Im Dashboard bleiben nur `select`, `view`, `stockScope`, `stockRun` und `refresh` (Liste `inDashboardActions`).

@@ -64,6 +64,7 @@ window.BCSFDashboardTranslations = {
     "Diagnostics": "Diagnose",
     "Diagnostics and expert templates": "Diagnose und Expertenvorlagen",
     "Draft": "Entwurf",
+    "Drugstore": "Drogerie",
     "Earliest start": "Fr\u00fchester Start",
     "Elapsed time": "Laufzeit",
     "Eligible existing company data": "Geeignete vorhandene Mandantenstammdaten",

@@ -356,7 +356,7 @@ try {
   // ---- German UI, XSS, scrolling and background refresh -----------------------------------------------------------
   const germanBySource = JSON.parse(execFileSync('python3', ['-c', 'import json,xml.etree.ElementTree as E; n={"x":"urn:oasis:names:tc:xliff:document:1.2"};t=E.parse("Translations/BC Scenario Factory.de-DE.xlf"); print(json.dumps({u.find("x:source",n).text:u.find("x:target",n).text for u in t.findall(".//x:trans-unit",n)}))'], { cwd: root, encoding: 'utf8' }));
   // New labels have no compiler-generated XLIFF id before the first build; the reviewed language maps cover them.
-  for (const name of ['sf041', 'sf044', 'sf052', 'sf053', 'sf054', 'sf055', 'sf057']) {
+  for (const name of ['sf041', 'sf044', 'sf052', 'sf053', 'sf054', 'sf055', 'sf057', 'sf059']) {
     const reviewed = JSON.parse(readFileSync(join(root, 'Translations', name + '.de.json'), 'utf8'));
     for (const [source, target] of Object.entries(reviewed)) germanBySource[source] ??= target;
   }
@@ -432,6 +432,57 @@ try {
   assert.equal(await ev('document.querySelector(".sf-feedback").textContent'), texts.error);
   await redraw('window.fixture.hasSelection=false;window.fixture.runs=[];window.fixture.company.steps=[{node:"PURCHASE.ORDER",entityCode:"PURCHASE.ORDER",entity:"Purchase Orders",target:15,confirmed:15,remaining:0,complete:true,external:false}]');
   assert.equal(await ev('document.querySelector(".sf-mod-purchase .sf-chip-value").textContent'), '15 / 15', 'Company progress shows when no run is selected.');
+  // ---- Full screen (browser event is the source of truth; no reload, no new server request) -----------------------
+  // Headless Chrome never grants real full screen, so the real denial path is checked first and the browser
+  // events (fullscreenchange) are then simulated; the real API is covered by the manual test MT-90.
+  await redraw('0');
+  assert.equal(await ev('Boolean(document.fullscreenEnabled)'), true);
+  assert.equal(await ev('document.querySelectorAll(".sf-fullscreen").length'), 1, 'One full screen button in the toolbar.');
+  assert.equal(await ev('document.querySelector(".sf-toolbar").lastElementChild.classList.contains("sf-fullscreen")'), true);
+  assert.equal(await ev('document.querySelector(".sf-fullscreen").title'), texts.fullscreenOpen);
+  assert.equal(await ev('document.querySelector(".sf-fullscreen").textContent'), '', 'Icon only, no label.');
+  assert.equal(await ev('document.querySelector(".sf-fullscreen").disabled'), false, 'Reachable while busy.');
+  const fsCalls = await calls();
+  await cdp('Runtime.evaluate', { expression: 'document.querySelector(".sf-fullscreen").click()', userGesture: true });
+  await until('document.querySelector(".sf-feedback").textContent===' + JSON.stringify(texts.fullscreenUnavailable));
+  await ev(`(() => {
+    window.fsEl = null;
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => window.fsEl });
+    const root = document.getElementById('controlAddIn');
+    root.requestFullscreen = () => { window.fsEl = root; document.dispatchEvent(new Event('fullscreenchange')); return Promise.resolve(); };
+    document.exitFullscreen = () => { window.fsEl = null; document.dispatchEvent(new Event('fullscreenchange')); return Promise.resolve(); };
+    window.fsRoot = root; window.fsButtons = () => document.querySelectorAll('.sf-fullscreen').length;
+  })()`);
+  await ev('document.querySelector("#controlAddIn").scrollTop=40');
+  const keep = await ev('[document.querySelector(".sf-tab[aria-selected=true]").id, document.querySelector("#controlAddIn").scrollTop]');
+  for (let i = 0; i < 3; i++) {
+    await click('.sf-fullscreen');
+    await until('document.querySelector(".sf-fullscreen").getAttribute("aria-pressed")==="true"');
+    assert.equal(await ev('document.querySelector(".sf-fullscreen").title'), texts.fullscreenExit);
+    await click('.sf-fullscreen');
+    await until('document.querySelector(".sf-fullscreen").getAttribute("aria-pressed")==="false"');
+    assert.equal(await ev('document.querySelector(".sf-fullscreen").title'), texts.fullscreenOpen);
+  }
+  assert.equal(await ev('window.fsButtons()'), 1, 'Repeated switching creates no duplicate controls.');
+  assert.deepEqual(await ev('[document.querySelector(".sf-tab[aria-selected=true]").id, document.querySelector("#controlAddIn").scrollTop]'), keep, 'View and scroll position survive.');
+  assert.equal(await calls(), fsCalls, 'Switching sends no server request.');
+  // Commands that open standard BC pages end full screen first; in-dashboard commands keep it.
+  await click('.sf-fullscreen');
+  await until('window.fsEl!==null');
+  await click('.sf-refresh');
+  assert.notEqual(await ev('window.fsEl'), null, 'Refresh keeps full screen.');
+  await click('button[data-action="workflow"], button[data-action="setup"], button[data-action="exportPackage"]');
+  await until('window.fsEl===null');
+  assert.ok(['workflow', 'setup', 'exportPackage'].includes(await ev('window.calls.at(-1).args[0]')), 'The page command is still sent.');
+  // Escape / browser exit: only the event arrives, the view follows.
+  await click('.sf-fullscreen');
+  await ev('window.fsEl=null;document.dispatchEvent(new Event("fullscreenchange"))');
+  await until('document.querySelector(".sf-fullscreen").getAttribute("aria-pressed")==="false"');
+  // Unsupported API: the button disappears.
+  await ev('Object.defineProperty(document, "fullscreenEnabled", { configurable: true, get: () => false })');
+  await redraw('0');
+  assert.equal(await ev('document.querySelectorAll(".sf-fullscreen").length'), 0, 'Without Fullscreen API the button is hidden.');
+  await ev('Object.defineProperty(document, "fullscreenEnabled", { configurable: true, get: () => true })');
   console.log('PASS: Live control center in three views: compact hero, status pills, live row, shared module cards, detail overlay (once per entity, live patched, Esc/click/close, focus), filters/search, company data scope/run/no-generator, run history and selection, DE/EN, XSS, columns/visible cards at 320-2200px, scroll, polling and error recovery. Client bridge only; no native BC execution.');
   console.log(`Synthetic preview: ${join(tmpdir(), 'BCSF-dashboard-generation.png')}`);
 } finally {

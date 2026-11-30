@@ -11,7 +11,48 @@
   let queuedAction;
   let pendingView;
   let keyBound = false;
+  let fullscreenBound = false;
   const refreshInterval = 1000;
+  // Real browser full screen: the browser event is the single source of truth, not a local flag.
+  const fullscreenApi = () => !!(document.fullscreenEnabled && root && root.requestFullscreen);
+  const isFullscreen = () => !!root && document.fullscreenElement === root;
+  const fullscreenIcons = {
+    open: "M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6",
+    exit: "M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"
+  };
+  const fullscreenButton = () => {
+    const element = node("button", "sf-button sf-fullscreen");
+    const label = text(isFullscreen() ? "fullscreenExit" : "fullscreenOpen");
+    element.type = "button";
+    element.dataset.action = "fullscreen";
+    element.setAttribute("data-always", "");
+    element.title = label;
+    element.setAttribute("aria-label", label);
+    element.setAttribute("aria-pressed", String(isFullscreen()));
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "sf-tab-icon");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", fullscreenIcons[isFullscreen() ? "exit" : "open"]);
+    svg.appendChild(path);
+    element.appendChild(svg);
+    listen(element, "click", toggleFullscreen);
+    return element;
+  };
+  // Only these commands stay inside the dashboard; every other command opens or runs a standard BC page/dialog,
+  // which cannot be shown on top of the full screen container, so the full screen ends first.
+  const inDashboardActions = ["select", "view", "stockScope", "stockRun", "refresh", "autoRefresh"];
+  const leaveFullscreenFor = (action) => {
+    if (isFullscreen() && !inDashboardActions.includes(action)) document.exitFullscreen?.().catch(() => {});
+  };
+  function toggleFullscreen() {
+    const feedback = root?.querySelector(".sf-feedback");
+    const fail = () => { if (feedback && model) feedback.textContent = text("fullscreenUnavailable"); };
+    if (isFullscreen()) { document.exitFullscreen?.().catch(fail); return; }
+    if (!fullscreenApi()) { fail(); return; }
+    try { Promise.resolve(root.requestFullscreen()).catch(fail); } catch (_) { fail(); }
+  }
   const listen = (element, event, handler) => {
     element.sfHandlers = element.sfHandlers || {};
     element.sfHandlers[event] = handler;
@@ -71,6 +112,7 @@
   function request(action, runId, done) {
     if (polling) { queuedAction = [action, runId, done]; return; }
     if (busy) return;
+    leaveFullscreenFor(action);
     failed = false;
     setBusy(true);
     if (action.startsWith("stock") || action === "runOpen")
@@ -1110,6 +1152,7 @@
     const mark = logo();
     if (mark) toolbar.appendChild(mark);
     append(toolbar, tabBar(), links, button("refresh", "sf-button sf-refresh", "refresh"));
+    if (fullscreenApi() || isFullscreen()) toolbar.appendChild(fullscreenButton());
     const main = node("main", "sf-main");
     main.id = "sf-tab-panel";
     main.dataset.renderKey = "main:" + activeTab;
@@ -1194,6 +1237,15 @@
     if (!keyBound) {
       keyBound = true;
       document.addEventListener("keydown", event => { if (event.key === "Escape" && overlay) { event.preventDefault(); closeOverlay(); } });
+    }
+    if (!fullscreenBound) {
+      fullscreenBound = true;
+      // The state only changes through browser events; the view is patched in place, no reload, no new request.
+      document.addEventListener("fullscreenchange", () => { if (model) render(); });
+      document.addEventListener("fullscreenerror", () => {
+        const feedback = root?.querySelector(".sf-feedback");
+        if (feedback && model) feedback.textContent = text("fullscreenUnavailable");
+      });
     }
     invoke("Ready", [], () => { setBusy(false); scheduleRefresh(); }, () => { failed = true; setBusy(false); scheduleRefresh(); });
   };

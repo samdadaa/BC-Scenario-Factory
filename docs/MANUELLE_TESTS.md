@@ -85,6 +85,11 @@ Protokoll je Fall (ohne sensible Daten): BC-Version/Lokalisierung, Firma, Rolle,
 | MT-75 | Vorlagen | Vorlagenliste öffnen. | Vier Drogerie-Starter vorhanden; keine Buchungsfreigabe in den Vorlagen. |  |
 | MT-76 | Sprache | Assistent und Dashboard in DE und EN. | Branchenname und neue Texte übersetzt. |  |
 | MT-80 | Kontenplan 4.0.0 | Frische Firma, SKR03 und SKR04 einrichten; Einkaufsrechnung mit Sachkonto (Aufwand 19 %, Miete 0 %, Wareneingang 7 %) und Verkaufsrechnung mit Erlöskonto 7 % buchen. | Buchung ohne Fehler zu Buchungsgruppen oder MwSt.-Matrix; Bilanz, GuV und BWA ohne Differenz; Firma mit Paket 3.0.0 bleibt unverändert. |  |
+| MT-90 | Vollbild öffnen/verlassen | Dashboard öffnen; Symbol oben rechts in der Toolbar klicken; Symbol erneut klicken; erneut öffnen und Escape drücken. | Dashboard füllt den ganzen Bildschirm ohne BC-Navigation; Symbol wechselt Maximieren/Minimieren, Tooltip „Vollbild öffnen“/„Vollbild verlassen“; Verlassen über Symbol und Escape. |  |
+| MT-91 | Vollbild: Zustand | Tab, Suche, Filter, Scrollposition setzen und Detail-Overlay öffnen; laufenden Lauf beobachten; mehrfach wechseln. | Ansicht, Filter, Suche, Scroll und Overlay bleiben; Laufanzeige aktualisiert sich weiter; kein Neuladen, kein Flackern. |  |
+| MT-92 | Vollbild: Auflösungen | Vollbild bei 1366×768, 1920×1080, 2560×1440 und Browser-Zoom 80–150 % prüfen. | Mehr Karten nebeneinander, keine abgeschnittenen Inhalte, keine überdimensionierten Kacheln. |  |
+| MT-93 | Vollbild nicht verfügbar | Sitzung/Browser, in dem das Vollbild gesperrt ist (z. B. Einbettung ohne fullscreen-Erlaubnis). | Symbol fehlt oder Meldung „Vollbild ist in diesem Browser oder dieser Business-Central-Sitzung nicht verfügbar.“; Dashboard bleibt nutzbar. |  |
+| MT-94 | Vollbild und BC-Seiten | Im Vollbild Einrichtung, Vorlagen, eine Kennzahlkarte und einen Lauf-Befehl anklicken; zum Vergleich Aktualisieren und Lauf wechseln. | Vor dem Öffnen jeder Standardseite endet das Vollbild und die BC-Seite ist sichtbar; Aktualisieren/Lauf wechseln lässt das Vollbild bestehen. |  |
 
 ## F. Konfigurationspaket und Test-App
 
