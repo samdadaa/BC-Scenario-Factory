@@ -152,6 +152,7 @@ permissionset 90105 "BCSF ADMIN"
     tabledata "BCSF Finance Package" = Ri,
     table "BCSF Finance Package" = X,
     codeunit "BCSF Finance Package Mgt" = X,
+    codeunit "BCSF Chart Data Mgt" = X,
     codeunit "BCSF Partner Rules" = X,
     codeunit "BCSF Partner Catalog" = X,
     codeunit "BCSF Partner Children" = X,

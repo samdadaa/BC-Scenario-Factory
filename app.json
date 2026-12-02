@@ -31,6 +31,9 @@
     "NoImplicitWith",
     "TranslationFile"
   ],
+  "resourceFolders": [
+    "Resources"
+  ],
   "internalsVisibleTo": [
     {
       "id": "e8f7f5f2-7a86-4a19-9270-6c3cf9019019",

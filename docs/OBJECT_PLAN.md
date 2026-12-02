@@ -316,6 +316,7 @@ EnumExtensions binden Werte 90425/90450 des bestehenden Generator-Type-Enums. Ke
 | Monitoring | 90367 | Codeunit | BCSF Quick Scenario Run |
 | Monitoring | 90368 | PageExtension | BCSF Scenario Actions |
 | Finance | 90408 | Codeunit | BCSF Demo Partner Setup |
+| Finance | 90409 | Codeunit | BCSF Chart Data Mgt (SF-061, `src/Finance/Codeunits/BCSFChartDataMgt.Codeunit.al`) |
 
 Monitoring referenziert IndustryProfiles und Finance für diese Bedienaktionen. Die zusätzlichen Referenzen gehen vom UI-Orchestrator zu den Diensten, nicht umgekehrt. Das Install-/Upgrade-Seeding schreibt ausschließlich eigene, mandantenbezogene App-Daten. Keine Änderungen bestehender IDs. Details und BC-Prüfplan: [STARTER_TEMPLATES.md](STARTER_TEMPLATES.md).
 

@@ -93,6 +93,8 @@ codeunit 90361 "BCSF Company Initialization"
                 Packages.InitializeCompany("BCSF Finance Mode"::Existing);
             if Setup."Industry Finance Mode" <> Packages.GetAppliedMode() then
                 Error(ChartErr);
+            // SF-061: complete DATEV chart for companies initialized before; only adds missing accounts.
+            Packages.SyncChartAccounts();
         end else
             Catalog.InitializeFoundation(Setup."Industry Finance Mode");
         if Setup."Industry Process Mode".AsInteger() >= 2 then begin

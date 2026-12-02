@@ -2368,6 +2368,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BCSF Finance Package - Field Version - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 3552262928" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The complete chart is applied for every package size. Missing accounts are added once; existing accounts are never changed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1139351363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DATEV chart %1</source>
+          <note from="Developer" annotates="general" priority="2">%1 = SKR03 or SKR04</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ChartNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1312882223" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The packaged chart data for %1 is missing or damaged. Reinstall the app.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = chart name or account number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType DataErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1990439737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 accounts in the chart data: %2 already exist, %3 will be created, %4 existing numbers belong to non-posting accounts and are skipped.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = total, %2 = existing, %3 = missing, %4 = skipped</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType FindingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating the missing chart accounts requires effective read and insert permissions on G/L accounts in this test company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType PermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Required standard read or write permission is missing.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 430596335" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DATEV chart %1, edition %2, article %3</source>
+          <note from="Developer" annotates="general" priority="2">%1 = chart, %2 = edition year, %3 = DATEV article number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType RequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 129197026" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review the standard BC setup or permissions before applying. No existing setup will be overwritten.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ResolveLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 517982695 - NamedType 2230233351" size-unit="char" translate="yes" xml:space="preserve">
           <source>The credit memo dimensions are blocked or required dimensions are missing. Review the customer, vendor and item defaults.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2694,7 +2734,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ServiceGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 1895768393" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.</source>
+          <source>DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType SourceLbl</note>
         </trans-unit>
@@ -2709,7 +2749,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType TestGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3864731164" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For sandbox trade tests only. This is not a complete DATEV chart or statutory report.</source>
+          <source>For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType TestOnlyLbl</note>
         </trans-unit>
@@ -4087,6 +4127,21 @@
           <source>Company foundation</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FoundationLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 2309040879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exit full screen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenExitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 120432547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open full screen</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenOpenLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 2914691537" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full screen is not available in this browser or Business Central session.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenUnavailableLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3898954772 - NamedType 2698933906" size-unit="char" translate="yes" xml:space="preserve">
           <source>Generation: %1. Purchasing: %2; sales: %3. Master data source: %4.</source>

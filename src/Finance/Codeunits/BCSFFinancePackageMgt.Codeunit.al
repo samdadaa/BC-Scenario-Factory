@@ -88,6 +88,26 @@ codeunit 90400 "BCSF Finance Package Mgt"
         Inventory.Modify(true);
     end;
 
+    /// <summary>
+    /// Adds missing accounts of the packaged DATEV chart to an already initialized SKR03/SKR04 company (SF-061).
+    /// Existing accounts and posting setup are not changed; without insert permission nothing happens and existing processes continue unchanged.
+    /// </summary>
+    internal procedure SyncChartAccounts()
+    var
+        TempDiff: Record "BCSF Setup Diff" temporary;
+        ChartData: Codeunit "BCSF Chart Data Mgt";
+        Guard: Codeunit "BCSF Environment Guard";
+        Mode: Enum "BCSF Finance Mode";
+    begin
+        Mode := GetAppliedMode();
+        if not IsExtended(Mode) then
+            exit;
+        Guard.EnsureCanConfigure(CompanyName());
+        if not HasSetupWritePermission(Database::"G/L Account", true) then
+            exit;
+        ChartData.SyncChart(Mode, GetTestPostingGroup(Mode), ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), true, TempDiff);
+    end;
+
     procedure CheckInitialization(Mode: Enum "BCSF Finance Mode")
     var
         TempDiff: Record "BCSF Setup Diff" temporary;
@@ -204,6 +224,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
         Inventory: Record "Inventory Setup";
         SetupManager: Codeunit "BCSF Setup Manager";
         ExistingFoundation: Codeunit "BCSF Demo Partner Setup";
+        ChartData: Codeunit "BCSF Chart Data Mgt";
         AccountNos: Dictionary of [Code[20], Code[20]];
         GroupCode: Code[20];
         ReportPrefix: Code[6];
@@ -276,8 +297,11 @@ codeunit 90400 "BCSF Finance Package Mgt"
         // BC also uses the blank business group for inventory-only adjustments.
         GenMatrix('', GroupCode, AccountNos.Get('SALES'), AccountNos.Get('PURCHASES'),
           AccountNos.Get('COST'), AccountNos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
-        if IsExtended(Mode) then
+        if IsExtended(Mode) then begin
             ExtendedGeneralMatrix(Mode, AccountNos, Write, AllowCreate, TempDiff);
+            // Complete DATEV chart (SF-061): after the groups and matrices it links to; independent of package size and of posted entries.
+            ChartData.SyncChart(Mode, GroupCode, ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), Write, TempDiff);
+        end;
         InventoryMatrix('', GroupCode, AccountNos.Get('STOCK'), AccountNos.Get('INTERIMSTOCK'), Write, AllowCreate, TempDiff);
         if Inventory.ReadPermission() then
             if Inventory.Get() and (Initializing or Inventory."Location Mandatory") and Location.ReadPermission() then begin
@@ -1612,8 +1636,8 @@ codeunit 90400 "BCSF Finance Package Mgt"
         ReconcileLbl: Label 'Reconciliation difference (expected zero)';
         VersionTok: Label '4.0.0', Locked = true;
         PackageLbl: Label '%1 / reference year %2 / package version %3', Comment = '%1 = package name, %2 = reference year, %3 = package version';
-        SourceLbl: Label 'Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.';
-        TestOnlyLbl: Label 'For sandbox trade tests only. This is not a complete DATEV chart or statutory report.';
+        SourceLbl: Label 'DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.';
+        TestOnlyLbl: Label 'For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.';
         InsertPermissionLbl: Label 'Creating this missing setup record requires effective read and insert permissions. Full delete permission is not required.';
         PermissionActionLbl: Label 'Have an administrator review effective table permissions and license rights in this test company. Scenario Factory does not grant standard setup permissions. Run Initialize Company again after correction.';
         PermissionLbl: Label 'Required standard read or write permission is missing.';

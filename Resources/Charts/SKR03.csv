@@ -1,0 +1,1269 @@
+#BCSF-CHART;format=1;chart=SKR03;edition=2026;article=11174;rows=1268
+0005;Rückständige fällige Einzahlungen auf Geschäftsanteile;;A;B;0;;FA
+0010;Entgeltlich erworbene Konzessionen, gewerbliche Schutzrechte und ähnliche Rechte und Werte sowie;;A;B;0;;FA
+0015;Konzessionen;;A;B;0;;FA
+0020;Gewerbliche Schutzrechte;;A;B;0;;FA
+0025;Ähnliche Rechte und Werte;;A;B;0;;FA
+0027;EDV-Software;;A;B;0;;FA
+0030;Lizenzen an gewerblichen Schutzrechten und ähnlichen Rechten und Werten;;A;B;0;;FA
+0035;Geschäfts- oder Firmenwert;;A;B;0;;FA
+0038;Anzahlungen auf Geschäfts- oder Firmenwert;;A;B;0;;FA
+0039;Geleistete Anzahlungen auf immaterielle Vermögensgegenstände;;A;B;0;;FA
+0043;Selbst geschaffene immaterielle Vermögensgegenstände;;A;B;0;;FA
+0044;EDV-Software;;A;B;0;;FA
+0045;Lizenzen und Franchiseverträge;;A;B;0;;FA
+0046;Konzessionen und gewerbliche Schutzrechte;;A;B;0;;FA
+0047;Rezepte, Verfahren, Prototypen;;A;B;0;;FA
+0048;Immaterielle Vermögensgegenstände in Entwicklung;;A;B;0;;FA
+0050;Grundstücke, grundstücksgleiche Rechte und Bauten einschließlich der Bauten auf fremden Grundstücken;;A;B;0;;FA
+0059;Grundstücksanteil des häuslichen Arbeitszimmers;;A;B;0;;FA
+0060;Grundstücksgleiche Rechte ohne Bauten;;A;B;0;;FA
+0065;Unbebaute Grundstücke;;A;B;0;;FA
+0070;Grundstücksgleiche Rechte (Erbbaurecht, Dauerwohnrecht, unbebaute Grundstücke);;A;B;0;;FA
+0075;Grundstücke mit Substanzverzehr;;A;B;0;;FA
+0079;Anzahlungen auf Grund und Boden;;A;B;0;;FA
+0080;Bauten auf eigenen Grundstücken und grundstücksgleichen Rechten;;A;B;0;;FA
+0085;Grundstückswerte eigener bebauter Grundstücke;;A;B;0;;FA
+0090;Geschäftsbauten;;A;B;0;;FA
+0100;Fabrikbauten;;A;B;0;;FA
+0110;Garagen;;A;B;0;;FA
+0111;Außenanlagen für Geschäfts-, Fabrik- und andere Bauten;;A;B;0;;FA
+0112;Hof- und Wegebefestigungen;;A;B;0;;FA
+0113;Einrichtungen für Geschäfts-, Fabrik- und andere Bauten;;A;B;0;;FA
+0115;Andere Bauten;;A;B;0;;FA
+0120;Geschäfts-, Fabrik- und andere Bauten im Bau auf eigenen Grundstücken;;A;B;0;;FA
+0129;Anzahlungen auf Geschäfts-, Fabrik- und andere Bauten auf eigenen Grundstücken;;A;B;0;;FA
+0140;Wohnbauten;;A;B;0;;FA
+0145;Garagen;;A;B;0;;FA
+0146;Außenanlagen;;A;B;0;;FA
+0147;Hof- und Wegebefestigungen;;A;B;0;;FA
+0148;Einrichtungen für Wohnbauten;;A;B;0;;FA
+0149;Gebäudeteil des häuslichen Arbeitszimmers;;A;B;0;;FA
+0150;Wohnbauten im Bau auf eigenen Grundstücken;;A;B;0;;FA
+0159;Anzahlungen auf Wohnbauten auf eigenen Grundstücken;;A;B;0;;FA
+0160;Bauten auf fremden Grundstücken;;A;B;0;;FA
+0165;Geschäftsbauten;;A;B;0;;FA
+0170;Fabrikbauten;;A;B;0;;FA
+0175;Garagen;;A;B;0;;FA
+0176;Außenanlagen;;A;B;0;;FA
+0177;Hof- und Wegebefestigungen;;A;B;0;;FA
+0178;Einrichtungen für Geschäfts-, Fabrik-, Wohn- und andere Bauten;;A;B;0;;FA
+0179;Andere Bauten;;A;B;0;;FA
+0180;Geschäfts-, Fabrik- und andere Bauten im Bau auf fremden Grundstücken;;A;B;0;;FA
+0189;Anzahlungen auf Geschäfts-, Fabrik- und andere Bauten auf fremden Grundstücken;;A;B;0;;FA
+0190;Wohnbauten;;A;B;0;;FA
+0191;Garagen;;A;B;0;;FA
+0192;Außenanlagen;;A;B;0;;FA
+0193;Hof- und Wegebefestigungen;;A;B;0;;FA
+0194;Einrichtungen für Wohnbauten;;A;B;0;;FA
+0195;Wohnbauten im Bau auf fremden Grundstücken;;A;B;0;;FA
+0199;Anzahlungen auf Wohnbauten auf fremden Grundstücken;;A;B;0;;FA
+0200;Technische Anlagen und Maschinen;;A;B;0;;FA
+0210;Maschinen;;A;B;0;;FA
+0220;Maschinengebundene Werkzeuge;;A;B;0;;FA
+0240;Technische Anlagen;;A;B;0;;FA
+0260;Transportanlagen und Ähnliches;;A;B;0;;FA
+0280;Betriebsvorrichtungen;;A;B;0;;FA
+0290;Technische Anlagen und Maschinen im Bau;;A;B;0;;FA
+0299;Anzahlungen auf technische Anlagen und Maschinen;;A;B;0;;FA
+0300;Andere Anlagen, Betriebs- und Geschäftsausstattung;;A;B;0;;FA
+0310;Andere Anlagen;;A;B;0;;FA
+0320;Pkw;;A;B;0;;FA
+0350;Lkw;;A;B;0;;FA
+0380;Sonstige Transportmittel;;A;B;0;;FA
+0400;Betriebsausstattung;;A;B;0;;FA
+0410;Geschäftsausstattung;;A;B;0;;FA
+0420;Büroeinrichtung;;A;B;0;;FA
+0430;Ladeneinrichtung;;A;B;0;;FA
+0440;Werkzeuge;;A;B;0;;FA
+0450;Einbauten in fremde Grundstücke;;A;B;0;;FA
+0460;Gerüst- und Schalungsmaterial;;A;B;0;;FA
+0480;Geringwertige Wirtschaftsgüter;;A;B;0;;FA
+0485;Wirtschaftsgüter (Sammelposten);;A;B;0;;FA
+0490;Sonstige Betriebs- und Geschäftsausstattung;;A;B;0;;FA
+0498;Andere Anlagen, Betriebs- und Geschäftsausstattung im Bau;;A;B;0;;FA
+0499;Anzahlungen auf andere Anlagen, Betriebs- und Geschäftsausstattung;;A;B;0;;FA
+0500;Anteile an verbundenen Unternehmen (Anlagevermögen);;A;B;0;;FA
+0501;Anteile an verbundenen Unternehmen, Personengesellschaften;;A;B;0;;FA
+0502;Anteile an verbundenen Unternehmen, Kapitalgesellschaften;;A;B;0;;FA
+0503;Anteile an herrschender oder mehrheitlich beteiligter Gesellschaft, Kapitalgesellschaften;;A;B;0;;FA
+0504;Anteile an herrschender oder mehrheitlich beteiligter Gesellschaft;;A;B;0;;FA
+0505;Ausleihungen an verbundene Unternehmen;;A;B;0;;FA
+0506;Ausleihungen an verbundene Unternehmen, Personengesellschaften;;A;B;0;;FA
+0507;Ausleihungen an verbundene Unternehmen, Kapitalgesellschaften;;A;B;0;;FA
+0508;Ausleihungen an verbundene Unternehmen, Einzelunternehmen;;A;B;0;;FA
+0509;Anteile an herrschender oder mehrheitlich beteiligter Gesellschaft, Personengesellschaften;;A;B;0;;FA
+0510;Beteiligungen;;A;B;0;;FA
+0513;Typisch stille Beteiligungen;;A;B;0;;FA
+0516;Atypisch stille Beteiligungen;;A;B;0;;FA
+0517;Beteiligungen an Kapitalgesellschaften;;A;B;0;;FA
+0518;Beteiligungen an Personengesellschaften;;A;B;0;;FA
+0519;Beteiligung einer GmbH & Co. KG an einer Komplementär GmbH;;A;B;0;;FA
+0520;Ausleihungen an Unternehmen, mit denen ein Beteiligungsverhältnis besteht;;A;B;0;;FA
+0523;Ausleihungen an Unternehmen, mit denen ein Beteiligungsverhältnis besteht, Personengesellschaften;;A;B;0;;FA
+0524;Ausleihungen an Unternehmen, mit denen ein Beteiligungsverhältnis besteht, Kapitalgesellschaften;;A;B;0;;FA
+0525;Wertpapiere des Anlagevermögens;;A;B;0;;FA
+0530;Wertpapiere mit Gewinnbeteiligungsansprüchen, die dem Teileinkünfteverfahren unterliegen;;A;B;0;;FA
+0535;Festverzinsliche Wertpapiere;;A;B;0;;FA
+0538;Anteile einer GmbH & Co. KG an einer Komplementär-GmbH;;A;B;0;;FA
+0540;Übrige sonstige Ausleihungen;;A;B;0;;FA
+0550;Darlehen;;A;B;0;;FA
+0570;Genossenschaftsanteile zum langfristigen Verbleib;;A;B;0;;FA
+0580;Ausleihungen an Gesellschafter;;A;B;0;;FA
+0582;Ausleihungen an GmbH-Gesellschafter;;A;B;0;;FA
+0584;Ausleihungen an persönlich haftende Gesellschafter;;A;B;0;;FA
+0586;Ausleihungen an Kommanditisten;;A;B;0;;FA
+0590;Ausleihungen an nahe stehende Personen;;A;B;0;;FA
+0595;Rückdeckungsansprüche aus Lebensversicherungen zum langfristigen Verbleib;;A;B;0;;FA
+0600;Anleihen, nicht konvertibel;;L;B;1;;
+0601;Anleihen, nicht konvertibel - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0605;Anleihen, nicht konvertibel - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0610;Anleihen, nicht konvertibel - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0615;Anleihen konvertibel;;L;B;1;;
+0616;Anleihen konvertibel - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0620;Anleihen konvertibel - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0625;Anleihen konvertibel - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0630;Verbindlichkeiten gegenüber Kreditinstituten;;L;B;1;;
+0631;Verbindlichkeiten gegenüber Kreditinstituten - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0640;Verbindlichkeiten gegenüber Kreditinstituten - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0650;Verbindlichkeiten gegenüber Kreditinstituten - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0660;Verbindlichkeiten gegenüber Kreditinstituten aus Teilzahlungsverträgen;;L;B;1;;
+0661;Verbindlichkeiten gegenüber Kreditinstituten aus Teilzahlungsverträgen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0670;Verbindlichkeiten gegenüber Kreditinstituten aus Teilzahlungsverträgen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0680;Verbindlichkeiten gegenüber Kreditinstituten aus Teilzahlungsverträgen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0690;Verbindlichkeiten gegenüber Kreditinstituten, vor Restlaufzeitdifferenzierung;;L;B;1;;
+0699;Gegenkonto 0630-0689 bei Aufteilung der Konten 0690-0698;;L;B;1;;
+0700;Verbindlichkeiten gegenüber verbundenen Unternehmen;;L;B;1;;
+0701;Verbindlichkeiten gegenüber verbundenen Unternehmen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0705;Verbindlichkeiten gegenüber verbundenen Unternehmen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0710;Verbindlichkeiten gegenüber verbundenen Unternehmen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0715;Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht;;L;B;1;;
+0716;Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht -;;L;B;1;;
+0720;Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht -;;L;B;1;;
+0725;Verbindlichkeiten gegenüber Unternehmen, mit denen ein Beteiligungsverhältnis besteht -;;L;B;1;;
+0730;Verbindlichkeiten gegenüber Gesellschaftern;;L;B;1;;
+0731;Verbindlichkeiten gegenüber Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0740;Verbindlichkeiten gegenüber Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0750;Verbindlichkeiten gegenüber Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0755;Verbindlichkeiten gegenüber Gesellschaftern für offene Ausschüttungen;;L;B;1;;
+0760;Verbindlichkeiten gegenüber typisch stillen Gesellschaftern;;L;B;1;;
+0761;Verbindlichkeiten gegenüber typisch stillen Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0764;Verbindlichkeiten gegenüber typisch stillen Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0767;Verbindlichkeiten gegenüber typisch stillen Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0770;Verbindlichkeiten gegenüber atypisch stillen Gesellschaftern;;L;B;1;;
+0771;Verbindlichkeiten gegenüber atypisch stillen Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0774;Verbindlichkeiten gegenüber atypisch stillen Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0777;Verbindlichkeiten gegenüber atypisch stillen Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0780;Partiarische Darlehen;;L;B;1;;
+0781;Partiarische Darlehen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+0784;Partiarische Darlehen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+0787;Partiarische Darlehen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+0790;Sonstige Verbindlichkeiten, vor Restlaufzeitdifferenzierung (nur Bilanzierer);;L;B;1;;
+0799;Gegenkonto 0730-0789 und 1665-1678 und 1695-1698 bei Aufteilung der Konten 0790-0798;;L;B;1;;
+0800;Gezeichnetes Kapital;;E;B;1;;
+0809;Kapitalerhöhung aus Gesellschaftsmitteln;;E;B;1;;
+0810;Geschäftsguthaben der verbleibenden Mitglieder;;E;B;1;;
+0811;Geschäftsguthaben der ausscheidenden Mitglieder;;E;B;1;;
+0812;Geschäftsguthaben aus gekündigten Geschäftsanteilen;;E;B;1;;
+0813;Rückständige fällige Einzahlungen auf Geschäftsanteile, vermerkt;;E;B;1;;
+0815;Gegenkonto Rückständige fällige Einzahlungen auf Geschäftsanteile, vermerkt;;E;B;1;;
+0819;Erworbene eigene Anteile;;E;B;1;;
+0820;Ausstehende Einlagen auf das gezeichnete Kapital, nicht eingefordert (Passivausweis, vom;;E;B;1;;
+0830;Ausstehende Einlagen auf das gezeichnete Kapital, eingefordert (Forderungen, nicht eingeforderte;;E;B;1;;
+0839;Nachschüsse (Forderungen, Gegenkonto 08;;E;B;1;;
+0840;Kapitalrücklage;;E;B;1;;
+0841;Kapitalrücklage durch Ausgabe von Anteilen über Nennbetrag;;E;B;1;;
+0842;Kapitalrücklage durch Ausgabe von Schuldverschreibungen für Wandlungsrechte und Optionsrechte zum;;E;B;1;;
+0843;Kapitalrücklage durch Zuzahlungen gegen Gewährung eines Vorzugs für Anteile;;E;B;1;;
+0844;Kapitalrücklage durch andere Zuzahlungen in das Eigenkapital;;E;B;1;;
+0845;Nachschusskapital (Gegenkonto 08;;E;B;1;;
+0846;Gesetzliche Rücklage;;E;B;1;;
+0848;Andere Gewinnrücklagen aus dem Erwerb eigener Anteile;;E;B;1;;
+0849;Rücklage für Anteile an einem herrschenden oder mehrheitlich beteiligten Unternehmen;;E;B;1;;
+0851;Satzungsmäßige Rücklagen;;E;B;1;;
+0852;Andere Ergebnisrücklagen;;E;B;1;;
+0853;Gewinnrücklagen aus den Übergangsvorschriften BilMoG;;E;B;1;;
+0854;Gewinnrücklagen aus den Übergangsvorschriften BilMoG (Zuschreibung Sachanlagevermögen);;E;B;1;;
+0855;Andere Gewinnrücklagen;;E;B;1;;
+0856;Eigenkapitalanteil von Wertaufholungen;;E;B;1;;
+0857;Gewinnrücklagen aus den Übergangsvorschriften BilMoG (Zuschreibung Finanzanlagevermögen);;E;B;1;;
+0858;Gewinnrücklagen aus den Übergangsvorschriften BilMoG (Auflösung der Sonderposten mit Rücklageanteil);;E;B;1;;
+0859;Latente Steuern (Gewinnrücklage Haben) aus erfolgsneutralen Verrechnungen;;E;B;1;;
+0860;Gewinnvortrag vor Verwendung;;E;B;1;;
+0865;Gewinnvortrag vor Verwendung (mit Aufteilung für Kapitalkontenentwicklung);F;E;B;1;;
+0867;Verlustvortrag vor Verwendung (mit Aufteilung für Kapitalkontenentwicklung);F;E;B;1;;
+0868;Verlustvortrag vor Verwendung;;E;B;1;;
+0870;Festkapital;F;E;B;1;;
+0871;Kapital (fester Anteil, nur Einzelunternehmen);F;E;B;1;;
+0880;Variables Kapital;F;E;B;1;;
+0881;Kapital (variabler Anteil, nur Einzelunternehmen);F;E;B;1;;
+0890;Gesellschafter-Darlehen;F;E;B;1;;
+0900;Kommandit-Kapital;F;E;B;1;;
+0910;Verlustausgleichskonto;F;E;B;1;;
+0920;Gesellschafter-Darlehen;F;E;B;1;;
+0930;Übrige andere Sonderposten;;L;B;1;;
+0931;Steuerfreie Rücklagen nach § 6b EStG;;E;B;1;;
+0932;Rücklage für Ersatzbeschaffung;;E;B;1;;
+0940;Sonderposten mit Rücklageanteil, Sonderabschreibungen;;E;B;1;;
+0945;Ausgleichsposten bei Entnahmen § 4g EStG;;L;B;1;;
+0946;Rücklage für Zuschüsse;;E;B;1;;
+0947;Sonderposten mit Rücklageanteil nach § 7g Abs. 5 EStG;;E;B;1;;
+0948;Sonderposten für Zuschüsse Dritter;;L;B;1;;
+0949;Sonderposten für Investitionszulagen;;L;B;1;;
+0950;Rückstellungen für Pensionen und ähnliche Verpflichtungen;;L;B;1;;
+0951;Rückstellungen für Pensionen und ähnliche Verpflichtungen zur Saldierung mit Vermögensgegenständen;;L;B;1;;
+0952;Rückstellungen für Pensionen und ähnliche Verpflichtungen gegenüber Gesellschaftern oder nahe;;L;B;1;;
+0953;Rückstellungen für Direktzusagen;;L;B;1;;
+0954;Rückstellungen für Zuschussverpflichtungen für Pensionskassen und Lebensversicherungen;;L;B;1;;
+0955;Steuerrückstellungen;;L;B;1;;
+0956;Gewerbesteuerrückstellung nach § 4 Abs. 5b EStG;;L;B;1;;
+0961;Urlaubsrückstellungen;;L;B;1;;
+0962;Steuerrückstellung aus Steuerstundung (BStBK);;L;B;1;;
+0963;Körperschaftsteuerrückstellung;;L;B;1;;
+0964;Rückstellungen für mit der Altersversorgung vergleichbare langfristige Verpflichtungen zum;;L;B;1;;
+0965;Rückstellungen für Personalkosten;;L;B;1;;
+0966;Rückstellungen zur Erfüllung der Aufbewahrungspflichten;;L;B;1;;
+0967;Rückstellungen für mit der Altersversorgung vergleichbare langfristige Verpflichtungen zur;;L;B;1;;
+0968;Passive latente Steuern;;L;B;1;;
+0969;Rückstellung für latente Steuern;;L;B;1;;
+0970;Sonstige Rückstellungen;;L;B;1;;
+0971;Rückstellungen für unterlassene Aufwendungen für Instandhaltung, Nachholung in den ersten drei;;L;B;1;;
+0973;Rückstellungen für Abraum- und Abfallbeseitigung;;L;B;1;;
+0974;Rückstellungen für Gewährleistungen (Gegenkonto 47;;L;B;1;;
+0976;Rückstellungen für drohende Verluste aus schwebenden Geschäften;;L;B;1;;
+0977;Rückstellungen für Abschluss- und Prüfungskosten;;L;B;1;;
+0979;Rückstellungen für Umweltschutz;;L;B;1;;
+0980;Aktive Rechnungsabgrenzung;;A;B;1;;
+0983;Aktive latente Steuern;;A;B;1;;
+0984;Als Aufwand berücksichtigte Zölle und Verbrauchsteuern auf Vorräte;;A;B;1;;
+0985;Als Aufwand berücksichtigte Umsatzsteuer auf Anzahlungen;;A;B;0;;VAT
+0986;Damnum/Disagio;;A;B;1;;
+0987;Rechnungsabgrenzungsposten (Gewinnrücklage Soll) aus erfolgsneutralen Verrechnungen;;E;B;1;;
+0988;Latente Steuern (Gewinnrücklage Soll) aus erfolgsneutralen Verrechnungen;;E;B;1;;
+0989;Gesamthänderisch gebundene Rücklagen (mit Aufteilung für Kapitalkontenentwicklung);F;E;B;1;;
+0990;Passive Rechnungsabgrenzung;;L;B;1;;
+0992;Abgrenzungen unterjährig pauschal gebuchter Abschreibungen für BWA;;L;B;1;;
+0996;Pauschalwertberichtigung auf Forderungen - Restlaufzeit bis zu 1 Jahr;;A;B;1;;
+0997;Pauschalwertberichtigung auf Forderungen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+0998;Einzelwertberichtigungen auf Forderungen - Restlaufzeit bis zu 1 Jahr;;A;B;1;;
+0999;Einzelwertberichtigungen auf Forderungen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1000;Kasse;F;A;B;1;;
+1010;Nebenkasse 1;F;A;B;1;;
+1020;Nebenkasse 2;F;A;B;1;;
+1100;Bank (Postbank);F;A;B;1;;
+1110;Bank (Postbank;F;A;B;1;;
+1120;Bank (Postbank;F;A;B;1;;
+1130;Bank (Postbank;F;A;B;1;;
+1190;LZB-Guthaben;F;A;B;1;;
+1195;Bundesbankguthaben;F;A;B;1;;
+1200;Bank;F;A;B;1;;
+1210;Bank 1;F;A;B;1;;
+1220;Bank 2;F;A;B;1;;
+1230;Bank 3;F;A;B;1;;
+1240;Bank 4;F;A;B;1;;
+1250;Bank 5;F;A;B;1;;
+1290;Finanzmittelanlagen im Rahmen der kurzfristigen Finanzdisposition (nicht im Finanzmittelfonds;;A;B;1;;
+1295;Verbindlichkeiten gegenüber Kreditinstituten (nicht im Finanzmittelfonds enthalten);;A;B;1;;
+1329;Andere Wertpapiere mit unwesentlichen Wertschwankungen;;A;B;1;;
+1340;Anteile an verbundenen Unternehmen (Umlaufvermögen);;A;B;1;;
+1344;Anteile an herrschender oder mit Mehrheit beteiligter Gesellschaft;;A;B;1;;
+1348;Sonstige Wertpapiere;;A;B;1;;
+1349;Wertpapieranlagen im Rahmen der kurzfristigen Finanzdisposition;;A;B;1;;
+1350;GmbH-Anteile zum kurzfristigen Verbleib;;A;B;1;;
+1352;Genossenschaftsanteile zum kurzfristigen Verbleib;;A;B;1;;
+1353;Vermögensgegenstände zur Erfüllung von mit der Altersversorgung vergleichbaren langfristigen;;A;B;1;;
+1354;Vermögensgegenstände zur Saldierung mit der Altersversorgung vergleichbaren langfristigen;;A;B;1;;
+1355;Ansprüche aus Rückdeckungsversicherungen;;A;B;1;;
+1356;Vermögensgegenstände zur Erfüllung von Pensionsrückstellungen und ähnlichen Verpflichtungen zum;;A;B;1;;
+1357;Vermögensgegenstände zur Saldierung mit Pensionsrückstellungen und ähnlichen Verpflichtungen zum;;A;B;1;;
+1360;Geldtransit;F;A;B;1;;
+1371;Verrechnungskonto Gewinnermittlung § 4 Abs. 3 EStG, nicht ergebniswirksam;F;A;B;1;;
+1372;Wirtschaftsgüter des Umlaufvermögens nach § 4 Abs. 3 Satz 4 EStG;;A;B;1;;
+1376;Forderungen gegen typisch stille Gesellschafter;;A;B;1;;
+1377;Forderungen gegen typisch stille Gesellschafter - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1378;Forderungen gegen typisch stille Gesellschafter - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1380;Überleitungskonto Kostenstelle;;A;B;1;;
+1381;Forderungen gegen GmbH-Gesellschafter;;A;B;1;;
+1382;Forderungen gegen GmbH-Gesellschafter - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1383;Forderungen gegen GmbH-Gesellschafter - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1385;Forderungen gegen persönlich haftende Gesellschafter;;A;B;1;;
+1386;Forderungen gegen persönlich haftende Gesellschafter - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1387;Forderungen gegen persönlich haftende Gesellschafter - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1389;Ansprüche aus betrieblicher Altersversorgung und Pensionsansprüche (Mitunternehmer);;A;B;1;;
+1390;Verrechnungskonto Ist-Versteuerung;F;A;B;1;;
+1391;Neutralisierung ertragswirksamer R;F;A;B;1;;
+1394;Forderungen gegen Gesellschaft/ Gesamthand;;A;B;1;;
+1400;Forderungen aus Lieferungen und Leistungen;S;A;B;0;;SYS
+1410;Forderungen aus Lieferungen und Leistungen ohne Kontokorrent;F;A;B;0;;ARAP
+1445;Forderungen aus Lieferungen und R;F;A;B;1;;
+1446;Forderungen aus Lieferungen und R;F;A;B;1;;
+1447;Forderungen aus steuerfreien oder R;F;A;B;1;;
+1448;Forderungen aus Lieferungen und R;F;A;B;1;;
+1449;Gegenkonto 1445-1448 bei Auftei-R;F;A;B;1;;
+1450;Forderungen nach § 11 Abs. 1 R;F;A;B;1;;
+1451;Forderungen aus Lieferungen und Leistungen ohne Kontokorrent - Restlaufzeit bis 1 Jahr;F;A;B;0;;ARAP
+1455;Forderungen aus Lieferungen und Leistungen ohne Kontokorrent - Restlaufzeit größer 1 Jahr;F;A;B;0;;ARAP
+1460;Zweifelhafte Forderungen;F;A;B;1;;
+1461;Zweifelhafte Forderungen - Restlaufzeit bis 1 Jahr;F;A;B;1;;
+1465;Zweifelhafte Forderungen - Restlaufzeit größer 1 Jahr;F;A;B;1;;
+1470;Forderungen aus Lieferungen und Leistungen gegen verbundene Unternehmen;F;A;B;0;;ARAP
+1471;Forderungen aus Lieferungen und Leistungen gegen verbundene Unternehmen - Restlaufzeit bis 1 Jahr;F;A;B;0;;ARAP
+1475;Forderungen aus Lieferungen und Leistungen gegen verbundene Unternehmen - Restlaufzeit größer 1 Jahr;F;A;B;0;;ARAP
+1478;Wertberichtigungen auf Forderungen gegen verbundene Unternehmen - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1479;Wertberichtigungen auf Forderungen gegen verbundene Unternehmen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1480;Forderungen aus Lieferungen und Leistungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis;F;A;B;0;;ARAP
+1481;Forderungen aus Lieferungen und Leistungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis;F;A;B;0;;ARAP
+1485;Forderungen aus Lieferungen und Leistungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis;F;A;B;0;;ARAP
+1488;Wertberichtigungen auf Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht;;A;B;1;;
+1489;Wertberichtigungen auf Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht;;A;B;1;;
+1490;Forderungen aus Lieferungen und Leistungen gegen Gesellschafter;F;A;B;0;;ARAP
+1491;Forderungen aus Lieferungen und Leistungen gegen Gesellschafter - Restlaufzeit bis 1 Jahr;F;A;B;0;;ARAP
+1495;Forderungen aus Lieferungen und Leistungen gegen Gesellschafter - Restlaufzeit größer 1 Jahr;F;A;B;0;;ARAP
+1498;Gegenkonto zu sonstigen Vermögensgegenständen bei Buchungen über Debitorenkonto;;A;B;1;;
+1499;Gegenkonto 1451-1497 bei Aufteilung Debitorenkonto;;A;B;1;;
+1500;Sonstige Vermögensgegenstände;;A;B;1;;
+1501;Sonstige Vermögensgegenstände - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1502;Sonstige Vermögensgegenstände - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1503;Forderungen gegen Vorstandsmitglieder und Geschäftsführer - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1504;Forderungen gegen Vorstandsmitglieder und Geschäftsführer - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1505;Forderungen gegen Aufsichtsrats- und Beiratsmitglieder - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1506;Forderungen gegen Aufsichtsrats- und Beiratsmitglieder - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1507;Forderungen gegen sonstige Gesellschafter - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1508;Forderungen gegen sonstige Gesellschafter - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1510;Geleistete Anzahlungen auf Vorräte;;A;B;1;;
+1511;Geleistete Anzahlungen, 7 % Vorsteuer;AV;A;B;0;;VAT
+1512;Geleistete Anzahlungen, 5 % Vorsteuer;AV;A;B;0;;VAT
+1517;Geleistete Anzahlungen, 16 % Vorsteuer;AV;A;B;0;;VAT
+1518;Geleistete Anzahlungen, 19 % Vorsteuer;AV;A;B;0;;VAT
+1519;Forderungen gegen Arbeitsgemeinschaften;;A;B;1;;
+1520;Forderungen gegenüber Krankenkassen aus Aufwendungsausgleichsgesetz;;A;B;1;;
+1521;Agenturwarenabrechnung;;A;B;1;;
+1522;Genussrechte;;A;B;1;;
+1524;Einzahlungsansprüche zu Nebenleistungen oder Zuzahlungen;;A;B;1;;
+1525;Kautionen;;A;B;1;;
+1526;Kautionen - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1527;Kautionen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1528;Nachträglich abziehbare Vorsteuer nach § 15a Abs. 2 UStG;F;A;B;0;;VAT
+1529;Zurückzuzahlende Vorsteuer nach § 15a Abs. 2 UStG;F;A;B;0;;VAT
+1530;Forderungen gegen Personal aus Lohn- und Gehaltsabrechnung;;A;B;1;;
+1531;Forderungen gegen Personal aus Lohn- und Gehaltsabrechnung - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1537;Forderungen gegen Personal aus Lohn- und Gehaltsabrechnung - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1539;Umsatzsteuerforderungen frühere Jahre;;A;B;1;;
+1540;Forderungen aus Gewerbesteuerüberzahlungen;;A;B;1;;
+1542;Steuererstattungsansprüche gegenüber anderen Ländern;;A;B;1;;
+1543;Forderungen an das Finanzamt aus abgeführtem Bauabzugsbetrag;F;A;B;1;;
+1544;Forderung gegenüber Bundesagentur für Arbeit;;A;B;1;;
+1545;Forderungen aus Umsatzsteuer-Vorauszahlungen;;A;B;1;;
+1546;Umsatzsteuerforderungen Vorjahr;;A;B;1;;
+1547;Forderungen aus entrichteten Verbrauchsteuern;;A;B;1;;
+1548;Vorsteuer in Folgeperiode/im Folgejahr abziehbar;S;A;B;0;;SYS
+1549;Körperschaftsteuerrückforderung;;A;B;1;;
+1550;Darlehen;;A;B;1;;
+1551;Darlehen - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1555;Darlehen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1556;Nachträglich abziehbare Vorsteuer nach § 15a Abs. 1 UStG, bewegliche Wirtschaftsgüter;F;A;B;0;;VAT
+1557;Zurückzuzahlende Vorsteuer nach § 15a Abs. 1 UStG, bewegliche Wirtschaftsgüter;F;A;B;0;;VAT
+1558;Nachträglich abziehbare Vorsteuer nach § 15a Abs. 1 UStG, unbewegliche Wirtschaftsgüter;F;A;B;0;;VAT
+1559;Zurückzuzahlende Vorsteuer nach § 15a Abs. 1 UStG, unbewegliche Wirtschaftsgüter;F;A;B;0;;VAT
+1560;Aufzuteilende Vorsteuer;S;A;B;0;;SYS
+1561;Aufzuteilende Vorsteuer 7 %;S;A;B;0;;SYS
+1562;Aufzuteilende Vorsteuer aus innergemeinschaftlichem Erwerb;S;A;B;0;;SYS
+1563;Aufzuteilende Vorsteuer aus innergemeinschaftlichem Erwerb 19 %;S;A;B;0;;SYS
+1566;Aufzuteilende Vorsteuer 19 %;S;A;B;0;;SYS
+1567;Aufzuteilende Vorsteuer nach §§ 13a und 13b UStG;S;A;B;0;;SYS
+1569;Aufzuteilende Vorsteuer nach §§ 13a und 13b UStG 19 %;S;A;B;0;;SYS
+1570;Abziehbare Vorsteuer;S;A;B;0;;SYS
+1571;Abziehbare Vorsteuer 7 %;S;A;B;0;;SYS
+1572;Abziehbare Vorsteuer aus innergemeinschaftlichem Erwerb;S;A;B;0;;SYS
+1573;Vorsteuer aus Erwerb als letzter Abnehmer innerhalb eines Dreiecksgeschäfts;S;A;B;0;;SYS
+1574;Abziehbare Vorsteuer aus innergemeinschaftlichem Erwerb 19 %;S;A;B;0;;SYS
+1576;Abziehbare Vorsteuer 19 %;S;A;B;0;;SYS
+1577;Abziehbare Vorsteuer nach § 13b UStG 19 %;S;A;B;0;;SYS
+1578;Abziehbare Vorsteuer nach § 13b UStG;S;A;B;0;;SYS
+1580;Gegenkonto Vorsteuer R;;A;B;0;;VAT
+1581;Auflösung Vorsteuer aus Vorjahr R;;A;B;0;;VAT
+1582;Vorsteuer aus Investitionen R;;A;B;0;;VAT
+1584;Abziehbare Vorsteuer aus innergemeinschaftlichem Erwerb von Neufahrzeugen von Lieferanten ohne;S;A;B;0;;SYS
+1585;Abziehbare Vorsteuer aus der Auslagerung von Gegenständen aus einem Umsatzsteuerlager;S;A;B;0;;SYS
+1588;Entstandene Einfuhrumsatzsteuer;F;A;B;0;;VAT
+1590;Durchlaufende Posten;;A;B;1;;
+1592;Fremdgeld;;A;B;1;;
+1593;Verrechnungskonto erhaltene Anzahlungen bei Buchung über Debitorenkonto;F;A;B;1;;
+1594;Forderungen gegen verbundene Unternehmen;;A;B;1;;
+1595;Forderungen gegen verbundene Unternehmen - Restlaufzeit bis 1 Jahr;;A;B;1;;
+1596;Forderungen gegen verbundene Unternehmen - Restlaufzeit größer 1 Jahr;;A;B;1;;
+1597;Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht;;A;B;1;;
+1598;Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht - Restlaufzeit bis 1;;A;B;1;;
+1599;Forderungen gegen Unternehmen, mit denen ein Beteiligungsverhältnis besteht - Restlaufzeit größer 1;;A;B;1;;
+1600;Verbindlichkeiten aus Lieferungen und Leistungen;S;L;B;0;;SYS
+1605;Verbindlichkeiten aus Lieferungen R;F;L;B;1;;
+1606;Verbindlichkeiten aus Lieferungen R;F;L;B;1;;
+1607;Verbindlichkeiten aus Lieferungen R;F;L;B;1;;
+1609;Gegenkonto 1605-1607 bei Auftei-R;F;L;B;1;;
+1610;Verbindlichkeiten aus Lieferungen und Leistungen ohne Kontokorrent;F;L;B;0;;ARAP
+1624;Verbindlichkeiten aus Lieferungen ÜR;F;L;B;1;;
+1625;Verbindlichkeiten aus Lieferungen und Leistungen ohne Kontokorrent - Restlaufzeit bis 1 Jahr;F;L;B;0;;ARAP
+1626;Verbindlichkeiten aus Lieferungen und Leistungen ohne Kontokorrent - Restlaufzeit 1 bis 5 Jahre;F;L;B;0;;ARAP
+1628;Verbindlichkeiten aus Lieferungen und Leistungen ohne Kontokorrent - Restlaufzeit größer 5 Jahre;F;L;B;0;;ARAP
+1630;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber verbundenen Unternehmen;F;L;B;0;;ARAP
+1631;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber verbundenen Unternehmen - Restlaufzeit;F;L;B;0;;ARAP
+1635;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber verbundenen Unternehmen - Restlaufzeit 1;F;L;B;0;;ARAP
+1638;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber verbundenen Unternehmen - Restlaufzeit;F;L;B;0;;ARAP
+1640;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Unternehmen, mit denen ein;F;L;B;0;;ARAP
+1641;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Unternehmen, mit denen ein;F;L;B;0;;ARAP
+1645;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Unternehmen, mit denen ein;F;L;B;0;;ARAP
+1648;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Unternehmen, mit denen ein;F;L;B;0;;ARAP
+1650;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Gesellschaftern;F;L;B;0;;ARAP
+1651;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Gesellschaftern - Restlaufzeit bis 1 Jahr;F;L;B;0;;ARAP
+1655;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Gesellschaftern - Restlaufzeit 1 bis 5;F;L;B;0;;ARAP
+1658;Verbindlichkeiten aus Lieferungen und Leistungen gegenüber Gesellschaftern - Restlaufzeit größer 5;F;L;B;0;;ARAP
+1659;Gegenkonto 1625-1658 bei Aufteilung Kreditorenkonto;;L;B;1;;
+1665;Verbindlichkeiten gegenüber GmbH-Gesellschaftern;;L;B;1;;
+1666;Verbindlichkeiten gegenüber GmbH-Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1667;Verbindlichkeiten gegenüber GmbH-Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1668;Verbindlichkeiten gegenüber GmbH-Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1670;Verbindlichkeiten gegenüber persönlich haftenden Gesellschaftern;;L;B;1;;
+1671;Verbindlichkeiten gegenüber persönlich haftenden Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1672;Verbindlichkeiten gegenüber persönlich haftenden Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1673;Verbindlichkeiten gegenüber persönlich haftenden Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1675;Verbindlichkeiten gegenüber Kommanditisten;;L;B;1;;
+1676;Verbindlichkeiten gegenüber Kommanditisten - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1677;Verbindlichkeiten gegenüber Kommanditisten - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1678;Verbindlichkeiten gegenüber Kommanditisten - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1691;Verbindlichkeiten gegenüber Arbeitsgemeinschaften;;L;B;1;;
+1692;Neutralisierung aufwandswirksamer Sachverhalte für § 4 Abs. 3 EStG;;L;B;1;;
+1693;Ergebnisneutrale Sachverhalte für § 4 Abs. 3 EStG;;L;B;1;;
+1695;Verbindlichkeiten gegenüber stillen Gesellschaftern;;L;B;1;;
+1696;Verbindlichkeiten gegenüber stillen Gesellschaftern - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1697;Verbindlichkeiten gegenüber stillen Gesellschaftern - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1698;Verbindlichkeiten gegenüber stillen Gesellschaftern - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1700;Sonstige Verbindlichkeiten;;L;B;1;;
+1701;Sonstige Verbindlichkeiten - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1702;Sonstige Verbindlichkeiten - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1703;Sonstige Verbindlichkeiten - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1704;Sonstige Verbindlichkeiten nach § 11 Abs. 2 Satz 2 EStG für § 4 Abs. 3 EStG;;L;B;1;;
+1705;Darlehen;;L;B;1;;
+1706;Darlehen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1707;Darlehen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1708;Darlehen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1709;Gewinnverfügungskonto stille Gesellschafter - sonstige Verbindlichkeiten;;L;B;1;;
+1710;Erhaltene Anzahlungen auf Bestellungen (Verbindlichkeiten);;L;B;1;;
+1711;Erhaltene, versteuerte Anzahlungen 7 % USt (Verbindlichkeiten);AM;L;B;1;;
+1712;Erhaltene, versteuerte Anzahlungen 5 % USt (Verbindlichkeiten);AM;L;B;1;;
+1714;Erhaltene, versteuerte Anzahlungen 0 % USt (Verbindlichkeiten);AM;L;B;1;;
+1715;Erhaltene Anzahlungen - Nachsteuer;;L;B;1;;
+1717;Erhaltene, versteuerte Anzahlungen 16 % USt (Verbindlichkeiten);AM;L;B;1;;
+1718;Erhaltene, versteuerte Anzahlungen 19 % USt (Verbindlichkeiten);AM;L;B;1;;
+1719;Erhaltene Anzahlungen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1720;Erhaltene Anzahlungen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1721;Erhaltene Anzahlungen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1722;Erhaltene Anzahlungen auf Bestellungen (von Vorräten offen abgesetzt);;L;B;1;;
+1725;Umsatzsteuer in Folgeperiode fällig (§§ 13 Abs. 1 Nr. 6 und 13b Abs. 2 UStG);S;L;B;0;;SYS
+1728;Umsatzsteuer aus im anderen EU-Land steuerpflichtigen elektronischen Dienstleistungen;S;L;B;0;;SYS
+1729;Steuerzahlungen aus im anderen EU-Land steuerpflichtigen Leistungen;;L;B;1;;
+1730;Kreditkartenabrechnung;;L;B;1;;
+1731;Agenturwarenabrechnung;;L;B;1;;
+1732;Erhaltene Kautionen;;L;B;1;;
+1733;Erhaltene Kautionen - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1734;Erhaltene Kautionen - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1735;Erhaltene Kautionen - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1736;Verbindlichkeiten aus Steuern und Abgaben;;L;B;1;;
+1737;Verbindlichkeiten aus Steuern und Abgaben - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1738;Verbindlichkeiten aus Steuern und Abgaben - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1739;Verbindlichkeiten aus Steuern und Abgaben - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1740;Verbindlichkeiten aus Lohn und Gehalt;;L;B;1;;
+1741;Verbindlichkeiten aus Lohn- und Kirchensteuer;;L;B;1;;
+1742;Verbindlichkeiten im Rahmen der sozialen Sicherheit;;L;B;1;;
+1743;Verbindlichkeiten im Rahmen der sozialen Sicherheit - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1744;Verbindlichkeiten im Rahmen der sozialen Sicherheit - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1745;Verbindlichkeiten im Rahmen der sozialen Sicherheit - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1746;Verbindlichkeiten aus Einbehaltungen (KapESt und SolZ, KiSt auf Kap-ESt) für offene Ausschüttungen;;L;B;1;;
+1747;Verbindlichkeiten für Verbrauchsteuern;;L;B;1;;
+1748;Verbindlichkeiten für Einbehaltungen von Arbeitnehmern;;L;B;1;;
+1749;Verbindlichkeiten an das Finanzamt aus abzuführendem Bauabzugsbetrag;;L;B;1;;
+1750;Verbindlichkeiten aus Vermögensbildung;;L;B;1;;
+1751;Verbindlichkeiten aus Vermögensbildung - Restlaufzeit bis 1 Jahr;;L;B;1;;
+1752;Verbindlichkeiten aus Vermögensbildung - Restlaufzeit 1 bis 5 Jahre;;L;B;1;;
+1753;Verbindlichkeiten aus Vermögensbildung - Restlaufzeit größer 5 Jahre;;L;B;1;;
+1754;Steuerzahlungen an andere Länder;;L;B;1;;
+1755;Lohn- und Gehaltsverrechnungskonto;;L;B;1;;
+1756;Lohn- und Gehaltsverrechnung R;;L;B;1;;
+1757;Verbindlichkeiten gegenüber Gesellschaft/Gesamthand;;L;B;1;;
+1758;Sonstige Verbindlichkeiten aus genossenschaftlicher Rückvergütung;;L;B;1;;
+1759;Voraussichtliche Beitragsschuld gegenüber den Sozialversicherungsträgern;;L;B;1;;
+1760;Umsatzsteuer nicht fällig;S;L;B;0;;SYS
+1761;Umsatzsteuer nicht fällig 7 %;S;L;B;0;;SYS
+1762;Umsatzsteuer nicht fällig aus im Inland steuerpflichtigen EU-Lieferungen;S;L;B;0;;SYS
+1764;Umsatzsteuer nicht fällig aus im Inland steuerpflichtigen EU-Lieferungen 19 %;S;L;B;0;;SYS
+1766;Umsatzsteuer nicht fällig 19 %;S;L;B;0;;SYS
+1767;Umsatzsteuer aus im anderen EU-Land steuerpflichtigen Lieferungen;S;L;B;0;;SYS
+1768;Umsatzsteuer aus im anderen EU-Land steuerpflichtigen sonstigen Leistungen/Werklieferungen;S;L;B;0;;SYS
+1769;Umsatzsteuer aus der Auslagerung von Gegenständen aus einem Umsatzsteuerlager;S;L;B;0;;SYS
+1770;Umsatzsteuer;S;L;B;0;;SYS
+1771;Umsatzsteuer 7 %;S;L;B;0;;SYS
+1772;Umsatzsteuer aus innergemeinschaftlichem Erwerb;S;L;B;0;;SYS
+1774;Umsatzsteuer aus innergemeinschaftlichem Erwerb 19 %;S;L;B;0;;SYS
+1776;Umsatzsteuer 19 %;S;L;B;0;;SYS
+1777;Umsatzsteuer aus im Inland steuerpflichtigen EU-Lieferungen;S;L;B;0;;SYS
+1778;Umsatzsteuer aus im Inland steuerpflichtigen EU-Lieferungen 19 %;S;L;B;0;;SYS
+1779;Umsatzsteuer aus innergemeinschaftlichem Erwerb ohne Vorsteuerabzug;S;L;B;0;;SYS
+1780;Umsatzsteuer-Vorauszahlungen;F;L;B;1;;
+1781;Umsatzsteuer-Vorauszahlungen 1/11;F;L;B;1;;
+1782;Nachsteuer, UStVA Kz. 65;F;L;B;1;;
+1783;In Rechnung unrichtig oder unberechtigt ausgewiesene Steuerbeträge, UStVA Kz. 69;F;L;B;1;;
+1784;Umsatzsteuer aus innergemeinschaftlichem Erwerb von Neufahrzeugen von Lieferanten ohne;S;L;B;0;;SYS
+1785;Umsatzsteuer nach § 13b UStG;S;L;B;0;;SYS
+1787;Umsatzsteuer nach § 13b UStG 19 %;S;L;B;0;;SYS
+1789;Umsatzsteuer laufendes Jahr;;L;B;0;;VAT
+1790;Umsatzsteuerverbindlichkeiten Vorjahr;;L;B;1;;
+1791;Umsatzsteuerverbindlichkeiten frühere Jahre;;L;B;1;;
+1792;Sonstige Verrechnungskonten (Interimskonten);;L;B;1;;
+1793;Verrechnungskonto geleistete Anzahlungen bei Buchung über Kreditorenkonto;;L;B;1;;
+1794;Umsatzsteuer aus Erwerb als letzter Abnehmer innerhalb eines Dreiecksgeschäfts;S;L;B;0;;SYS
+1795;Verbindlichkeiten im Rahmen ÜR;;L;B;1;;
+1796;Ausgegebene Geschenkgutscheine;;L;B;1;;
+1797;Verbindlichkeiten aus Umsatzsteuer-Vorauszahlungen;;L;B;1;;
+1798;Umsatzsteuer aus im Inland steuerpflichtigen EU-Lieferungen, nur OSS;S;L;B;0;;SYS
+1800;Privatentnahmen allgemein;F;E;B;1;;
+1801;Privatentnahmen allgemein (nur Einzelunternehmen);F;E;B;1;;
+1810;Privatsteuern;F;E;B;1;;
+1811;Privatsteuern (nur Einzelunternehmen);F;E;B;1;;
+1820;Sonderausgaben beschränkt abzugsfähig;F;E;B;1;;
+1821;Sonderausgaben beschränkt abzugsfähig (nur Einzelunternehmen);F;E;B;1;;
+1830;Sonderausgaben unbeschränkt abzugsfähig;F;E;B;1;;
+1831;Sonderausgaben unbeschränkt abzugsfähig (nur Einzelunternehmen);F;E;B;1;;
+1840;Zuwendungen, Spenden;F;E;B;1;;
+1841;Zuwendungen, Spenden (nur Einzelunternehmen);F;E;B;1;;
+1850;Außergewöhnliche Belastungen;F;E;B;1;;
+1851;Außergewöhnliche Belastungen (nur Einzelunternehmen);F;E;B;1;;
+1860;Grundstücksaufwand;F;E;B;1;;
+1861;Grundstücksaufwand (nur Einzelunternehmen);F;E;B;1;;
+1869;Grundstücksaufwand (Umsatzsteuerschlüssel möglich, nur Einzelunternehmen);;E;B;1;;
+1870;Grundstücksertrag;F;E;B;1;;
+1871;Grundstücksertrag (nur Einzelunternehmen);F;E;B;1;;
+1879;Grundstücksertrag (Umsatzsteuerschlüssel möglich, nur Einzelunternehmen);;E;B;1;;
+1880;Unentgeltliche Wertabgaben;F;E;B;1;;
+1881;Unentgeltliche Wertabgaben (nur Einzelunternehmen);F;E;B;1;;
+1890;Privateinlagen;F;E;B;1;;
+1891;Privateinlagen (nur Einzelunternehmen);F;E;B;1;;
+1900;Auszahlungen allgemein (Teilhafter), Fremdkapital;F;E;B;1;;
+1910;Privatsteuern (Teilhafter), Fremdkapital;F;E;B;1;;
+1920;Sonderausgaben beschränkt abzugsfähig (Teilhafter), Fremdkapital;F;E;B;1;;
+1930;Sonderausgaben unbeschränkt abzugsfähig (Teilhafter), Fremdkapital;F;E;B;1;;
+1940;Zuwendungen, Spenden (Teilhafter), Fremdkapital;F;E;B;1;;
+1950;Außergewöhnliche Belastungen (Teilhafter), Fremdkapital;F;E;B;1;;
+1960;Grundstücksaufwand (Teilhafter), Fremdkapital;F;E;B;1;;
+1970;Grundstücksertrag (Teilhafter), Fremdkapital;F;E;B;1;;
+1980;Unentgeltliche Wertabgaben (Teilhafter), Fremdkapital;F;E;B;1;;
+1990;Einzahlungen (Teilhafter), Fremdkapital;F;E;B;1;;
+2004;Verluste durch Verschmelzung und Umwandlung;;X;I;1;P0;
+2007;Aufwendungen für Restrukturierungs- und Sanierungsmaßnahmen;;X;I;1;P0;
+2020;Periodenfremde Aufwendungen;;X;I;1;P0;
+2100;Zinsen und ähnliche Aufwendungen;;X;I;1;P0;
+2102;Steuerlich nicht abzugsfähige andere Nebenleistungen zu Steuern § 4 Abs. 5b EStG;;X;I;1;P0;
+2103;Steuerlich abzugsfähige andere Nebenleistungen zu Steuern;;X;I;1;P0;
+2104;Steuerlich nicht abzugsfähige andere Nebenleistungen zu Steuern;;X;I;1;P0;
+2105;Zinsaufwendungen § 233a AO nicht abzugsfähig;;X;I;1;P0;
+2107;Zinsaufwendungen § 233a AO abzugsfähig;;X;I;1;P0;
+2108;Zinsaufwendungen §§ 234 bis 237 AO nicht abzugsfähig;;X;I;1;P0;
+2109;Zinsaufwendungen an verbundene Unternehmen;;X;I;1;P0;
+2110;Zinsaufwendungen für kurzfristige Verbindlichkeiten;;X;I;1;P0;
+2111;Zinsaufwendungen §§ 234 bis 237 AO abzugsfähig;;X;I;1;P0;
+2113;Nicht abzugsfähige Schuldzinsen nach § 4 Abs. 4a EStG (Hinzurechnungsbetrag);;X;I;1;P0;
+2114;Zinsen für Gesellschafterdarlehen;;X;I;1;P0;
+2115;Zinsen und ähnliche Aufwendungen §§ 3 Nr. 40 und 3c EStG bzw. § 8b Abs. 1 und 4 KStG;;X;I;1;P0;
+2116;Zinsen und ähnliche Aufwendungen an verbundene Unternehmen §§ 3 Nr. 40 und 3c EStG bzw. § 8b Abs. 1;;X;I;1;P0;
+2117;Zinsen an Gesellschafter mit einer Beteiligung von mehr als 25 % bzw. diesen nahe stehende Personen;;X;I;0;;RATE
+2118;Zinsen auf Kontokorrentkonten;;X;I;1;P0;
+2119;Zinsaufwendungen für kurzfristige Verbindlichkeiten an verbundene Unternehmen;;X;I;1;P0;
+2120;Zinsaufwendungen für langfristige Verbindlichkeiten;;X;I;1;P0;
+2123;Abschreibungen auf ein Agio oder Disagio/Damnum zur Finanzierung;;X;I;1;P0;
+2124;Abschreibungen auf ein Agio oder Disagio/Damnum zur Finanzierung des Anlagevermögens;;X;I;1;P0;
+2125;Zinsaufwendungen für Gebäude, die zum Betriebsvermögen gehören;;X;I;1;P0;
+2126;Zinsen zur Finanzierung des Anlagevermögens;;X;I;1;P0;
+2127;Renten und dauernde Lasten;;X;I;1;P0;
+2128;Zinsaufwendungen für Kapitalüberlassung durch Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme;;X;I;1;P0;
+2129;Zinsaufwendungen für langfristige Verbindlichkeiten an verbundene Unternehmen;;X;I;1;P0;
+2140;Zinsähnliche Aufwendungen;;X;I;1;P0;
+2141;Kreditprovisionen und Verwaltungskostenbeiträge;;X;I;1;P0;
+2142;Zinsanteil der Zuführungen zu Pensionsrückstellungen;;X;I;1;P0;
+2143;Zinsaufwendungen aus der Abzinsung von auf Rentenverpflichtungen beruhenden Verbindlichkeiten, für;;X;I;1;P0;
+2144;Zinsaufwendungen aus der Abzinsung von Rückstellungen;;X;I;1;P0;
+2145;Zinsaufwendungen aus der Abzinsung von Pensionsrückstellungen und ähnlichen/vergleichbaren;;X;I;1;P0;
+2146;Zinsaufwendungen aus der Abzinsung von Pensionsrückstellungen und ähnlichen/vergleichbaren;;X;I;1;P0;
+2147;Aufwendungen aus Vermögensgegenständen zur Verrechnung nach § 246 Abs. 2 HGB;;X;I;1;P0;
+2148;Steuerlich nicht abzugsfähige Zinsaufwendungen aus der Abzinsung von Rückstellungen;;X;I;1;P0;
+2149;Zinsähnliche Aufwendungen an verbundene Unternehmen;;X;I;1;P0;
+2150;Aufwendungen aus der Währungsumrechnung;;X;I;1;P0;
+2151;Aufwendungen aus der Währungsumrechnung (nicht § 256a HGB);;X;I;1;P0;
+2166;Aufwendungen aus Bewertung Finanzmittelfonds;;X;I;1;P0;
+2170;Nicht abziehbare Vorsteuer;;X;I;1;P0;
+2171;Nicht abziehbare Vorsteuer 7 %;;X;I;1;P7;
+2176;Nicht abziehbare Vorsteuer 19 %;;X;I;1;P19;
+2200;Körperschaftsteuer;;X;I;1;P0;
+2203;Körperschaftsteuer für Vorjahre;;X;I;1;P0;
+2204;Körperschaftsteuererstattungen für Vorjahre;;I;I;1;S0;
+2208;Solidaritätszuschlag;;X;I;1;P0;
+2209;Solidaritätszuschlag für Vorjahre;;X;I;1;P0;
+2210;Solidaritätszuschlagerstattungen für Vorjahre;;I;I;1;S0;
+2213;Kapitalertragsteuer 25 %;;X;I;0;;RATE
+2216;Anrechenbarer Solidaritätszuschlag auf Kapitalertragsteuer 25 %;;X;I;0;;RATE
+2218;Ausländische Steuer auf im Inland steuerfreie DBA-Einkünfte;;X;I;1;P0;
+2219;Anrechnung/Abzug ausländische Quellensteuer;;X;I;1;P0;
+2250;Aufwendungen aus der Zuführung und Auflösung von latenten Steuern;;X;I;1;P0;
+2255;Erträge aus der Zuführung und Auflösung von latenten Steuern;;I;I;1;S0;
+2260;Aufwendungen aus der Zuführung zu Steuerrückstellungen für Steuerstundung (BStBK);;X;I;1;P0;
+2265;Erträge aus der Auflösung von Steuerrückstellungen für Steuerstundung (BStBK);;I;I;1;S0;
+2281;Gewerbesteuernachzahlungen und Gewerbesteuererstattungen für Vorjahre nach § 4 Abs. 5b EStG;;X;I;1;P0;
+2283;Erträge aus der Auflösung von Gewerbesteuerrückstellungen nach § 4 Abs. 5b EStG;;I;I;1;S0;
+2285;Steuernachzahlungen Vorjahre für sonstige Steuern;;X;I;1;P0;
+2287;Steuererstattungen Vorjahre für sonstige Steuern;;I;I;1;S0;
+2289;Erträge aus der Auflösung von Rückstellungen für sonstige Steuern;;I;I;1;S0;
+2300;Sonstige Aufwendungen;;X;I;1;P0;
+2308;Sonstige nicht abziehbare Aufwendungen;;X;I;1;P0;
+2310;Anlagenabgänge Sachanlagen (Restbuchwert bei Buchverlust);;X;I;1;P0;
+2311;Anlagenabgänge immaterielle Vermögensgegenstände (Restbuchwert bei Buchverlust);;X;I;1;P0;
+2312;Anlagenabgänge Finanzanlagen (Restbuchwert bei Buchverlust);;X;I;1;P0;
+2313;Anlagenabgänge Finanzanlagen § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG i. V m. § 8b Abs. 3 S. 3 KStG;;X;I;1;P0;
+2315;Anlagenabgänge Sachanlagen (Restbuchwert bei Buchgewinn);;X;I;1;P0;
+2316;Anlagenabgänge immaterielle Vermögensgegenstände (Restbuchwert bei Buchgewinn);;X;I;1;P0;
+2317;Anlagenabgänge Finanzanlagen (Restbuchwert bei Buchgewinn);;X;I;1;P0;
+2318;Anlagenabgänge Finanzanlagen § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG (Restbuchwert bei Buchgewinn);;X;I;1;P0;
+2324;Abgänge Wertpapiere des Umlaufvermögens § 8b Abs. 2 KStG i. V. m. § 8b Abs. 3 S. 3 KStG (Buchwert;;X;I;1;P0;
+2325;Verluste aus dem Abgang von Gegenständen des Umlaufvermögens (außer Vorräte);;X;I;1;P0;
+2326;Verluste aus dem Abgang von Gegenständen des Umlaufvermögens (außer Vorräte) § 3 Nr. 40 EStG bzw. §;;X;I;1;P0;
+2327;Abgang von Wirtschaftsgütern des Umlaufvermögens nach § 4 Abs. 3 Satz 4 EStG;;X;I;1;P0;
+2328;Abgang von Wirtschaftsgütern des Umlaufvermögens § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG i. V. m. §;;X;I;1;P0;
+2339;Einstellungen in die steuerliche Rücklage nach § 4g EStG;;X;I;1;P0;
+2342;Einstellungen in die steuerliche Rücklage nach § 6b Abs. 3 EStG;;X;I;1;P0;
+2343;Einstellungen in die steuerliche Rücklage nach § 6b Abs. 10 EStG;;X;I;1;P0;
+2344;Einstellungen in die Rücklage für Ersatzbeschaffung nach R 6.6 EStR;;X;I;1;P0;
+2345;Einstellungen in sonstige steuerliche Rücklagen;;X;I;1;P0;
+2347;Aufwendungen aus dem Erwerb eigener Anteile;;X;I;1;P0;
+2350;Sonstige Grundstücksaufwendungen (neutral);;X;I;1;P19;
+2375;Grundsteuer;;X;I;1;P0;
+2380;Zuwendungen, Spenden, steuerlich nicht abziehbar;;X;I;1;P0;
+2381;Zuwendungen, Spenden für wissenschaftliche und kulturelle Zwecke;;X;I;1;P0;
+2382;Zuwendungen, Spenden für mildtätige Zwecke;;X;I;1;P0;
+2383;Zuwendungen, Spenden für kirchliche, religiöse und gemeinnützige Zwecke;;X;I;1;P0;
+2384;Zuwendungen, Spenden an politische Parteien;;X;I;1;P0;
+2385;Nicht abziehbare Hälfte der Aufsichtsratsvergütungen;;X;I;1;P0;
+2386;Abziehbare Aufsichtsratsvergütungen;;X;I;1;P0;
+2387;Zuwendungen, Spenden in das zu erhaltende Vermögen (Vermögensstock) einer Stiftung für;;X;I;1;P0;
+2389;Zuwendungen, Spenden in das zu erhaltende Vermögen (Vermögensstock) einer Stiftung für kirchliche,;;X;I;1;P0;
+2390;Zuwendungen, Spenden an Stiftungen in das zu erhaltende Vermögen (Vermögensstock) für;;X;I;1;P0;
+2400;Forderungsverluste (übliche Höhe);;X;I;1;P0;
+2401;Forderungsverluste 7 % USt (übliche Höhe);AM;X;I;1;P7;
+2402;Forderungsverluste aus steuerfreien EU-Lieferungen (übliche Höhe);AM;X;I;0;;SPEC
+2403;Forderungsverluste aus im Inland steuerpflichtigen EU-Lieferungen 7 % USt (übliche Höhe);AM;X;I;0;;SPEC
+2406;Forderungsverluste 19 % USt (übliche Höhe);AM;X;I;1;P19;
+2408;Forderungsverluste aus im Inland steuerpflichtigen EU-Lieferungen 19 % USt (übliche Höhe);AM;X;I;0;;SPEC
+2430;Forderungsverluste (soweit unüblich hoch);;X;I;1;P0;
+2431;Forderungsverluste 7 % USt (soweit unüblich hoch);AM;X;I;1;P7;
+2436;Forderungsverluste 19 % USt (soweit unüblich hoch);AM;X;I;1;P19;
+2440;Abschreibungen auf Forderungen gegenüber Kapitalgesellschaften, an denen eine Beteiligung besteht;;X;I;1;P0;
+2441;Abschreibungen auf Forderungen gegenüber Gesellschaftern und nahestehende Personen (soweit unüblich;;X;I;1;P0;
+2450;Einstellungen in die Pauschalwertberichtigung auf Forderungen;;X;I;1;P0;
+2451;Einstellungen in die Einzelwertberichtigung auf Forderungen;;X;I;1;P0;
+2480;Einstellungen in die Rücklage für Anteile an einem herrschenden oder mehrheitlich beteiligten;;X;I;1;P0;
+2481;Einstellungen in gesamthänderisch gebundene Rücklagen (mit Aufteilung für Kapitalkontenentwicklung);F;X;I;1;P0;
+2485;Einstellungen in andere Ergebnisrücklagen;;X;I;1;P0;
+2488;Änderung steuerlicher Ausgleichsposten (Körperschaften);;X;I;1;P0;
+2489;Änderung steuerlicher Ausgleichsposten (Personengesellschaften, Einzelunternehmen);F;X;I;1;P0;
+2490;Aufwendungen aus Verlustübernahme;;X;I;1;P0;
+2491;Abgeführte Gewinnanteile (Soll) / ausgeglichene Verlustanteile (Haben) bei atypisch stiller;;X;I;1;P0;
+2492;Abgeführte Gewinne auf Grund einer Gewinngemeinschaft;;X;I;1;P0;
+2493;Abgeführte Gewinnanteile (Soll) / ausgeglichene Verlustanteile (Haben) bei typisch stiller;;X;I;1;P0;
+2494;Abgeführte Gewinne auf Grund eines Gewinn- oder Teilgewinnabführungsvertrags;;X;I;1;P0;
+2495;Einstellungen in die Kapitalrücklage nach den Vorschriften über die vereinfachte Kapitalherabsetzung;;X;I;1;P0;
+2496;Einstellungen in die gesetzliche Rücklage;;X;I;1;P0;
+2497;Einstellungen in satzungsmäßige Rücklagen;;X;I;1;P0;
+2498;Einstellungen in den Ausgleichsposten für aktivierte eigene Anteile;F;X;I;1;P0;
+2499;Einstellungen in andere Gewinnrücklagen;;X;I;1;P0;
+2504;Erträge durch Verschmelzung und Umwandlung;;I;I;1;S0;
+2510;Sonstige betriebsfremde Erträge;;I;I;1;S0;
+2520;Periodenfremde Erträge;;I;I;1;S0;
+2600;Erträge aus Beteiligungen;;I;I;1;S0;
+2603;Erträge aus Beteiligungen an Personengesellschaften (verbundene Unternehmen), § 9 GewStG bzw. § 18;;I;I;1;S0;
+2613;Erträge aus typisch stillen Beteiligungen;;I;I;1;S0;
+2614;Erträge aus atypisch stillen Beteiligungen;;I;I;1;S0;
+2615;Erträge aus Anteilen an Kapitalgesellschaften (Beteiligung) § 3 Nr. 40 EStG bzw. § 8b Abs. 1 KStG;;I;I;1;S0;
+2616;Erträge aus Anteilen an Kapitalgesellschaften (verbundene Unternehmen) § 3 Nr. 40 EStG bzw. § 8b;;I;I;1;S0;
+2618;Gewinnanteile aus gewerblichen und selbständigen Mitunternehmerschaften, § 9 GewStG bzw. § 18 EStG;;I;I;1;S0;
+2619;Erträge aus Beteiligungen an verbundenen Unternehmen;;I;I;1;S0;
+2620;Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens;;I;I;1;S0;
+2621;Erträge aus Ausleihungen des Finanzanlagevermögens;;I;I;1;S0;
+2622;Erträge aus Ausleihungen des Finanzanlagevermögens an verbundenen Unternehmen;;I;I;1;S0;
+2623;Erträge aus Anteilen an Personengesellschaften (Finanzanlagevermögen);;I;I;1;S0;
+2625;Erträge aus Anteilen an Kapitalgesellschaften (Finanzanlagevermögen) § 3 Nr. 40 EStG bzw. § 8b Abs.;;I;I;1;S0;
+2626;Erträge aus Anteilen an Kapitalgesellschaften (verbundene Unternehmen) § 3 Nr. 40 EStG bzw. § 8b;;I;I;1;S0;
+2640;Zins- und Dividendenerträge;;I;I;1;S0;
+2641;Erhaltene Ausgleichszahlungen (als außenstehender Aktionär);;I;I;1;S0;
+2646;Erträge aus Anteilen an Personengesellschaften (verbundene Unternehmen);;I;I;1;S0;
+2647;Erträge aus anderen Wertpapieren des Finanzanlagevermögens an Kapitalgesellschaften (verbundene;;I;I;1;S0;
+2648;Erträge aus anderen Wertpapieren des Finanzanlagevermögens an Personengesellschaften (verbundene;;I;I;1;S0;
+2649;Erträge aus anderen Wertpapieren und Ausleihungen des Finanzanlagevermögens aus verbundenen;;I;I;1;S0;
+2650;Sonstige Zinsen und ähnliche Erträge;;I;I;1;S0;
+2653;Zinserträge § 233a AO und § 4 Abs. 5b EStG, steuerfrei;;I;I;1;S0;
+2654;Erträge aus anderen Wertpapieren und Ausleihungen des Umlaufvermögens;;I;I;1;S0;
+2655;Erträge aus Anteilen an Kapitalgesellschaften (Umlaufvermögen) § 3 Nr. 40 EStG bzw. § 8b Abs. 1 und;;I;I;1;S0;
+2656;Erträge aus Anteilen an Kapitalgesellschaften (verbundene Unternehmen) § 3 Nr. 40 EStG bzw. § 8b;;I;I;1;S0;
+2657;Zinserträge § 233a AO, steuerpflichtig;;I;I;1;S0;
+2658;Zinserträge § 233a AO, steuerfrei (Anlage GK KSt);;I;I;1;S0;
+2659;Sonstige Zinsen und ähnliche Erträge aus verbundenen Unternehmen;;I;I;1;S0;
+2660;Erträge aus der Währungsumrechnung;;I;I;1;S0;
+2661;Erträge aus der Währungsumrechnung (nicht § 256a HGB);;I;I;1;S0;
+2666;Erträge aus Bewertung Finanzmittelfonds;;I;I;1;S0;
+2680;Zinsähnliche Erträge;;I;I;1;S0;
+2682;Steuerfreie Zinserträge aus der Abzinsung von Rückstellungen;;I;I;1;S0;
+2683;Zinserträge aus der Abzinsung von auf Rentenverpflichtungen beruhenden Verbindlichkeiten, für die;;I;I;1;S0;
+2684;Zinserträge aus der Abzinsung von Rückstellungen;;I;I;1;S0;
+2685;Zinserträge aus der Abzinsung von Pensionsrückstellungen und ähnlichen/vergleichbaren;;I;I;1;S0;
+2686;Zinserträge aus der Abzinsung von Pensionsrückstellungen und ähnlichen/vergleichbaren;;I;I;1;S0;
+2687;Erträge aus Vermögensgegenständen zur Verrechnung nach § 246 Abs. 2 HGB;;I;I;1;S0;
+2689;Zinsähnliche Erträge aus verbundenen Unternehmen;;I;I;1;S0;
+2700;Andere betriebs- und/oder periodenfremde (neutrale) sonstige Erträge;;I;I;1;S0;
+2709;Sonstige Erträge unregelmäßig;;I;I;1;S19;
+2710;Erträge aus Zuschreibungen des Sachanlagevermögens;;I;I;1;S19;
+2711;Erträge aus Zuschreibungen des immateriellen Anlagevermögens;;I;I;1;S19;
+2712;Erträge aus Zuschreibungen des Finanzanlagevermögens;;I;I;1;S19;
+2713;Erträge aus Zuschreibungen des Finanzanlagevermögens § 3 Nr. 40 EStG bzw. § 8b Abs. 3 S. 9 KStG;;I;I;1;S0;
+2714;Erträge aus Zuschreibungen § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG;;I;I;1;S0;
+2715;Erträge aus Zuschreibungen des Umlaufvermögens (außer Vorräte);;I;I;1;S19;
+2716;Erträge aus Zuschreibungen des Umlaufvermögens § 3 Nr. 40 EStG bzw. § 8b Abs. 3 S. 9 KStG;;I;I;1;S0;
+2724;Abgänge Wertpapiere des Umlaufvermögens § 8b Abs. 2 KStG (Buchwert bei Buchgewinn);;I;I;1;S0;
+2725;Erträge aus dem Abgang von Gegenständen des Umlaufvermögens (außer Vorräte);;I;I;1;S19;
+2726;Erträge aus dem Abgang von Gegenständen des Umlaufvermögens (außer Vorräte) § 3 Nr. 40 EStG bzw. §;;I;I;1;S0;
+2727;Erträge aus der Auflösung einer steuerlichen Rücklage nach § 6b Abs. 3 EStG;;I;I;1;S0;
+2728;Erträge aus der Auflösung einer steuerlichen Rücklage nach § 6b Abs. 10 EStG;;I;I;1;S0;
+2729;Erträge aus der Auflösung der Rücklage für Ersatzbeschaffung, R 6.6 EStR;;I;I;1;S0;
+2730;Erträge aus der Herabsetzung der Pauschalwertberichtigung auf Forderungen;;I;I;1;S0;
+2731;Erträge aus der Herabsetzung der Einzelwertberichtigung auf Forderungen;;I;I;1;S0;
+2732;Erträge aus abgeschriebenen Forderungen;;I;I;1;S19;
+2735;Erträge aus der Auflösung von Rückstellungen;;I;I;1;S0;
+2736;Erträge aus der Herabsetzung von Verbindlichkeiten;;I;I;1;S0;
+2737;Erträge aus der Auflösung einer steuerlichen Rücklage nach § 4g EStG;;I;I;1;S0;
+2740;Erträge aus der Auflösung sonstiger steuerlicher Rücklagen;;I;I;1;S0;
+2741;Erträge aus der Auflösung steuerrechtlicher Sonderabschreibungen;;I;I;1;S0;
+2742;Versicherungsentschädigungen und Schadenersatzleistungen;;I;I;1;S0;
+2743;Investitionszuschüsse (steuerpflichtig);;I;I;1;S0;
+2744;Investitionszulagen (steuerfrei);;I;I;1;S0;
+2745;Ertrag aus der Kapitalherabsetzung;;I;I;1;S0;
+2746;Steuerfreie Erträge aus der Auflösung von steuerlichen Rücklagen;;I;I;1;S0;
+2747;Sonstige steuerfreie Betriebseinnahmen;;I;I;1;S0;
+2749;Erstattungen Aufwendungsausgleichsgesetz;;I;I;1;S0;
+2750;Grundstückserträge;;I;I;1;S19;
+2751;Erlöse aus Vermietung und Verpachtung, umsatzsteuerfrei § 4 Nr. 12 UStG;AM;I;I;1;S0;
+2752;Erlöse aus Vermietung und Verpachtung 19 % USt;AM;I;I;1;S19;
+2760;Erträge aus der Aktivierung unentgeltlich erworbener Vermögensgegenstände;;I;I;1;S0;
+2762;Kostenerstattungen, Rückvergütungen und Gutschriften für frühere Jahre;;I;I;1;S0;
+2764;Erträge aus Verwaltungskostenumlage;;I;I;1;S0;
+2790;Erträge aus Verlustübernahme;;I;I;1;S0;
+2792;Erhaltene Gewinne auf Grund einer Gewinngemeinschaft;;I;I;1;S0;
+2794;Erhaltene Gewinne auf Grund eines Gewinn- oder Teilgewinnabführungsvertrags;;I;I;1;S0;
+2795;Entnahmen aus der Kapitalrücklage;;I;I;1;S0;
+2796;Entnahmen aus der gesetzlichen Rücklage;;I;I;1;S0;
+2797;Entnahmen aus satzungsmäßigen Rücklagen;;I;I;1;S0;
+2798;Entnahmen aus dem Ausgleichsposten für aktivierte eigene Anteile;F;I;I;1;S0;
+2799;Entnahmen aus anderen Gewinnrücklagen;;I;I;1;S0;
+2840;Entnahmen aus der Rücklage für Anteile an einem herrschenden oder mehrheitlich beteiligten;;I;I;1;S0;
+2841;Entnahmen aus gesamthänderisch gebundenen Rücklagen (mit Aufteilung für Kapitalkontenentwicklung);F;I;I;1;S0;
+2850;Entnahmen aus anderen Ergebnisrücklagen;;I;I;1;S0;
+2860;Gewinnvortrag nach Verwendung;;I;I;1;S0;
+2865;Gewinnvortrag nach Verwendung (mit Aufteilung für Kapitalkontenentwicklung);F;I;I;1;S0;
+2867;Verlustvortrag nach Verwendung (mit Aufteilung für Kapitalkontenentwicklung);F;X;I;1;P0;
+2868;Verlustvortrag nach Verwendung;;X;I;1;P0;
+2870;Vorabausschüttung;;X;I;1;P0;
+2890;Verrechneter kalkulatorischer Unternehmerlohn;;X;I;1;P0;
+2891;Verrechnete kalkulatorische Miete und Pacht;;X;I;1;P0;
+2892;Verrechnete kalkulatorische Zinsen;;X;I;1;P0;
+2893;Verrechnete kalkulatorische Abschreibungen;;X;I;1;P0;
+2894;Verrechnete kalkulatorische Wagnisse;;X;I;1;P0;
+2895;Verrechneter kalkulatorischer Lohn für unentgeltliche Mitarbeiter;;X;I;1;P0;
+3000;Einkauf Roh-, Hilfs- und Betriebsstoffe;;C;I;1;P19;
+3010;Einkauf Roh-, Hilfs- und Betriebsstoffe 7 % Vorsteuer;AV;C;I;1;P7;
+3029;Einkauf Roh-, Hilfs- und Betriebsstoffe ohne Vorsteuerabzug;;C;I;1;P0;
+3030;Einkauf Roh-, Hilfs- und Betriebsstoffe 19 % Vorsteuer;AV;C;I;1;P19;
+3060;Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb 7 % Vorsteuer und 7 %;AV;C;I;0;;SPEC
+3062;Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb 19 % Vorsteuer und 19 %;AV;C;I;0;;SPEC
+3066;Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb ohne Vorsteuer und 7 %;AV;C;I;0;;SPEC
+3067;Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb ohne Vorsteuer und 19 %;AV;C;I;0;;SPEC
+3070;Einkauf Roh-, Hilfs- und Betriebsstoffe 5,5 % Vorsteuer;AV;C;I;0;;RATE
+3071;Einkauf Roh-, Hilfs- und Betriebsstoffe 7,8 % Vorsteuer;AV;C;I;0;;RATE
+3075;Einkauf Roh-, Hilfs- und Betriebsstoffe aus einem USt-Lager § 13a UStG 7 % Vorsteuer und 7 %;AV;C;I;1;P7;
+3076;Einkauf Roh-, Hilfs- und Betriebsstoffe aus einem USt-Lager § 13a UStG 19 % Vorsteuer und 19 %;AV;C;I;1;P19;
+3089;Erwerb Roh-, Hilfs- und Betriebsstoffe als letzter Abnehmer innerhalb Dreiecksgeschäft 19 %;AV;C;I;1;P19;
+3090;Energiestoffe (Fertigung);;C;I;1;P19;
+3091;Energiestoffe (Fertigung) 7 % VSt;AV;C;I;1;P7;
+3092;Energiestoffe (Fertigung) 19 % VSt;AV;C;I;1;P19;
+3100;Fremdleistungen;;C;I;1;P19;
+3106;Fremdleistungen 19 % Vorsteuer;AV;C;I;1;P19;
+3108;Fremdleistungen 7 % Vorsteuer;AV;C;I;1;P7;
+3109;Fremdleistungen ohne Vorsteuer;;C;I;1;P0;
+3110;Bauleistungen eines im Inland ansässigen Unternehmers 7 % Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3113;Sonstige Leistungen eines im anderen EU-Land ansässigen Unternehmers 7 % Vorsteuer und 7 %;AV;C;I;0;;SPEC
+3115;Leistungen eines im Ausland ansässigen Unternehmers 7 % Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3120;Bauleistungen eines im Inland ansässigen Unternehmers 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3123;Sonstige Leistungen eines im anderen EU-Land ansässigen Unternehmers 19 % Vorsteuer und 19 %;AV;C;I;0;;SPEC
+3125;Leistungen eines im Ausland ansässigen Unternehmers 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3130;Bauleistungen eines im Inland ansässigen Unternehmers ohne Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3133;Sonstige Leistungen eines im anderen EU-Land ansässigen Unternehmers ohne Vorsteuer und 7 %;AV;C;I;0;;SPEC
+3135;Leistungen eines im Ausland ansässigen Unternehmers ohne Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3140;Bauleistungen eines im Inland ansässigen Unternehmers ohne Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3143;Sonstige Leistungen eines im anderen EU-Land ansässigen Unternehmers ohne Vorsteuer und 19 %;AV;C;I;0;;SPEC
+3145;Leistungen eines im Ausland ansässigen Unternehmers ohne Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3160;Leistungen nach § 13b UStG mit Vorsteuerabzug;;C;I;0;;SPEC
+3165;Leistungen nach § 13b UStG ohne Vorsteuerabzug;;C;I;0;;SPEC
+3170;Fremdleistungen (Miet- und Pachtzinsen bewegliche Wirtschaftsgüter);;C;I;1;P19;
+3175;Fremdleistungen (Miet- und Pachtzinsen unbewegliche Wirtschaftsgüter);;C;I;1;P19;
+3180;Fremdleistungen (Entgelte für Rechte und Lizenzen);;C;I;1;P19;
+3185;Fremdleistungen (Vergütungen für die Überlassung von Wirtschaftsgütern - mit Sonderbetriebseinnahme;;C;I;1;P19;
+3200;Wareneingang;;C;I;1;P19;
+3300;Wareneingang 7 % Vorsteuer;AV;C;I;1;P7;
+3347;Wareneingang 7 % Vorsteuer;AV;C;I;1;P7;
+3349;Wareneingang ohne Vorsteuerabzug;;C;I;1;P0;
+3400;Wareneingang 19 % Vorsteuer;AV;C;I;1;P19;
+3418;Wareneingang 19 % Vorsteuer;AV;C;I;1;P19;
+3420;Innergemeinschaftlicher Erwerb 7 % Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3425;Innergemeinschaftlicher Erwerb 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3430;Innergemeinschaftlicher Erwerb ohne Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3435;Innergemeinschaftlicher Erwerb ohne Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3440;Innergemeinschaftlicher Erwerb von Neufahrzeugen von Lieferanten ohne USt-Id-Nr. 19 % Vorsteuer und;AV;C;I;0;;SPEC
+3505;Wareneingang 5,5 % Vorsteuer;AV;C;I;0;;RATE
+3540;Wareneingang zum Durchschnittssatz nach § 24 UStG 7,8 % Vorsteuer;AV;C;I;0;;SPEC
+3550;Steuerfreier innergemeinschaftlicher Erwerb;AV;C;I;0;;SPEC
+3551;Wareneingang im Drittland steuerbar;;C;I;0;;SPEC
+3552;Erwerb 1. Abnehmer innerhalb eines Dreiecksgeschäftes;AV;C;I;1;P0;
+3553;Erwerb Waren als letzter Abnehmer innerhalb Dreiecksgeschäft 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;1;P19;
+3558;Wareneingang im anderen EU-Land steuerbar;;C;I;0;;SPEC
+3559;Steuerfreie Einfuhren;;C;I;1;P0;
+3560;Waren aus einem Umsatzsteuerlager, § 13a UStG 7 % Vorsteuer und 7 % Umsatzsteuer;AV;C;I;1;P7;
+3565;Waren aus einem Umsatzsteuerlager, § 13a UStG 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;1;P19;
+3600;Nicht abziehbare Vorsteuer;;C;I;1;P0;
+3610;Nicht abziehbare Vorsteuer 7 %;;C;I;1;P7;
+3660;Nicht abziehbare Vorsteuer 19 %;;C;I;1;P19;
+3700;Nachlässe;;C;I;1;P19;
+3701;Nachlässe aus Einkauf Roh-, Hilfs- und Betriebsstoffe;;C;I;1;P19;
+3710;Nachlässe 7 % Vorsteuer;AV;C;I;1;P7;
+3714;Nachlässe aus Einkauf Roh-, Hilfs- und Betriebsstoffe 7 % Vorsteuer;AV;C;I;1;P7;
+3715;Nachlässe aus Einkauf Roh-, Hilfs- und Betriebsstoffe 19 % Vorsteuer;AV;C;I;1;P19;
+3717;Nachlässe aus Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb 7 % Vorsteuer;AV;C;I;0;;SPEC
+3718;Nachlässe aus Einkauf Roh-, Hilfs- und Betriebsstoffe, innergemeinschaftlicher Erwerb 19 %;AV;C;I;0;;SPEC
+3720;Nachlässe 19 % Vorsteuer;AV;C;I;1;P19;
+3724;Nachlässe aus innergemeinschaftlichem Erwerb 7 % Vorsteuer und 7 % Umsatzsteuer;AV;C;I;0;;SPEC
+3725;Nachlässe aus innergemeinschaftlichem Erwerb 19 % Vorsteuer und 19 % Umsatzsteuer;AV;C;I;0;;SPEC
+3750;Erhaltene Boni 7 % Vorsteuer;AV;C;I;1;P7;
+3753;Erhaltene Boni aus Einkauf Roh-, Hilfs- und Betriebsstoffe;;C;I;1;P19;
+3754;Erhaltene Boni aus Einkauf Roh-, Hilfs- und Betriebsstoffe 7 % Vorsteuer;AV;C;I;1;P7;
+3755;Erhaltene Boni aus Einkauf Roh-, Hilfs- und Betriebsstoffe 19 % Vorsteuer;AV;C;I;1;P19;
+3760;Erhaltene Boni 19 % Vorsteuer;AV;C;I;1;P19;
+3769;Erhaltene Boni;;C;I;1;P19;
+3770;Erhaltene Rabatte;;C;I;1;P19;
+3780;Erhaltene Rabatte 7 % Vorsteuer;AV;C;I;1;P7;
+3783;Erhaltene Rabatte aus Einkauf Roh-, Hilfs- und Betriebsstoffe;;C;I;1;P19;
+3784;Erhaltene Rabatte aus Einkauf Roh-, Hilfs- und Betriebsstoffe 7 % Vorsteuer;AV;C;I;1;P7;
+3785;Erhaltene Rabatte aus Einkauf Roh-, Hilfs- und Betriebsstoffe 19 % Vorsteuer;AV;C;I;1;P19;
+3790;Erhaltene Rabatte 19 % Vorsteuer;AV;C;I;1;P19;
+3792;Erhaltene Skonti aus Erwerb Roh-, Hilfs- und Betriebsstoffe als letzter Abnehmer innerhalb;AV;C;I;1;P0;
+3793;Erhaltene Skonti aus Erwerb Waren als letzter Abnehmer innerhalb Dreiecksgeschäft 19 % Vorsteuer;AV;C;I;1;P19;
+3800;Bezugsnebenkosten;;C;I;1;P19;
+3830;Leergut;;C;I;1;P19;
+3850;Zölle und Einfuhrabgaben;;C;I;1;P19;
+3950;Bestandsveränderungen Waren;;C;I;0;;INV
+3955;Bestandsveränderungen Roh-, Hilfs- und Betriebsstoffe;;C;I;0;;INV
+3960;Bestandsveränderungen Roh-, Hilfs- und Betriebsstoffe sowie bezogene Waren;;C;I;0;;INV
+3970;Roh-, Hilfs- und Betriebsstoffe (Bestand);;A;B;0;;INV
+3980;Waren (Bestand);;A;B;0;;INV
+3990;Verrechnete Stoffkosten (Gegenkonto zu 4000-;;A;B;1;;
+4000;Material- und Stoffverbrauch;;X;I;1;P19;
+4100;Löhne und Gehälter;;X;I;1;P0;
+4110;Löhne;;X;I;1;P0;
+4120;Gehälter;;X;I;1;P0;
+4124;Geschäftsführergehälter der GmbH-Gesellschafter;;X;I;1;P0;
+4125;Ehegattengehalt;;X;I;1;P0;
+4126;Tantiemen Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4127;Geschäftsführergehälter;;X;I;1;P0;
+4128;Vergütungen an angestellte Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme korrespondierend);;X;I;1;P0;
+4129;Tantiemen Arbeitnehmer;;X;I;1;P0;
+4130;Gesetzliche soziale Aufwendungen;;X;I;1;P0;
+4137;Gesetzliche soziale Aufwendungen für Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme;;X;I;1;P0;
+4138;Beiträge zur Berufsgenossenschaft;;X;I;1;P0;
+4139;Ausgleichsabgabe nach dem Schwerbehindertengesetz;;X;I;1;P0;
+4140;Freiwillige soziale Aufwendungen, lohnsteuerfrei;;X;I;1;P0;
+4141;Sonstige soziale Abgaben;;X;I;1;P0;
+4144;Soziale Abgaben für Minijobber;;X;I;1;P0;
+4145;Freiwillige soziale Aufwendungen, lohnsteuerpflichtig;;X;I;1;P0;
+4146;Freiwillige Zuwendungen an Minijobber;;X;I;1;P0;
+4147;Freiwillige Zuwendungen an Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4148;Freiwillige Zuwendungen an angestellte Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme;;X;I;1;P0;
+4149;Pauschale Steuer auf sonstige Bezüge (z. B. Fahrtkostenzuschüsse);;X;I;1;P0;
+4150;Krankengeldzuschüsse;;X;I;1;P0;
+4151;Sachzuwendungen und Dienstleistungen an Minijobber;;X;I;1;P0;
+4152;Sachzuwendungen und Dienstleistungen an Arbeitnehmer;;X;I;1;P0;
+4153;Sachzuwendungen und Dienstleistungen an Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4154;Sachzuwendungen und Dienstleistungen an angestellte Mitunternehmer § 15 EStG (mit;;X;I;1;P0;
+4155;Zuschüsse der Agenturen für Arbeit (Haben);;X;I;1;P0;
+4156;Aufwendungen aus der Veränderung von Urlaubsrückstellungen;;X;I;1;P0;
+4157;Aufwendungen aus der Veränderung von Urlaubsrückstellungen für Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4158;Aufwendungen aus der Veränderung von Urlaubsrückstellungen für angestellte Mitunternehmer § 15 EStG;;X;I;1;P0;
+4159;Aufwendungen aus der Veränderung von Urlaubsrückstellungen für Minijobber;;X;I;1;P0;
+4160;Versorgungskassen;;X;I;1;P0;
+4165;Aufwendungen für Altersversorgung;;X;I;1;P0;
+4166;Aufwendungen für Altersversorgung für Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4167;Pauschale Steuer auf sonstige Bezüge (z. B. Direktversicherungen);;X;I;1;P0;
+4168;Aufwendungen für Altersversorgung für Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme;;X;I;1;P0;
+4169;Aufwendungen für Unterstützung;;X;I;1;P0;
+4170;Vermögenswirksame Leistungen;;X;I;1;P0;
+4175;Fahrtkostenerstattung - Wohnung/ Arbeitsstätte;;X;I;1;P0;
+4180;Bedienungsgelder;;X;I;1;P0;
+4190;Aushilfslöhne;;X;I;1;P0;
+4194;Pauschale Steuer für Minijobber;;X;I;1;P0;
+4195;Löhne für Minijobs;;X;I;1;P0;
+4196;Pauschale Steuer für Gesellschafter-Geschäftsführer;;X;I;1;P0;
+4197;Pauschale Steuer für angestellte Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme;;X;I;1;P0;
+4198;Pauschale Steuer für Arbeitnehmer;;X;I;1;P0;
+4199;Pauschale Steuer für Aushilfen;;X;I;1;P0;
+4200;Raumkosten;;X;I;1;P19;
+4210;Miete (unbewegliche Wirtschaftsgüter);;X;I;1;P19;
+4211;Aufwendungen für gemietete oder gepachtete unbewegliche Wirtschaftsgüter, die gewerbesteuerlich;;X;I;1;P19;
+4212;Miete/Aufwendungen für doppelte Haushaltsführung Unternehmer;;X;I;1;P19;
+4215;Leasing (unbewegliche Wirtschaftsgüter);;X;I;1;P19;
+4219;Vergütungen an Mitunternehmer für die mietweise Überlassung ihrer unbeweglichen Wirtschaftsgüter §;;X;I;1;P19;
+4220;Pacht (unbewegliche Wirtschaftsgüter);;X;I;1;P19;
+4222;Vergütungen an Gesellschafter für die miet- oder pachtweise Überlassung ihrer unbeweglichen Wirt-;;X;I;1;P19;
+4228;Miet- und Pachtnebenkosten, die gewerbesteuerlich nicht hinzuzurechnen sind;;X;I;1;P19;
+4229;Vergütungen an Mitunternehmer für die pachtweise Überlassung ihrer unbeweglichen Wirtschaftsgüter §;;X;I;1;P19;
+4230;Heizung;;X;I;1;P19;
+4240;Gas, Strom, Wasser;;X;I;1;P19;
+4250;Reinigung;;X;I;1;P19;
+4260;Instandhaltung betrieblicher Räume;;X;I;1;P19;
+4270;Abgaben für betrieblich genutzten Grundbesitz;;X;I;1;P19;
+4280;Sonstige Raumkosten;;X;I;1;P19;
+4287;Tagespauschale für die Tätigkeit in der häuslichen Wohnung;;X;I;1;P19;
+4288;Aufwendungen für ein häusliches Arbeitszimmer (abziehbarer Anteil);;X;I;1;P19;
+4289;Aufwendungen für ein häusliches Arbeitszimmer (nicht abziehbarer Anteil);;X;I;1;P19;
+4290;Grundstücksaufwendungen betrieblich;;X;I;1;P19;
+4300;Nicht abziehbare Vorsteuer;;X;I;1;P0;
+4301;Nicht abziehbare Vorsteuer 7 %;;X;I;1;P7;
+4306;Nicht abziehbare Vorsteuer 19 %;;X;I;1;P19;
+4320;Gewerbesteuer;;X;I;1;P0;
+4340;Sonstige Betriebssteuern;;X;I;1;P0;
+4350;Verbrauchsteuer (sonstige Steuern);;X;I;1;P0;
+4355;Ökosteuer;;X;I;1;P0;
+4360;Versicherungen;;X;I;1;P0;
+4366;Versicherungen für Gebäude;;X;I;1;P0;
+4370;Netto-Prämie für Rückdeckung künftiger Versorgungsleistungen;;X;I;1;P0;
+4380;Beiträge;;X;I;1;P0;
+4390;Sonstige Abgaben;;X;I;1;P0;
+4396;Steuerlich abzugsfähige Verspätungszuschläge und Zwangsgelder;;X;I;1;P0;
+4397;Steuerlich nicht abzugsfähige Verspätungszuschläge und Zwangsgelder;;X;I;1;P0;
+4400;(zur freien Verfügung);;X;I;1;P19;
+4500;Fahrzeugkosten;;X;I;1;P19;
+4510;Kfz-Steuer;;X;I;1;P0;
+4520;Fahrzeug-Versicherungen;;X;I;1;P19;
+4530;Laufende Fahrzeug-Betriebskosten;;X;I;1;P19;
+4540;Fahrzeug-Reparaturen;;X;I;1;P19;
+4550;Garagenmiete;;X;I;1;P19;
+4560;Mautgebühren;;X;I;1;P19;
+4570;Mietleasing Kfz;;X;I;1;P19;
+4575;Mietleasingaufwendungen für Elektrofahrzeuge und Fahrräder, die gewerbesteuerlich hinzuzurechnen;;X;I;1;P19;
+4580;Sonstige Fahrzeugkosten;;X;I;1;P19;
+4590;Kosten für betrieblich genutzte zum Privatvermögen gehörende Fahrzeuge;;X;I;1;P19;
+4595;Fremdfahrzeugkosten;;X;I;1;P19;
+4600;Werbekosten;;X;I;1;P19;
+4605;Streuartikel;;X;I;1;P19;
+4630;Geschenke abzugsfähig ohne § 37b EStG;;X;I;1;P19;
+4631;Geschenke abzugsfähig mit § 37b EStG;;X;I;1;P19;
+4632;Pauschale Steuer für Geschenke und Zuwendungen abzugsfähig;;X;I;1;P19;
+4635;Geschenke nicht abzugsfähig ohne § 37b EStG;;X;I;1;P19;
+4636;Geschenke nicht abzugsfähig mit § 37b EStG;;X;I;1;P19;
+4637;Pauschale Steuer für Geschenke und Zuwendungen nicht abzugsfähig;;X;I;1;P19;
+4638;Geschenke ausschließlich betrieblich genutzt;;X;I;1;P19;
+4639;Zugaben mit § 37b EStG;;X;I;1;P19;
+4640;Repräsentationskosten;;X;I;1;P19;
+4650;Bewirtungskosten;;X;I;1;P19;
+4651;Sonstige eingeschränkt abziehbare Betriebsausgaben (abziehbarer Anteil);;X;I;1;P19;
+4652;Sonstige eingeschränkt abziehbare Betriebsausgaben (nicht abziehbarer Anteil);;X;I;1;P19;
+4653;Aufmerksamkeiten;;X;I;1;P19;
+4654;Nicht abzugsfähige Bewirtungskosten;;X;I;1;P19;
+4655;Nicht abzugsfähige Betriebsausgaben aus Werbe- und Repräsentationskosten;;X;I;1;P19;
+4660;Reisekosten Arbeitnehmer;;X;I;1;P19;
+4663;Reisekosten Arbeitnehmer Fahrtkosten;;X;I;1;P19;
+4664;Reisekosten Arbeitnehmer Verpflegungsmehraufwand;;X;I;1;P19;
+4666;Reisekosten Arbeitnehmer Übernachtungsaufwand;;X;I;1;P19;
+4668;Kilometergelderstattung Arbeitnehmer;;X;I;1;P19;
+4670;Reisekosten Unternehmer;;X;I;1;P19;
+4672;Reisekosten Unternehmer (nicht abziehbarer Anteil);;X;I;1;P19;
+4673;Reisekosten Unternehmer Fahrtkosten;;X;I;1;P19;
+4674;Reisekosten Unternehmer Verpflegungsmehraufwand;;X;I;1;P19;
+4676;Reisekosten Unternehmer Übernachtungsaufwand und Reisenebenkosten;;X;I;1;P19;
+4678;Fahrten zwischen Wohnung und Betriebsstätte und Familienheimfahrten (abziehbarer Anteil) -;;X;I;1;P19;
+4679;Fahrten zwischen Wohnung und Betriebsstätte und Familienheimfahrten (nicht abziehbarer Anteil) -;;X;I;1;P19;
+4680;Fahrten zwischen Wohnung und Betriebsstätte und Familienheimfahrten (Haben) - Fahrzeuge im;;X;I;1;P19;
+4681;Verpflegungsmehraufwendungen im Rahmen der doppelten Haushaltsführung Unternehmer;;X;I;1;P19;
+4700;Kosten der Warenabgabe;;X;I;1;P19;
+4710;Verpackungsmaterial;;X;I;1;P19;
+4730;Ausgangsfrachten;;X;I;1;P19;
+4750;Transportversicherungen;;X;I;1;P19;
+4760;Verkaufsprovisionen;;X;I;1;P19;
+4780;Fremdarbeiten (Vertrieb);;X;I;1;P19;
+4790;Aufwand für Gewährleistungen;;X;I;1;P19;
+4800;Reparaturen und Instandhaltungen von technischen Anlagen und Maschinen;;X;I;1;P19;
+4801;Reparaturen und Instandhaltung von Bauten;;X;I;1;P19;
+4805;Reparaturen und Instandhaltungen von anderen Anlagen und Betriebs- und Geschäftsausstattung;;X;I;1;P19;
+4806;Wartungskosten für Hard- und Software;;X;I;1;P19;
+4808;Zuführung zu Aufwandsrückstellungen;;X;I;1;P19;
+4809;Sonstige Reparaturen und Instandhaltungen;;X;I;1;P19;
+4810;Mietleasing bewegliche Wirtschaftsgüter für technische Anlagen und Maschinen;;X;I;1;P19;
+4815;Kaufleasing;;X;I;1;P19;
+4822;Abschreibungen auf immaterielle Vermögensgegenstände;;X;I;1;P0;
+4823;Abschreibungen auf selbst geschaffene immaterielle Vermögensgegenstände;;X;I;1;P0;
+4824;Abschreibungen auf den Geschäfts- oder Firmenwert;;X;I;1;P0;
+4825;Außerplanmäßige Abschreibungen auf den Geschäfts- oder Firmenwert;;X;I;1;P0;
+4826;Außerplanmäßige Abschreibungen auf immaterielle Vermögensgegenstände;;X;I;1;P0;
+4827;Außerplanmäßige Abschreibungen auf selbst geschaffene immaterielle Vermögensgegenstände;;X;I;1;P0;
+4830;Abschreibungen auf Sachanlagen (ohne AfA auf Fahrzeuge und Gebäude);;X;I;1;P0;
+4831;Abschreibungen auf Gebäude;;X;I;1;P0;
+4832;Abschreibungen auf Fahrzeuge;;X;I;1;P0;
+4833;Abschreibungen auf Gebäudeanteil des häuslichen Arbeitszimmers;;X;I;1;P0;
+4840;Außerplanmäßige Abschreibungen auf Sachanlagen;;X;I;1;P0;
+4841;Absetzung für außergewöhnliche technische und wirtschaftliche Abnutzung der Gebäude;;X;I;1;P0;
+4842;Absetzung für außergewöhnliche technische und wirtschaftliche Abnutzung der Fahrzeuge;;X;I;1;P0;
+4843;Absetzung für außergewöhnliche technische und wirtschaftliche Abnutzung sonstiger Wirtschaftsgüter;;X;I;1;P0;
+4850;Abschreibungen auf Sachanlagen auf Grund steuerlicher Sondervorschriften;;X;I;1;P0;
+4851;Sonderabschreibungen nach § 7g Abs. 5 EStG (ohne Fahrzeuge);;X;I;1;P0;
+4852;Sonderabschreibungen nach § 7g Abs. 5 EStG (für Fahrzeuge);;X;I;1;P0;
+4853;Kürzung der Anschaffungs- oder Herstellungskosten nach § 7g Abs. 2 EStG (ohne Fahrzeuge);;X;I;1;P0;
+4854;Kürzung der Anschaffungs- oder Herstellungskosten nach § 7g Abs. 2 EStG (für Fahrzeuge);;X;I;1;P0;
+4855;Sofortabschreibung geringwertiger Wirtschaftsgüter;;X;I;1;P0;
+4856;Sonderabschreibungen nach § 7b EStG (Mietwohnungsneubau);;X;I;1;P0;
+4859;Abzugsbetrag nach § 6b EStG;;X;I;1;P0;
+4860;Abschreibungen auf aktivierte, geringwertige Wirtschaftsgüter;;X;I;1;P0;
+4862;Abschreibungen auf den Sammelposten Wirtschaftsgüter;;X;I;1;P0;
+4865;Außerplanmäßige Abschreibungen auf aktivierte, geringwertige Wirtschaftsgüter;;X;I;1;P0;
+4866;Abschreibungen auf Finanzanlagen (nicht dauerhaft);;X;I;1;P0;
+4870;Abschreibungen auf Finanzanlagen (dauerhaft);;X;I;1;P0;
+4871;Abschreibungen auf Finanzanlagen § 3 Nr. 40 EStG bzw. § 8b Abs. 3 KStG (dauerhaft);;X;I;1;P0;
+4872;Aufwendungen auf Grund von Verlustanteilen an gewerblichen und selbständigen;;X;I;1;P0;
+4873;Abschreibungen auf Finanzanlagen auf Grund § 6b EStG-Rücklage, § 3 Nr. 40 EStG bzw. § 8b Abs. 3 KStG;;X;I;1;P0;
+4874;Abschreibungen auf Finanzanlagen auf Grund § 6b EStG-Rücklage;;X;I;1;P0;
+4875;Abschreibungen auf Wertpapiere des Umlaufvermögens;;X;I;1;P0;
+4876;Abschreibungen auf Wertpapiere des Umlaufvermögens § 3 Nr. 40 EStG bzw. § 8b Abs. 3 KStG;;X;I;1;P0;
+4877;Abschreibungen auf Finanzanlagen - verbundene Unternehmen;;X;I;1;P0;
+4878;Abschreibungen auf Wertpapiere des Umlaufvermögens - verbundene Unternehmen;;X;I;1;P0;
+4880;Abschreibungen auf sonstige Vermögensgegenstände des Umlaufvermögens (soweit unüblich hoch);;X;I;1;P0;
+4882;Abschreibungen auf Umlaufvermögen, steuerrechtlich bedingt (soweit unüblich hoch);;X;I;1;P0;
+4886;Abschreibungen auf Umlaufvermögen außer Vorräte und Wertpapiere des Umlaufvermögens (übliche Höhe);;X;I;1;P0;
+4887;Abschreibungen auf Umlaufvermögen außer Vorräte und Wertpapiere des Umlaufvermögens,;;X;I;1;P0;
+4892;Abschreibungen auf Roh-, Hilfs- und Betriebsstoffe/Waren (soweit unübliche Höhe);;X;I;1;P0;
+4893;Abschreibungen auf fertige und unfertige Erzeugnisse (soweit unübliche Höhe);;X;I;1;P0;
+4900;Sonstige betriebliche Aufwendungen;;X;I;1;P19;
+4902;Interimskonto für Aufwendungen in einem anderen Land, bei denen eine Vorsteuervergütung möglich ist;;X;I;0;;SPEC
+4909;Fremdleistungen/Fremdarbeiten;;X;I;1;P19;
+4910;Porto;;X;I;1;P19;
+4920;Telefon;;X;I;1;P19;
+4925;Internetkosten;;X;I;1;P19;
+4930;Bürobedarf;;X;I;1;P19;
+4940;Zeitschriften, Bücher, digitale Medien (Fachliteratur);;X;I;1;P19;
+4945;Fortbildungskosten;;X;I;1;P19;
+4946;Freiwillige Sozialleistungen;;X;I;1;P19;
+4948;Sonstige Vergütungen an Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme korrespondierend);;X;I;1;P19;
+4949;Haftungsvergütung an Mitunternehmer § 15 EStG (mit Sonderbetriebseinnahme korrespondierend);;X;I;1;P19;
+4950;Rechts- und Beratungskosten;;X;I;1;P19;
+4955;Buchführungskosten;;X;I;1;P19;
+4957;Abschluss- und Prüfungskosten;;X;I;1;P19;
+4958;Vergütungen an Gesellschafter für die miet- oder pachtweise Überlassung ihrer beweglichen;;X;I;1;P19;
+4959;Vergütungen an Mitunternehmer für die miet- oder pachtweise Überlassung ihrer beweglichen;;X;I;1;P19;
+4960;Mieten für Einrichtungen (bewegliche Wirtschaftsgüter);;X;I;1;P19;
+4961;Pacht (bewegliche Wirtschaftsgüter);;X;I;1;P19;
+4963;Aufwendungen für gemietete oder gepachtete bewegliche Wirtschaftsgüter, die gewerbesteuerlich;;X;I;1;P19;
+4964;Aufwendungen für die zeitlich befristete Überlassung von Rechten (Lizenzen, Konzessionen);;X;I;1;P19;
+4965;Mietleasing bewegliche Wirtschaftsgüter für Betriebs- und Geschäftsausstattung;;X;I;1;P19;
+4969;Aufwendungen für Abraum- und Abfallbeseitigung;;X;I;1;P19;
+4970;Nebenkosten des Geldverkehrs;;X;I;1;P19;
+4971;Verwahrentgelt;;X;I;1;P19;
+4975;Aufwendungen aus Anteilen an Kapitalgesellschaften §§ 3 Nr. 40 und 3c EStG bzw. § 8b Abs. 1 und 4;;X;I;1;P19;
+4976;Veräußerungskosten § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG (bei Buchgewinn);;X;I;1;P19;
+4977;Veräußerungskosten § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG i. V. m. § 8b Abs. 3 S. 3 KStG (bei;;X;I;1;P19;
+4980;Sonstiger Betriebsbedarf;;X;I;1;P19;
+4984;Genossenschaftliche Rückvergütung an Mitglieder;;X;I;1;P0;
+4985;Werkzeuge und Kleingeräte;;X;I;1;P19;
+4990;Kalkulatorischer Unternehmerlohn;;X;I;1;P0;
+4991;Kalkulatorische Miete und Pacht;;X;I;1;P0;
+4992;Kalkulatorische Zinsen;;X;I;1;P0;
+4993;Kalkulatorische Abschreibungen;;X;I;1;P0;
+4994;Kalkulatorische Wagnisse;;X;I;1;P0;
+4995;Kalkulatorischer Lohn für unentgeltliche Mitarbeiter;;X;I;1;P0;
+4996;Herstellungskosten;;X;I;1;P0;
+4997;Verwaltungskosten;;X;I;1;P0;
+4998;Vertriebskosten;;X;I;1;P0;
+4999;Gegenkonto 4996-4998;;X;I;1;P0;
+7000;Unfertige Erzeugnisse, unfertige Leistungen (Bestand);;A;B;0;;INV
+7050;Unfertige Erzeugnisse (Bestand);;A;B;0;;INV
+7080;Unfertige Leistungen (Bestand);;A;B;0;;INV
+7090;In Ausführung befindliche Bauaufträge;;A;B;1;;
+7095;In Arbeit befindliche Aufträge;;A;B;1;;
+7100;Fertige Erzeugnisse und Waren (Bestand);;A;B;0;;INV
+7110;Fertige Erzeugnisse (Bestand);;A;B;0;;INV
+7140;Waren (Bestand);;A;B;0;;INV
+8000;Umsatzerlöse (Zur freien Verfügung);;I;I;1;S0;
+8100;Steuerfreie Umsätze § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8105;Steuerfreie Umsätze nach § 4 Nr. 12 UStG (Vermietung und Verpachtung);AM;I;I;1;S0;
+8110;Sonstige steuerfreie Umsätze Inland;AM;I;I;1;S0;
+8120;Steuerfreie Umsätze nach § 4 Nr. 1a UStG;AM;I;I;1;S0;
+8125;Steuerfreie innergemeinschaftliche Lieferungen nach § 4 Nr. 1b UStG;AM;I;I;0;;SPEC
+8130;Lieferungen des ersten Abnehmers bei innergemeinschaftlichen Dreiecksgeschäften § 25b Abs. 2 UStG;AM;I;I;0;;SPEC
+8135;Steuerfreie innergemeinschaftliche Lieferungen von Neufahrzeugen an Abnehmer ohne USt-Id-Nr.;AM;I;I;0;;SPEC
+8140;Steuerfreie Umsätze Offshore usw.;AM;I;I;1;S0;
+8150;Sonstige steuerfreie Umsätze (z. B. § 4 Nr. 2 bis 7 UStG);AM;I;I;1;S0;
+8160;Steuerfreie Umsätze ohne Vorsteuerabzug zum Gesamtumsatz gehörend, § 4 UStG;AM;I;I;1;S0;
+8165;Steuerfreie Umsätze ohne Vorsteuerabzug zum Gesamtumsatz gehörend;AM;I;I;1;S0;
+8189;Umsatzerlöse nach § 25 UStG ohne USt;;I;I;1;S0;
+8190;Erlöse, die mit den Durchschnittssätzen des § 24 UStG versteuert werden;;I;I;0;;SPEC
+8191;Umsatzerlöse nach §§ 25 und 25a UStG 19 % USt;AM;I;I;1;S19;
+8192;Steuerfreie Erlöse Kleinunternehmer nach § 19 Abs. 1 UStG;AM;I;I;1;S0;
+8193;Umsatzerlöse nach §§ 25 und 25a UStG ohne USt;;I;I;1;S0;
+8194;Umsatzerlöse aus Reiseleistungen § 25 Abs. 2 UStG, steuerfrei;AM;I;I;1;S0;
+8197;Umsatzerlöse nach § 25a UStG ohne USt;;I;I;1;S0;
+8198;Umsatzerlöse nach § 25 UStG 19 % USt;AM;I;I;1;S19;
+8199;Umsatzerlöse nach § 25a UStG 19 % USt;AM;I;I;1;S19;
+8200;Erlöse;;I;I;1;S19;
+8290;Erlöse 0 % USt;AM;I;I;1;S0;
+8300;Erlöse 7 % USt;AM;I;I;1;S7;
+8310;Erlöse aus im Inland steuerpflichtigen EU-Lieferungen 7 % USt;AM;I;I;0;;SPEC
+8315;Erlöse aus im Inland steuerpflichtigen EU-Lieferungen 19 % USt;AM;I;I;0;;SPEC
+8320;Erlöse aus im anderen EU-Land steuerpflichtigen Lieferungen, im Inland nicht steuerbar;;I;I;0;;SPEC
+8331;Erlöse aus im anderen EU-Land steuerpflichtigen elektronischen Dienstleistungen;;I;I;0;;SPEC
+8334;Erlöse 7 % USt;AM;I;I;1;S7;
+8335;Erlöse aus Lieferungen von Mobilfunkgeräten, Tablet-Computern, Spielekonsolen und integrierten;AM;I;I;0;;SPEC
+8336;Erlöse aus im anderen EU-Land steuerpflichtigen sonstigen Leistungen, für die der;AM;I;I;0;;SPEC
+8337;Erlöse aus Leistungen, für die der Leistungsempfänger die Umsatzsteuer nach § 13b UStG schuldet;AM;I;I;0;;SPEC
+8338;Erlöse aus im Drittland steuerbaren Leistungen, im Inland nicht steuerbare Umsätze;AM;I;I;0;;SPEC
+8339;Erlöse aus im anderen EU-Land steuerbaren Leistungen, im Inland nicht steuerbare Umsätze;AM;I;I;0;;SPEC
+8340;Erlöse 16 % USt;AM;I;I;0;;RATE
+8400;Erlöse 19 % USt;AM;I;I;1;S19;
+8410;Erlöse 19 % USt;AM;I;I;1;S19;
+8449;Erlöse aus im Inland steuerpflichtigen elektronischen Dienstleistungen 19 % USt;AM;I;I;0;;SPEC
+8499;Nebenerlöse (Bezug zu Materialaufwand);;I;I;1;S19;
+8500;Sonderbetriebseinnahmen, Tätigkeitsvergütung;;I;I;1;S19;
+8501;Sonderbetriebseinnahmen, Miet-/ Pachteinnahmen;;I;I;1;S19;
+8502;Sonderbetriebseinnahmen, Zinseinnahmen;;I;I;1;S19;
+8503;Sonderbetriebseinnahmen, Haftungsvergütung;;I;I;1;S19;
+8504;Sonderbetriebseinnahmen, Pensionszahlungen;;I;I;1;S19;
+8505;Sonderbetriebseinnahmen, sonstige Sonderbetriebseinnahmen;;I;I;1;S19;
+8510;Provisionsumsätze;;I;I;1;S19;
+8514;Provisionsumsätze, steuerfrei § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8515;Provisionsumsätze, steuerfrei § 4 Nr. 5 UStG;AM;I;I;1;S0;
+8519;Provisionsumsätze 19 % USt;AM;I;I;1;S19;
+8520;Erlöse Abfallverwertung;;I;I;1;S19;
+8540;Erlöse Leergut;;I;I;1;S19;
+8570;Sonstige Erträge aus Provisionen, Lizenzen und Patenten;;I;I;1;S19;
+8580;Statistisches Konto Erlöse zum ÜR;;I;I;1;S19;
+8581;Statistisches Konto Erlöse zum ÜR;;I;I;1;S19;
+8582;Statistisches Konto Erlöse steuer-ÜR;;I;I;1;S19;
+8589;Gegenkonto 8580-8582 bei Auftei-ÜR;;I;I;1;S19;
+8590;Verrechnete sonstige Sachbezüge (keine Waren);;I;I;1;S19;
+8591;Sachbezüge 7 % USt (Waren);AM;I;I;1;S7;
+8595;Sachbezüge 19 % USt (Waren);AM;I;I;1;S19;
+8603;Sonstige betriebliche Erträge;;I;I;1;S19;
+8604;Erstattete Vorsteuer anderer Länder;;I;I;1;S0;
+8605;Sonstige Erträge betrieblich und regelmäßig;;I;I;1;S19;
+8606;Sonstige betriebliche Erträge von verbundenen Unternehmen;;I;I;1;S19;
+8607;Andere Nebenerlöse;;I;I;1;S19;
+8609;Sonstige Erträge betrieblich und regelmäßig, steuerfrei § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8610;Verrechnete sonstige Sachbezüge;;I;I;1;S19;
+8611;Verrechnete sonstige Sachbezüge aus Fahrzeug-Gestellung 19 % USt;AM;I;I;1;S19;
+8613;Verrechnete sonstige Sachbezüge 19 % USt;AM;I;I;1;S19;
+8614;Verrechnete sonstige Sachbezüge ohne Umsatzsteuer;;I;I;1;S0;
+8625;Sonstige betriebliche Erträge, steuerfrei z. B. § 4 Nr. 2 bis 7 UStG;AM;I;I;1;S0;
+8630;Sonstige Erträge betrieblich und regelmäßig 7 % USt;AM;I;I;1;S7;
+8640;Sonstige Erträge betrieblich und regelmäßig 19 % USt;AM;I;I;1;S19;
+8649;Sonstige Erträge betrieblich und regelmäßig 16 % USt;AM;I;I;0;;RATE
+8650;Erlöse Zinsen und Diskontspesen;;I;I;1;S19;
+8660;Erlöse Zinsen und Diskontspesen aus verbundenen Unternehmen;;I;I;1;S19;
+8700;Erlösschmälerungen;;I;I;1;S19;
+8701;Erlösschmälerungen für steuerfreie Umsätze nach § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8702;Erlösschmälerungen für steuerfreie Umsätze nach § 4 Nr. 2 bis 7 UStG;AM;I;I;1;S0;
+8703;Erlösschmälerungen für sonstige steuerfreie Umsätze ohne Vorsteuerabzug;AM;I;I;1;S0;
+8704;Erlösschmälerungen für sonstige steuerfreie Umsätze mit Vorsteuerabzug;AM;I;I;1;S0;
+8705;Erlösschmälerungen aus steuerfreien Umsätzen § 4 Nr. 1a UStG;AM;I;I;1;S0;
+8706;Erlösschmälerungen für steuerfreie innergemeinschaftliche Dreiecksgeschäfte nach § 25b Abs. 2 und 4;AM;I;I;0;;SPEC
+8707;Erlösschmälerungen für steuerfreie Umsätze nach § 19 Abs. 1 UStG;AM;I;I;1;S0;
+8708;Erlösschmälerungen für Umsätze nach § 25 UStG 19 % USt;AM;I;I;1;S19;
+8709;Erlösschmälerungen für Umsätze nach § 25a UStG 19 % USt;AM;I;I;1;S19;
+8710;Erlösschmälerungen 7 % USt;AM;I;I;1;S7;
+8719;Erlösschmälerungen 0 % USt;AM;I;I;1;S0;
+8720;Erlösschmälerungen 19 % USt;AM;I;I;1;S19;
+8724;Erlösschmälerungen aus steuerfreien innergemeinschaftlichen Lieferungen;AM;I;I;0;;SPEC
+8725;Erlösschmälerungen aus im Inland steuerpflichtigen EU-Lieferungen 7 % USt;AM;I;I;0;;SPEC
+8726;Erlösschmälerungen aus im Inland steuerpflichtigen EU-Lieferungen 19 % USt;AM;I;I;0;;SPEC
+8727;Erlösschmälerungen aus im anderen EU-Land steuerpflichtigen Lieferungen;;I;I;0;;SPEC
+8750;Gewährte Boni 7 % USt;AM;I;I;1;S7;
+8760;Gewährte Boni 19 % USt;AM;I;I;1;S19;
+8769;Gewährte Boni;;I;I;1;S19;
+8770;Gewährte Rabatte;;I;I;1;S19;
+8780;Gewährte Rabatte 7 % USt;AM;I;I;1;S7;
+8790;Gewährte Rabatte 19 % USt;AM;I;I;1;S19;
+8800;Erlöse aus Verkäufen Sachanlagevermögen (bei Buchverlust);;I;I;1;S19;
+8801;Erlöse aus Verkäufen Sachanlagevermögen 19 % USt (bei Buchverlust);AM;I;I;1;S19;
+8807;Erlöse aus Verkäufen Sachanlagevermögen steuerfrei § 4 Nr. 1a UStG (bei Buchverlust);AM;I;I;1;S0;
+8808;Erlöse aus Verkäufen Sachanlagevermögen steuerfrei § 4 Nr. 1b UStG (bei Buchverlust);AM;I;I;1;S0;
+8817;Erlöse aus Verkäufen immaterieller Vermögensgegenstände (bei Buchverlust);;I;I;1;S19;
+8818;Erlöse aus Verkäufen Finanzanlagen (bei Buchverlust);;I;I;1;S19;
+8819;Erlöse aus Verkäufen Finanzanlagen § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG i. V. m. § 8b Abs. 3 S. 3;;I;I;1;S19;
+8820;Erlöse aus Verkäufen Sachanlagevermögen 19 % USt (bei Buchgewinn);AM;I;I;1;S19;
+8827;Erlöse aus Verkäufen Sachanlagevermögen steuerfrei § 4 Nr. 1a UStG (bei Buchgewinn);AM;I;I;1;S0;
+8828;Erlöse aus Verkäufen Sachanlagevermögen steuerfrei § 4 Nr. 1b UStG (bei Buchgewinn);AM;I;I;1;S0;
+8829;Erlöse aus Verkäufen Sachanlagevermögen (bei Buchgewinn);;I;I;1;S19;
+8837;Erlöse aus Verkäufen immaterieller Vermögensgegenstände (bei Buchgewinn);;I;I;1;S19;
+8838;Erlöse aus Verkäufen Finanzanlagen (bei Buchgewinn);;I;I;1;S19;
+8839;Erlöse aus Verkäufen Finanzanlagen § 3 Nr. 40 EStG bzw. § 8b Abs. 2 KStG (bei Buchgewinn);;I;I;1;S19;
+8850;Erlöse aus Verkäufen von Wirtschaftsgütern des Umlaufvermögens 19 % USt für § 4 Abs. 3 Satz 4 EStG;AM;I;I;1;S19;
+8851;Erlöse aus Verkäufen von Wirtschaftsgütern des Umlaufvermögens, umsatzsteuerfrei § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8852;Erlöse aus Verkäufen von Wirtschaftsgütern des Umlaufvermögens, umsatzsteuerfrei § 4 Nr. 8 ff. UStG;AM;I;I;1;S0;
+8853;Erlöse aus Verkäufen von Wirt-R;;I;I;1;S19;
+8900;Unentgeltliche Wertabgaben;;I;I;1;S19;
+8905;Entnahme von Gegenständen ohne USt;;I;I;1;S0;
+8906;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens ohne USt;;I;I;1;S0;
+8910;Entnahme durch den Unternehmer für Zwecke außerhalb des Unternehmens (Waren) 19 % USt;AM;I;I;1;S19;
+8915;Entnahme durch den Unternehmer für Zwecke außerhalb des Unternehmens (Waren) 7 % USt;AM;I;I;1;S7;
+8917;Entnahme durch den Unternehmer für Zwecke außerhalb des Unternehmens (Waren) 7 % USt;AM;I;I;1;S7;
+8918;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens ohne USt (Telefon-Nutzung);;I;I;1;S0;
+8919;Entnahme durch den Unternehmer für Zwecke außerhalb des Unternehmens (Waren) ohne USt;;I;I;1;S0;
+8920;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens 19 % USt;AM;I;I;1;S19;
+8921;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens 19 % USt (Fahrzeug-Nutzung);AM;I;I;1;S19;
+8922;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens 19 % USt (Telefon-Nutzung);AM;I;I;1;S19;
+8924;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens ohne USt (Fahrzeug-Nutzung);;I;I;1;S0;
+8925;Unentgeltliche Erbringung einer sonstigen Leistung 19 % USt;AM;I;I;1;S19;
+8929;Unentgeltliche Erbringung einer sonstigen Leistung ohne USt;;I;I;1;S0;
+8930;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens 7 % USt;AM;I;I;1;S7;
+8931;Verwendung von Gegenständen für Zwecke außerhalb des Unternehmens 7 % USt;AM;I;I;1;S7;
+8932;Unentgeltliche Erbringung einer sonstigen Leistung 7 % USt;AM;I;I;1;S7;
+8933;Unentgeltliche Erbringung einer sonstigen Leistung 7 % USt;AM;I;I;1;S7;
+8935;Unentgeltliche Zuwendung von Gegenständen 19 % USt;AM;I;I;1;S19;
+8939;Unentgeltliche Zuwendung von Gegenständen ohne USt;;I;I;1;S0;
+8940;Unentgeltliche Zuwendung von Waren 19 % USt;AM;I;I;1;S19;
+8945;Unentgeltliche Zuwendung von Waren 7 % USt;AM;I;I;1;S7;
+8947;Unentgeltliche Zuwendung von Waren 7 % USt;AM;I;I;1;S7;
+8949;Unentgeltliche Zuwendung von Waren ohne USt;;I;I;1;S0;
+8950;Nicht steuerbare Umsätze (Innenumsätze) § 24 UStG;;I;I;0;;SPEC
+8959;Direkt mit dem Umsatz verbundene Steuern;;I;I;1;S0;
+8960;Bestandsveränderungen unfertige Erzeugnisse;;I;I;0;;INV
+8970;Bestandsveränderungen unfertige Leistungen;;I;I;0;;INV
+8975;Bestandsveränderungen in Ausführung befindliche Bauaufträge;;I;I;0;;INV
+8977;Bestandsveränderungen in Arbeit befindliche Aufträge;;I;I;0;;INV
+8980;Bestandsveränderungen fertige Erzeugnisse;;I;I;0;;INV
+8990;Andere aktivierte Eigenleistungen;;I;I;1;S0;
+8994;Aktivierte Eigenleistungen (den Herstellungskosten zurechenbare Fremdkapitalzinsen);;I;I;1;S0;
+8995;Aktivierte Eigenleistungen zur Erstellung von selbst geschaffenen immateriellen;;I;I;1;S0;
+9000;Saldenvorträge, Sachkonten;S;;B;0;;SYS
+9001;Saldenvorträge, Sachkonten;F;;B;0;;VOR
+9008;Saldenvorträge, Debitoren;S;;B;0;;SYS
+9009;Saldenvorträge, Kreditoren;S;;B;0;;SYS
+9051;Offene Posten aus 2021;F;;B;0;;VOR
+9052;Offene Posten aus 2022;F;;B;0;;VOR
+9053;Offene Posten aus 2023;F;;B;0;;VOR
+9054;Offene Posten aus 2024;F;;B;0;;VOR
+9055;Offene Posten aus 2025;F;;B;0;;VOR
+9056;Offene Posten aus 202;F;;B;0;;VOR
+9090;Summenvortragskonto;F;;B;0;;VOR

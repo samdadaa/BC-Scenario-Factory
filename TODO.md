@@ -1105,6 +1105,19 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 **Belege:** [BCSFFinancePackageMgt.Codeunit.al](src/Finance/Codeunits/BCSFFinancePackageMgt.Codeunit.al) (`ExtendedGroups`, `AccountLink`, `ExtendedVATMatrix`, `ExtendedGeneralMatrix`), `Translations/sf059.de.json`.
 **Abnahme:** [ ] Menschliche Abnahme offen; nicht kompiliert.
 
+### SF-061 — Vollständige DATEV-Kontenrahmen SKR03/SKR04 (Ausgabe 2026)
+**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-060 · Nutzerauftrag 02.12.2026 (nur privater, nicht kommerzieller Testeinsatz)
+
+**Ausgangslage/Ziel:** SKR03/SKR04 legten nur rund 20 Paketkonten an. Beide Kontenrahmen sollen nach den offiziellen DATEV-PDFs (Art.-Nr. 11174/11175, Stand 2026-01-01) vollständig und buchungsfähig vorliegen, ohne bestehende Abläufe zu ändern.
+**Umsetzung:** Versionierte Ressourcendateien `Resources/Charts/SKR03.csv` (1.268 Konten) und `SKR04.csv` (1.337 Konten); neue Codeunit `BCSF Chart Data Mgt` (90409) legt nur **fehlende** Konten an (idempotent, nie Änderung vorhandener Konten), Einhängepunkt nach Gruppen/Matrizen des Pakets 4.0.0 und beim Start eines Industrielaufs für bereits initialisierte Firmen. Direktbuchung nur für zulässige operative Konten, Sammel-/Steuer-/Bestands-/Anlagen-/Vortrags- und Sonderfallkonten gesperrt; Buchungsverknüpfung (Einkauf/Verkauf, 19/7/0 %) für direkt bebuchbare Aufwands- und Ertragskonten. Paketgröße ohne Einfluss. Details, Quellen, Zahlen, Grenzen: [DATEV_CHART.md](docs/DATEV_CHART.md).
+**Nicht geändert:** Buchungsgruppen, MwSt.-/Buchungsmatrizen, Berichte, Option „Vorhandene BC-Einrichtung“ (1202/3301), Großhandel/Drogerie, Zahlungen, Dashboard.
+
+- [x] Daten aus den DATEV-PDFs extrahiert, Plausibilitätsprüfungen lokal bestanden (siehe DATEV_CHART.md).
+- [x] Codeunit, Einhängepunkte, Berechtigungssatz, vier AL-Tests (`BCSFChartTests`), manuelle Fälle MT-100–MT-112, DE-Texte (`sf061.de.json`).
+- [ ] **Offen:** AL-Build (nicht möglich: Compiler benötigt .NET 10), XLIFF-Sync, AL-Tests, alle Buchungsszenarien nativ (SKR03/SKR04, Klein/Groß, Bestandsfirma, Rechte), Stichproben der Bezeichnungen gegen das PDF, Unterkategorien (nicht gesetzt), DATEV-Ausgabe 2027 (nicht ausgewertet).
+
+**Abnahme:** [ ] Menschliche Abnahme offen; **nicht kompiliert, nicht ausgeführt**. Die Daten dürfen nicht öffentlich weitergegeben werden (DATEV-Nachdruckvermerk).
+
 ### Detaillierte Arbeitspakete für bereits bestehende offene Modultickets
 
 **SF-028 – Warehouse (nach SF-053):** Setup-/Featurematrix nach Lagerort (`Bin Mandatory`, `Require Receive/Put-away/Pick/Shipment`, Directed Put-away and Pick), geeignete Lagerplätze/Zonen/Behälter und Standard-Warehouse-Stämme; getrennte Generatorpfade für Warehouse Receipt/Put-away, Pick/Shipment, Umlagerung und Inventur nach tatsächlich aktiver Standortkonfiguration. Menge, Reservierung, offene Belegmenge und Buchungsreihenfolge berücksichtigen; Warehouse Entries, Artikelposten, Lagerplatzinhalt/Wertposten nach Standardprozessen abstimmen. Ohne aktivierte Funktionen keine erfundenen WMS-Belege; Kompatibilität und Standardlisten/Drilldowns/DE-EN prüfen. Abnahme in zwei Lagerortkonfigurationen inkl. negativer Bestands-/Lagerplatzfälle und Wiederanlauf.

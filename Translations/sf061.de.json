@@ -1,0 +1,10 @@
+{
+  "The packaged chart data for %1 is missing or damaged. Reinstall the app.": "Die mitgelieferten Kontenrahmendaten für %1 fehlen oder sind beschädigt. Installieren Sie die App erneut.",
+  "Creating the missing chart accounts requires effective read and insert permissions on G/L accounts in this test company.": "Zum Anlegen der fehlenden Konten des Kontenrahmens sind in diesem Testmandanten effektive Lese- und Einfügerechte für Sachkonten erforderlich.",
+  "DATEV chart %1": "DATEV-Kontenrahmen %1",
+  "DATEV chart %1, edition %2, article %3": "DATEV-Kontenrahmen %1, Ausgabe %2, Artikel %3",
+  "%1 accounts in the chart data: %2 already exist, %3 will be created, %4 existing numbers belong to non-posting accounts and are skipped.": "%1 Konten in den Kontenrahmendaten: %2 sind bereits vorhanden, %3 werden angelegt, %4 vorhandene Nummern gehören zu Nicht-Buchungskonten und werden übersprungen.",
+  "The complete chart is applied for every package size. Missing accounts are added once; existing accounts are never changed.": "Der vollständige Kontenrahmen wird für jede Paketgröße angewendet. Fehlende Konten werden einmalig ergänzt; vorhandene Konten werden nie geändert.",
+  "DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.": "DATEV-Standardkontenrahmen 2026 (SKR03 Artikel 11174, SKR04 Artikel 11175) mit den mitgelieferten Konten, Buchungsgruppen und Matrizen.",
+  "For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.": "Nur für Sandbox-Tests. Buchungsgruppen, Matrizen und Berichte decken die unterstützten Handelsszenarien ab, keine gesetzliche Berichterstattung."
+}
