@@ -16,4 +16,5 @@ enum 90135 "BCSF Entity Type"
   value(8; SalesCreditMemo) { Caption = 'Sales Credit Memos'; }
   value(9; PurchaseCreditMemo) { Caption = 'Purchase Credit Memos'; }
   value(10; SalesBlanketOrder) { Caption = 'Sales Blanket Orders'; }
+  value(11; Project) { Caption = 'Company Projects'; }
 }

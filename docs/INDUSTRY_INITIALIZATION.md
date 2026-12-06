@@ -189,3 +189,7 @@ Geänderte AL-Dateien gegenüber 1.0.7.2: Core `BCSFFactorySetupCard`, `BCSFFact
 5. Additives Upgrade mit älterem Einzeltermin-Request und laufendem Capture ohne Marker prüfen; bisherige Datumswerte/Ergebnisse erhalten. Änderungen an beiden Requestgrenzen mit Modify(false) sperren. Eigene/entfernte/archivierte Starter unverändert; neue Starter nutzen den Zeitraum und vorhandene Mischquoten.
 
 [Lokale Nachweise](TESTS.md#sf-022--datumszeitraum-1073). **Zur Prüfung**, keine native oder menschliche Abnahme, kein Deployment.
+
+## SF-064 – Projekte und optionale Module nachträglich
+
+Mit dem Modul Projekte erzeugen beide Branchenpakete 2/5/8 Unternehmensprojekte (Klein/Mittel/Groß). Auf einem initialisierten Mandanten: Erzeugungsart Bewegungsdaten, Einkauf und Verkauf nach Bedarf abwählen, optionale Module wählen. Projekte laufen ohne neue Belege. Service, CRM und Planung benötigen neue Verkaufsbelege, Lager, Fertigung, Montage und Anlagen neue Einkaufsbelege, jeweils mit der Folgeprozessstufe. Native Abnahme offen.

@@ -35,6 +35,9 @@ codeunit 90259 "BCSF Master Data Source"
       exit;
     end;
     if IsNullGuid(Scenario."Master Source Run Id") then begin
+      // A run without purchase or sales documents (company projects only) needs no document master pool.
+      if not HasDocumentTargets(Scenario."Scenario Id") then
+        exit;
       Binding := CaptureForScenario(Scenario);
       InventorySettings.Add('generatedVendors', true);
       InventorySettings.Add('location', ResolveExistingLocation());
@@ -45,6 +48,16 @@ codeunit 90259 "BCSF Master Data Source"
     Context.Get('itemSetup', Token);
     InventorySettings := Contract.Clone(Token.AsObject());
     InventorySettings.Add('sourceRunId', Format(Scenario."Master Source Run Id", 0, 4));
+  end;
+
+  local procedure HasDocumentTargets(ScenarioId: Guid): Boolean
+  var
+    Target: Record "BCSF Data Target";
+  begin
+    Target.SetRange("Scenario Id", ScenarioId);
+    Target.SetFilter(Quantity, '>0');
+    Target.SetFilter(Entity, '<>%1', Target.Entity::Project);
+    exit(not Target.IsEmpty());
   end;
 
   // SF-048: Capture a stable, read-only pool from the current company. No historical run is required.

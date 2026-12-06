@@ -62,7 +62,7 @@ codeunit 90361 "BCSF Company Initialization"
         Profile.LoadModules(Setup."Industry Additional Modules", TempModules);
         CheckGenerationRequest(Setup."Industry Generation Kind", Setup."Industry Master Source Id", Setup."Industry Process Mode",
           Setup."Industry Purchase Selected", Setup."Industry Sales Selected", Setup."Industry Purchase Quantity",
-          Setup."Industry Sales Order Quantity", Setup."Industry Sales Quote Quantity", Setup."Industry Sales Inv Quantity", Setup."Industry Sales Blanket Quantity", Setup);
+          Setup."Industry Sales Order Quantity", Setup."Industry Sales Quote Quantity", Setup."Industry Sales Inv Quantity", Setup."Industry Sales Blanket Quantity", Setup, Setup."Industry Additional Modules");
         if Setup."Industry Ending Date" <> 0D then
             Profile.CheckDateRange(Setup."Industry Date", Setup."Industry Ending Date", Today() - 1);
         // Setup, snapshot and first batch job form one atomic transaction. Failure leaves no half company.
@@ -212,7 +212,7 @@ codeunit 90361 "BCSF Company Initialization"
             if Mode <> Packages.GetAppliedMode() then
                 Error(ChartErr);
         end;
-        CheckGenerationRequest(Kind, SourceId, ProcessMode, PurchaseSelected, SalesSelected, Purchases, Orders, Quotes, Invoices, Blankets, Setup);
+        CheckGenerationRequest(Kind, SourceId, ProcessMode, PurchaseSelected, SalesSelected, Purchases, Orders, Quotes, Invoices, Blankets, Setup, AdditionalModules);
         // Read-only finance preflight before accepting the background request.
         Packages.CheckInitialization(Mode);
         if Setup."Company Initialized" and (ProcessMode.AsInteger() >= 2) then
@@ -309,7 +309,7 @@ codeunit 90361 "BCSF Company Initialization"
                 Profile.CheckSelection(Rec."Industry Size", Rec."Industry Process Mode");
                 CheckGenerationRequest(Rec."Industry Generation Kind", Rec."Industry Master Source Id", Rec."Industry Process Mode",
                   Rec."Industry Purchase Selected", Rec."Industry Sales Selected", Rec."Industry Purchase Quantity",
-                  Rec."Industry Sales Order Quantity", Rec."Industry Sales Quote Quantity", Rec."Industry Sales Inv Quantity", Rec."Industry Sales Blanket Quantity", Rec);
+                  Rec."Industry Sales Order Quantity", Rec."Industry Sales Quote Quantity", Rec."Industry Sales Inv Quantity", Rec."Industry Sales Blanket Quantity", Rec, Rec."Industry Additional Modules");
                 if Rec."Industry Process Mode".AsInteger() >= 2 then
                     Rec.TestField("Industry Posting Approved", true);
                 Job.Get(Rec."Industry Job Id");
@@ -354,10 +354,13 @@ codeunit 90361 "BCSF Company Initialization"
             Error(ExistingErr);
     end;
 
-    local procedure CheckGenerationRequest(Kind: Enum "BCSF Generation Kind"; SourceId: Guid; ProcessMode: Enum "BCSF Process Mode"; PurchaseSelected: Boolean; SalesSelected: Boolean; Purchases: Integer; Orders: Integer; Quotes: Integer; Invoices: Integer; Blankets: Integer; Setup: Record "BCSF Factory Setup")
+    local procedure CheckGenerationRequest(Kind: Enum "BCSF Generation Kind"; SourceId: Guid; ProcessMode: Enum "BCSF Process Mode"; PurchaseSelected: Boolean; SalesSelected: Boolean; Purchases: Integer; Orders: Integer; Quotes: Integer; Invoices: Integer; Blankets: Integer; Setup: Record "BCSF Factory Setup"; AdditionalModules: Text)
     var
         Header: Record "BCSF Run Header";
         Source: Codeunit "BCSF Master Data Source";
+        Selection: Codeunit "BCSF Module Selection";
+        PurchaseDocuments: Boolean;
+        SalesDocuments: Boolean;
     begin
         if not (Kind in [Kind::Complete, Kind::MasterData, Kind::Transactions]) then
             Error(RequestErr);
@@ -378,13 +381,39 @@ codeunit 90361 "BCSF Company Initialization"
             (Orders > Setup."Maximum Records per Entity") or (Quotes > Setup."Maximum Records per Entity") or
             (Invoices > Setup."Maximum Records per Entity") or (Blankets > Setup."Maximum Records per Entity"))) or
           (not (PurchaseSelected and (Purchases > 0)) and
-            not (SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)))) then
+            not (SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0))) and
+            not Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects)) then
             Error(RequestErr);
-        if IsNullGuid(SourceId) then
-            Source.CaptureExisting(PurchaseSelected and (Purchases > 0), SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)))
-        else begin
+        PurchaseDocuments := PurchaseSelected and (Purchases > 0);
+        SalesDocuments := SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0));
+        CheckModuleDocuments(AdditionalModules, ProcessMode, PurchaseDocuments, SalesDocuments);
+        if IsNullGuid(SourceId) then begin
+            if PurchaseDocuments or SalesDocuments then
+                Source.CaptureExisting(PurchaseDocuments, SalesDocuments);
+        end else begin
             Header.Get(SourceId);
             Source.Capture(SourceId, Header."Profile Code", Header."Profile Version");
+        end;
+    end;
+
+    // Except company projects, every optional module creates its data along new posted documents of the follow-up stage.
+    local procedure CheckModuleDocuments(AdditionalModules: Text; ProcessMode: Enum "BCSF Process Mode"; PurchaseDocuments: Boolean; SalesDocuments: Boolean)
+    var
+        Selection: Codeunit "BCSF Module Selection";
+        ModuleType: Enum "BCSF Module Type";
+        Ordinal: Integer;
+    begin
+        foreach Ordinal in ModuleType.Ordinals() do begin
+            ModuleType := "BCSF Module Type".FromInteger(Ordinal);
+            if Selection.IsFollowUpModule(ModuleType) and (ModuleType <> ModuleType::Projects) then
+                if Selection.IsCodeSelected(AdditionalModules, ModuleType) then begin
+                    if ModuleType in [ModuleType::ServiceManagement, ModuleType::CRM, ModuleType::Planning] then begin
+                        if not SalesDocuments or (ProcessMode <> ProcessMode::FollowUpProcesses) then
+                            Error(SalesModuleErr, ModuleType);
+                    end else
+                        if not PurchaseDocuments or (ProcessMode <> ProcessMode::FollowUpProcesses) then
+                            Error(PurchaseModuleErr, ModuleType);
+                end;
         end;
     end;
 
@@ -430,6 +459,8 @@ codeunit 90361 "BCSF Company Initialization"
     end;
 
     var
+        SalesModuleErr: Label 'The module %1 creates its data along new sales documents. Select Sales and the process "With payments and application", or deselect the module.', Comment = '%1 = module name';
+        PurchaseModuleErr: Label 'The module %1 creates its data along new purchase documents. Select Purchasing and the process "With payments and application", or deselect the module.', Comment = '%1 = module name';
         RequestErr: Label 'Select a valid generation kind, executable modules and document quantities within the company limits. Existing company master data may be used without a source run.';
         PeriodChangedErr: Label 'The period must end yesterday. Reopen company initialization to refresh the displayed period.';
         ApprovalErr: Label 'Explicitly approve standard posting and, for follow-up mode, payments and application before starting.';

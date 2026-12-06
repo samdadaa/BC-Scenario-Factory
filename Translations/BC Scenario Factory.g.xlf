@@ -1008,6 +1008,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType NewDatasetLbl</note>
         </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3864519217" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType OptionalHintLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 3584415651" size-unit="char" translate="yes" xml:space="preserve">
           <source> All resulting posted purchase and sales invoices are fully paid and applied between their invoice date and the period end through standard journal posting; unposted documents remain open.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1032,6 +1037,21 @@
           <source>Master data only,With unposted documents,With posted documents,With payments and application</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProcessesLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 88624692" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Projects are planned only; choose a posting process to see progress.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPlannedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 1229403455" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Project hours are posted so that standard Business Central shows the progress.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3767736522" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Company projects: %1, with phases, sub tasks and responsible persons.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of projects</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsReviewLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 2007738364" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 · %2 · %3 · %4. Customers: %5; vendors: %6; items: %7.</source>
@@ -3043,6 +3063,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstorePostedLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2678431905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore: company projects only (existing master data)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreProjectsLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 2643894237" size-unit="char" translate="yes" xml:space="preserve">
           <source>Drugstore test: unposted documents (small)</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3172,6 +3197,11 @@
           <source>Training Partners</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType TrainingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2826879418" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wholesale: company projects only (existing master data)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType WholesaleProjectsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 1892776461" size-unit="char" translate="yes" xml:space="preserve">
           <source>Wholesale company</source>
@@ -3963,10 +3993,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType PeriodChangedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2531880237 - NamedType 1284281024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The module %1 creates its data along new purchase documents. Select Purchasing and the process "With payments and application", or deselect the module.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = module name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType PurchaseModuleErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2531880237 - NamedType 1803812000" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select a valid generation kind, executable modules and document quantities within the company limits. Existing company master data may be used without a source run.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType RequestErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2531880237 - NamedType 2344049201" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The module %1 creates its data along new sales documents. Select Sales and the process "With payments and application", or deselect the module.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = module name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType SalesModuleErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 603844782 - NamedType 4214633774" size-unit="char" translate="yes" xml:space="preserve">
           <source>Full company table for inspection/export, including existing data. Posted entries cannot be reimported through RapidStart.</source>
@@ -5953,6 +5993,46 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Process Coordinator - NamedType ContractErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 282344563" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company projects need at least one unblocked customer without foreign currency.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType CustomerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 1981706351" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Projects with Tasks, Responsibilities and Progress</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType NameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 3327902359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a usable project number series in Projects Setup before generating projects.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType NumberSeriesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read or write permission is missing for %1. Review standard project permissions.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = table caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType PermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 217047905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No usable general posting setup row is available for the project team. Complete the posting setup first.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType PostingRowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 2714761632" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company project results are missing, changed or already recorded. Review the batch; uncertain work is not repeated.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType ResultErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 2685700126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company projects require the captured project setup, the synthetic project team and an allowed posting period.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType SetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 1676801253" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit of measure %1 for project hours is missing. Complete the company foundation first.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = unit of measure code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType UnitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3975767345 - NamedType 2714761632" size-unit="char" translate="yes" xml:space="preserve">
           <source>Project results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -5967,6 +6047,11 @@
           <source>Total</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Processor - NamedType TotalLbl</note>
+        </trans-unit>
+        <trans-unit id="Enum 224228713 - EnumValue 2587550491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 224228713">
+          <source>Company Projects</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BCSF Project Binding - EnumValue CompanyProjects - Property Caption</note>
         </trans-unit>
         <trans-unit id="Codeunit 1050560864 - NamedType 1422195362" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase posting did not produce the expected vendor, inventory and accounting evidence. Keep the batch blocked for review.</source>
@@ -7398,6 +7483,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Frozen Modules - NamedType PlanningLbl</note>
         </trans-unit>
+        <trans-unit id="Page 2572083249 - NamedType 723428434" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional; 2, 5 or 8 company projects by data size, also without new documents</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Frozen Modules - NamedType ProjectsScopeLbl</note>
+        </trans-unit>
         <trans-unit id="Page 2572083249 - NamedType 4114026249" size-unit="char" translate="yes" xml:space="preserve">
           <source>This module needs Business Central Premium objects that the current license or permissions do not provide.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -7827,6 +7917,11 @@
           <source>Items</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum BCSF Entity Type - EnumValue Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3731727281 - EnumValue 2328870583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Projects</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BCSF Entity Type - EnumValue Project - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3731727281 - EnumValue 1156622152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Credit Memos</source>

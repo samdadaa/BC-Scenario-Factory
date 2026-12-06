@@ -66,6 +66,7 @@ page 90101 "BCSF Factory Setup Card"
             else
               if ProcessChoice = ProcessChoice::Master then
                 ProcessChoice := ProcessChoice::Documents;
+            ShowModuleScope();
             UpdateReview();
           end;
         }
@@ -107,8 +108,8 @@ page 90101 "BCSF Factory Setup Card"
       group(ModuleStep)
       {
         Caption = '4 - Modules';
-        Visible = (WizardStep = 4) and (GenerationKind <> GenerationKind::Transactions);
-        field(ModuleExplanation; ModulesHintLbl)
+        Visible = WizardStep = 4;
+        field(ModuleExplanation; ModulesHint)
         {
           Caption = 'Module selection';
           Editable = false;
@@ -461,6 +462,16 @@ page 90101 "BCSF Factory Setup Card"
     Profile.LoadModules('', TempBaseModules);
     Profile.LoadModules('', TempSelectedModules);
     CurrPage.CompanyModules.Page.LoadSelection(TempSelectedModules, TempBaseModules);
+    ShowModuleScope();
+  end;
+
+  local procedure ShowModuleScope()
+  begin
+    if GenerationKind = GenerationKind::Transactions then
+      ModulesHint := OptionalHintLbl
+    else
+      ModulesHint := ModulesHintLbl;
+    CurrPage.CompanyModules.Page.ShowOptionalOnly(GenerationKind = GenerationKind::Transactions);
   end;
 
   local procedure CaptureModules()
@@ -468,10 +479,6 @@ page 90101 "BCSF Factory Setup Card"
     Profile: Codeunit "BCSF Wholesale Profile";
   begin
     Profile.UseIndustry(IndustryCodeValue());
-    if GenerationKind = GenerationKind::Transactions then begin
-      AdditionalModules := '';
-      exit;
-    end;
     CurrPage.CompanyModules.Page.GetSelection(TempSelectedModules);
     AdditionalModules := Profile.EncodeAdditionalModules(TempSelectedModules);
   end;
@@ -491,6 +498,7 @@ page 90101 "BCSF Factory Setup Card"
   local procedure UpdateReview()
   var
     Profile: Codeunit "BCSF Wholesale Profile";
+    Selection: Codeunit "BCSF Module Selection";
   begin
     Profile.UseIndustry(IndustryCodeValue());
     ReviewText := NewDatasetLbl + StrSubstNo(ReviewLbl, Format(SelectedChart()), IndustryName, SelectStr(SizeChoice + 1, SizesLbl), SelectStr(ProcessChoice + 1, ProcessesLbl),
@@ -521,6 +529,14 @@ page 90101 "BCSF Factory Setup Card"
         ReviewText += PostingMixLbl + CostPostingLbl;
       if ProcessChoice = ProcessChoice::Payments then
         ReviewText += PaymentsReviewLbl;
+      ReviewText += ' ' + Profile.DescribeModules(AdditionalModules);
+    end;
+    if Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) then begin
+      ReviewText += StrSubstNo(ProjectsReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::Project));
+      if ProcessChoice >= ProcessChoice::Posted then
+        ReviewText += ProjectsPostedLbl
+      else
+        ReviewText += ProjectsPlannedLbl;
     end;
     if SelectedChart() = "BCSF Finance Mode"::Existing then
       ReviewText += ExistingFoundationLbl;
@@ -575,6 +591,11 @@ page 90101 "BCSF Factory Setup Card"
     StartingDate: Date;
     EndingDate: Date;
     PeriodLbl: Label 'Business dates: %1 to %2 (inclusive). Technical creation timestamps remain the actual creation time.', Comment = '%1 = starting date, %2 = ending date';
+    ModulesHint: Text;
+    OptionalHintLbl: Label 'Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.';
+    ProjectsReviewLbl: Label ' Company projects: %1, with phases, sub tasks and responsible persons.', Comment = '%1 = number of projects';
+    ProjectsPostedLbl: Label ' Project hours are posted so that standard Business Central shows the progress.';
+    ProjectsPlannedLbl: Label ' Projects are planned only; choose a posting process to see progress.';
     ModulesHintLbl: Label 'Wholesale requires Sales, Purchasing, Inventory and the shared Finance foundation. Select optional modules; they generate data in the follow-up stage of the company package.';
     OpenAsWorkflow: Boolean;
     WizardStep: Integer;

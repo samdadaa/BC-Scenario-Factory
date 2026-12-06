@@ -37,6 +37,8 @@ permissionset 90105 "BCSF ADMIN"
     codeunit "BCSFInventoryMovementProcessor" = X,
     codeunit "BCSF Assembly Processor" = X,
     codeunit "BCSF Project Processor" = X,
+    codeunit "BCSF Project Generator" = X,
+    codeunit "BCSF Project Catalog" = X,
     codeunit "BCSF Planning Processor" = X,
     codeunit "BCSF Module Selection" = X,
     codeunit "BCSF Return Processor" = X,

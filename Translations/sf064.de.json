@@ -1,0 +1,20 @@
+{
+  "Company Projects": "Unternehmensprojekte",
+  "Company Projects with Tasks, Responsibilities and Progress": "Unternehmensprojekte mit Aufgaben, Verantwortlichen und Fortschritt",
+  "Company projects require the captured project setup, the synthetic project team and an allowed posting period.": "Unternehmensprojekte benötigen die erfasste Projekteinrichtung, das synthetische Projektteam und einen zugelassenen Buchungszeitraum.",
+  "Enter a usable project number series in Projects Setup before generating projects.": "Hinterlegen Sie vor der Projekterzeugung eine nutzbare Projektnummernserie in der Projekteinrichtung.",
+  "The unit of measure %1 for project hours is missing. Complete the company foundation first.": "Die Einheit %1 für Projektstunden fehlt. Vervollständigen Sie zuerst die Mandantengrundlage.",
+  "No usable general posting setup row is available for the project team. Complete the posting setup first.": "Für das Projektteam gibt es keine nutzbare Zeile der Buchungsmatrix. Vervollständigen Sie zuerst die Buchungseinrichtung.",
+  "Company projects need at least one unblocked customer without foreign currency.": "Unternehmensprojekte benötigen mindestens einen nicht gesperrten Debitor ohne Fremdwährung.",
+  "Read or write permission is missing for %1. Review standard project permissions.": "Lese- oder Schreibrecht für %1 fehlt. Prüfen Sie die Standardberechtigungen für Projekte.",
+  "Company project results are missing, changed or already recorded. Review the batch; uncertain work is not repeated.": "Ergebnisse der Unternehmensprojekte fehlen, wurden geändert oder sind bereits erfasst. Prüfen Sie das Paket; unsichere Arbeit wird nicht wiederholt.",
+  "The module %1 creates its data along new sales documents. Select Sales and the process \"With payments and application\", or deselect the module.": "Das Modul %1 erzeugt seine Daten entlang neuer Verkaufsbelege. Wählen Sie Verkauf und den Prozess \"Mit Zahlungen und Ausgleich\" oder wählen Sie das Modul ab.",
+  "The module %1 creates its data along new purchase documents. Select Purchasing and the process \"With payments and application\", or deselect the module.": "Das Modul %1 erzeugt seine Daten entlang neuer Einkaufsbelege. Wählen Sie Einkauf und den Prozess \"Mit Zahlungen und Ausgleich\" oder wählen Sie das Modul ab.",
+  "Optional; 2, 5 or 8 company projects by data size, also without new documents": "Optional; je Datenmenge 2, 5 oder 8 Unternehmensprojekte, auch ohne neue Belege",
+  "Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.": "Ergänzen Sie optionale Module im eingerichteten Mandanten. Unternehmensprojekte funktionieren allein; wählen Sie für einen reinen Projektlauf Einkauf und Verkauf ab. Andere Module benötigen neue Einkaufs- oder Verkaufsbelege mit Zahlungen und Ausgleich.",
+  " Company projects: %1, with phases, sub tasks and responsible persons.": " Unternehmensprojekte: %1, mit Phasen, Teilaufgaben und Verantwortlichen.",
+  " Project hours are posted so that standard Business Central shows the progress.": " Projektstunden werden gebucht, damit Business Central den Fortschritt anzeigt.",
+  " Projects are planned only; choose a posting process to see progress.": " Projekte werden nur geplant; wählen Sie einen Buchungsprozess, um Fortschritt zu sehen.",
+  "Wholesale: company projects only (existing master data)": "Großhandel: nur Unternehmensprojekte (vorhandene Stammdaten)",
+  "Drugstore: company projects only (existing master data)": "Drogerie: nur Unternehmensprojekte (vorhandene Stammdaten)"
+}

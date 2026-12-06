@@ -144,3 +144,16 @@ Je frischer Mandant SKR03 und SKR04, Paketgröße Klein/Mittel/Groß. Vorab: Ini
 | MT-129 | FiBu-Buchung, Umbuchung, Zahlung, Skonto, Rundung, Lagerbuchung | Reine FiBu-Konten nicht in Belegen wählbar; keine Fehler |
 | MT-130 | Drogerie: Halsbonbons/Tiersnack/Kauknochen | ERM-Gruppen, 7 % im Beleg |
 | MT-131 | Regression: bestehender 4.0.0-Mandant | Keine Abweichungsmeldung, keine Änderung |
+
+## SF-064 — Unternehmensprojekte und nachträgliche Modulauswahl (nicht ausgeführt)
+
+| ID | Prüfung | Erwartung |
+| --- | --- | --- |
+| MT-132 | Initialisierter Mandant: Erzeugungsart Bewegungsdaten, Einkauf und Verkauf abwählen, Projekte wählen, Größe Klein, Stufe gebuchte Belege | Lauf startet; 2 Projekte, keine neuen Belege |
+| MT-133 | Gleiches mit Mittel und Groß, je Großhandel und Drogerie | 5 bzw. 8 branchenpassende Projekte |
+| MT-134 | Projektkarte und Aufgaben prüfen | Verantwortliche Person gesetzt; 3 Phasen mit je 3 Teilaufgaben, Einrückung, Von-Bis-Summen, Termine aus Planungszeilen, Ressource je Teilaufgabe |
+| MT-135 | Fortschritt in gebuchter Stufe | Projektposten Verbrauch vorhanden; Fertigstellungsgrad passt zum Status; abgeschlossene Projekte mit Enddatum |
+| MT-136 | Stufe ungebuchte Belege bzw. fehlende Buchungsfreigabe | Projekte nur geplant, keine Posten |
+| MT-137 | Optionale Module bei Bewegungsdaten ohne die nötigen Belege wählen | Verständliche Fehlermeldung vor dem Start; mit Belegen und Folgeprozessstufe startet der Lauf |
+| MT-138 | Erstinitialisierung mit Modul Projekte; Wiederaufnahme nach Pause; Dashboard | Projekte nach Stammdaten, keine Duplikate, Fortschritt und Drilldown korrekt |
+| MT-139 | Startvorlagen „nur Unternehmensprojekte“; Oberfläche DE/EN | Vorlagen nutzbar (Fortschritt nur mit gesetzter Verkaufs- und Einkaufsbuchungsfreigabe); keine fehlenden Übersetzungen |

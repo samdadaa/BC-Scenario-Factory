@@ -112,6 +112,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
 | [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
+| [SF-064](#sf-064) | P1 | Zur Prüfung | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; kompiliert, nicht nativ geprüft |
 
 
 ## Ticketdetails
@@ -1178,3 +1179,29 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 - [ ] Menschliche Abnahme; erst danach Erledigt.
 
 **Testprotokoll:** Zielversion/Umgebung/Rolle, Inputs/Seed/Zeitraum, Soll/Ist, echte Ergebnisse und offene Grenzen.
+
+<a name="sf-064"></a>
+
+### SF-064 — Unternehmensprojekte je Branche und nachträgliche Modulauswahl
+
+**Status:** Zur Prüfung · **Priorität:** P1
+**Abhängigkeiten:** SF-045, SF-055 · **Betroffene Module:** Projects, ScenarioManagement, IndustryProfiles, DependencyManager, SetupManager, Monitoring, Core, DataGeneration
+
+**Ausgangslage:** Der vorhandene Projektprozessor (SF-055) legt Kundenprojekte nur zufällig als Folge gebuchter Einkaufsrechnungen an, ohne Verantwortliche und ohne garantierte Anzahl. Ein Lauf auf einem initialisierten Mandanten bot nur Einkauf und Verkauf an.
+
+**Umfang:**
+- Neuer Generator `PROJECT.COMPANY` (Entität „Company Projects“): 2/5/8 Projekte für Klein/Mittel/Groß, je 8 Vorlagen für Großhandel und Drogerie (DE/EN).
+- Je Projekt 3 Phasen mit je 3 Teilaufgaben (17 Aufgabenzeilen), Projektleitung als *Person Responsible*, je Teilaufgabe eine verantwortliche Ressource auf der Planungszeile, eine fakturierbare Artikelzeile, Status Offen/Abgeschlossen/Planung/Angebot.
+- Acht synthetische Personenressourcen `BCSF-PRJ1`..`BCSF-PRJ8`.
+- Fortschritt über gebuchte Ressourcenstunden (Standardbuchung *Job Jnl.-Post Line*), nur bei Buchungsstufe mit freigegebener Verkaufs- und Einkaufsbuchung.
+- Assistent: Bei „Bewegungsdaten“ sind optionale Module wählbar; Projekte auch ohne neue Belege. Übrige Module benötigen weiterhin neue Verkaufs- bzw. Einkaufsbelege und die Folgeprozessstufe.
+- Zwei neue Startvorlagen „nur Unternehmensprojekte“; bestehende Vorlagen unverändert.
+- Der Prozessor aus SF-055 bleibt unverändert.
+
+**Grenzen:** BC verlangt je Projekt einen Debitor; ein vorhandener bzw. im Lauf erzeugter Debitor wird verwendet. Projektaufgaben haben im Standard kein Verantwortlichenfeld. Jeder Lauf legt neue Projekte an. Die Artikelzeile bewegt keinen Bestand.
+
+- [x] Implementiert; App und Test-App lokal kompiliert, XLIFF synchronisiert (1669 Einträge, `check_translations.py` PASS).
+- [ ] Native Prüfung MT-132..MT-139 in der Sandbox.
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+
+**Testprotokoll:** [TESTS.md](docs/TESTS.md#sf-064--prüfstand).

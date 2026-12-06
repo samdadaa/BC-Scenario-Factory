@@ -23,6 +23,8 @@ codeunit 90143 "BCSF Scenario Policy"
         exit("BCSF Module Type"::Purchasing);
       "BCSF Entity Type"::Item:
         exit("BCSF Module Type"::Inventory);
+      "BCSF Entity Type"::Project:
+        exit("BCSF Module Type"::Projects);
     end;
     Error(EntityErr);
   end;
@@ -67,6 +69,7 @@ codeunit 90143 "BCSF Scenario Policy"
       "BCSF Entity Type"::PurchaseInvoice: exit('PURCHASE.INVOICE');
       "BCSF Entity Type"::SalesCreditMemo: exit('SALES.CREDIT');
       "BCSF Entity Type"::PurchaseCreditMemo: exit('PURCHASE.CREDIT');
+      "BCSF Entity Type"::Project: exit('PROJECT');
     end;
     Error(EntityErr);
   end;
@@ -93,7 +96,7 @@ codeunit 90143 "BCSF Scenario Policy"
   procedure IsDocument(Entity: Enum "BCSF Entity Type"): Boolean
   begin
     GetEntityModule(Entity);
-    exit(not (Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item]));
+    exit(not (Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item, "BCSF Entity Type"::Project]));
   end;
 
   procedure CheckProcessMode(ProcessMode: Enum "BCSF Process Mode")
@@ -213,7 +216,9 @@ codeunit 90143 "BCSF Scenario Policy"
         Error(ScopeErr);
     end;
     if not IsDocument(Target.Entity) then begin
-      if (Target.Quantity > 0) and (Scenario."Generation Kind" = "BCSF Generation Kind"::Transactions) then
+      // Company projects are not master data: they may be added to a company later without documents.
+      if (Target.Quantity > 0) and (Scenario."Generation Kind" = "BCSF Generation Kind"::Transactions) and
+        (Target.Entity <> "BCSF Entity Type"::Project) then
         Error(MasterDataErr);
       if (Target."Process Mode" <> "BCSF Process Mode"::SetupAndMasterData) or
         (Target."Posted Percent" <> 0) or (Target."Partial Percent" <> 0)

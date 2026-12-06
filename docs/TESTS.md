@@ -1051,3 +1051,7 @@ Lokal ausgeführt: Dashboard-Übersetzungen neu erzeugt, `check_config_export_co
 ## SF-063 — Prüfstand
 
 Lokal ausgeführt: `python3 -I scripts/check_posting_setup.py` (OK), Editor-Diagnosen der geänderten AL-Dateien. **Nicht ausgeführt:** AL-Build, AL-Tests (`BCSFPostingSetupTests`, `BCSFChartTests`), XLIFF-Sync, native Buchungstests MT-125..MT-131.
+
+## SF-064 — Prüfstand
+
+Lokal ausgeführt: AL-Kompilierung der App und von `tests/SF019` mit dem installierten BC-28-Compiler (keine Fehler), XLIFF-Sync und `check_translations.py` (PASS, 1669 Einträge), `check_template_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und Partnerkatalogprüfung. `check_inventory_contracts.py`, `check_modular_contracts.py`, `check_purchase_contracts.py` und die Paketprüfung schlagen wie im Ausgangsstand fehl. **Nicht ausgeführt:** AL-Tests, neue Testobjekte (nicht beauftragt), native Prüfung MT-132..MT-139.

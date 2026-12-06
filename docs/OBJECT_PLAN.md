@@ -418,3 +418,13 @@ Die IDs wurden gegen Bestand und Reservierungen geprüft; keine Kollision im fre
 | DataGeneration | 90259 | Codeunit | BCSF Master Data Source | `src/DataGeneration/Codeunits/BCSFMasterDataSource.Codeunit.al` |
 
 Keine neuen Tabellen/Seiten; [additiver Datenvertrag](MODULAR_GENERATION.md).
+
+## SF-064 – reale Ergänzungen
+
+| Modul | ID | Typ | Objekt | Pfad |
+| --- | --- | --- | --- | --- |
+| Projects | 90495 | Codeunit | BCSF Project Generator | `src/Projects/Codeunits/BCSFProjectGenerator.Codeunit.al` |
+| Projects | 90496 | Codeunit | BCSF Project Catalog | `src/Projects/Codeunits/BCSFProjectCatalog.Codeunit.al` |
+| Projects | 90497 | Enum Extension | BCSF Project Binding | `src/Projects/EnumExtensions/BCSFProjectBinding.EnumExt.al` |
+
+Zusätzlich Enum-Wert 11 `Project` in `BCSF Entity Type` und Wert 90495 in `BCSF Generator Type`. Keine neuen Tabellen oder Seiten.

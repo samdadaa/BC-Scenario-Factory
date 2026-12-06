@@ -141,6 +141,14 @@ codeunit 90153 "BCSF Wholesale Profile"
   var
     Factor: Integer;
   begin
+    // Company projects: 2, 5 and 8 per package size in every industry.
+    if Entity = Entity::Project then
+      case Size of
+        0: exit(2);
+        1: exit(5);
+        2: exit(8);
+        else Error(SizeErr);
+      end;
     case Size of
       0: Factor := 1;
       1: Factor := 10;
@@ -239,9 +247,13 @@ codeunit 90153 "BCSF Wholesale Profile"
     Foundation: Codeunit "BCSF Demo Partner Setup";
     Entity: Enum "BCSF Entity Type";
     Ordinal: Integer;
+    WithProjects: Boolean;
+    EmptyId: Guid;
   begin
     CheckDateRange(StartingDate, EndingDate, EndingDate);
     LoadModules(AdditionalModules, TempModules);
+    TempModules.Get(EmptyId, "BCSF Module Type"::Projects);
+    WithProjects := TempModules.Enabled;
     CheckSelection(Size, Mode);
     Setup.Get(Setup.GetSetupKey());
     Setup.TestField("Company Initialized", true);
@@ -280,7 +292,7 @@ codeunit 90153 "BCSF Wholesale Profile"
       until TempModules.Next() = 0;
     foreach Ordinal in Entity.Ordinals() do begin
       Entity := "BCSF Entity Type".FromInteger(Ordinal);
-      if (Entity in [Entity::Customer, Entity::Vendor, Entity::Item]) or
+      if (Entity in [Entity::Customer, Entity::Vendor, Entity::Item]) or (WithProjects and (Entity = Entity::Project)) or
         ((Mode <> Mode::SetupAndMasterData) and (Entity in [Entity::PurchaseOrder, Entity::SalesQuote, Entity::SalesBlanketOrder, Entity::SalesOrder, Entity::SalesInvoice])) then begin
         Target.Init();
         Target."Scenario Id" := Scenario."Scenario Id";
@@ -349,11 +361,12 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit;
     end;
     if (Scenario."Process Mode" = "BCSF Process Mode"::SetupAndMasterData) or
-      (not PurchaseSelected and not SalesSelected) then
+      (not PurchaseSelected and not SalesSelected and not HasProjects(ScenarioId)) then
       Error(GenerationErr);
-    if IsNullGuid(SourceId) then
-      Source.CaptureExisting(PurchaseSelected and (Purchases > 0), SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)))
-    else begin
+    if IsNullGuid(SourceId) then begin
+      if PurchaseSelected or SalesSelected then
+        Source.CaptureExisting(PurchaseSelected and (Purchases > 0), SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0)));
+    end else begin
       SourceHeader.Get(SourceId);
       Source.Capture(SourceId, ProfileCode(), SourceHeader."Profile Version");
       Scenario."Profile Version" := SourceHeader."Profile Version";
@@ -361,6 +374,13 @@ codeunit 90153 "BCSF Wholesale Profile"
     Scenario."Master Source Run Id" := SourceId;
     Scenario.Modify(true);
     ConfigureTransactionTargets(ScenarioId, PurchaseSelected, SalesSelected, Purchases, Orders, Quotes, Invoices, Blankets);
+  end;
+
+  local procedure HasProjects(ScenarioId: Guid): Boolean
+  var
+    Target: Record "BCSF Data Target";
+  begin
+    exit(Target.Get(ScenarioId, Target.Entity::Project));
   end;
 
   // A blank source selects eligible existing company master data during snapshot capture.
@@ -385,6 +405,8 @@ codeunit 90153 "BCSF Wholesale Profile"
     if Target.FindSet(true) then
       repeat
         DocumentQuantity := 0;
+        if Target.Entity = Target.Entity::Project then
+          DocumentQuantity := Target.Quantity;
         case Target.Entity of
           Target.Entity::PurchaseOrder:
             if PurchaseSelected then DocumentQuantity := Purchases;

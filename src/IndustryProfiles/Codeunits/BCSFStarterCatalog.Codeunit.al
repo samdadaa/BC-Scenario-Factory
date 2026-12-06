@@ -95,7 +95,7 @@ codeunit 90155 "BCSF Starter Catalog"
         Mode: Enum "BCSF Process Mode";
     begin
         Profile.UseIndustry('ECOMMERCE');
-        for VariantNo := 1 to 4 do begin
+        for VariantNo := 1 to 5 do begin
             Evaluate(Id, '{B55C4600-AB51-4046-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
             // Never replace a custom, archived or intentionally removed template.
             if not Scenario.Get(Id) and not Removed.Get(Id) then begin
@@ -104,14 +104,20 @@ codeunit 90155 "BCSF Starter Catalog"
                     2: Mode := Mode::UnpostedDocuments;
                     3: Mode := Mode::PostedMovements;
                     4: Mode := Mode::FollowUpProcesses;
+                    5: Mode := Mode::PostedMovements;
                 end;
-                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                if VariantNo = 5 then begin
+                    Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, 'PROJECTS');
+                    Profile.ConfigureTransactionDraft(Id, false, false, 0, 0, 0, 0, 0);
+                end else
+                    Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
                 Scenario.Get(Id);
                 case VariantNo of
                     1: Scenario.Description := DrugstoreMasterLbl;
                     2: Scenario.Description := DrugstoreUnpostedLbl;
                     3: Scenario.Description := DrugstorePostedLbl;
                     4: Scenario.Description := DrugstoreFollowUpLbl;
+                    5: Scenario.Description := DrugstoreProjectsLbl;
                 end;
                 // Loading a test template never grants posting or payment approval.
                 Scenario.Modify(true);
@@ -129,17 +135,19 @@ codeunit 90155 "BCSF Starter Catalog"
         Mode: Enum "BCSF Process Mode";
         EmptySource: Guid;
     begin
-        for VariantNo := 1 to 7 do begin
+        for VariantNo := 1 to 8 do begin
             Evaluate(Id, '{B55C4500-AB51-4045-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
             // Never replace a custom, archived or intentionally removed template.
             if not Scenario.Get(Id) and not Removed.Get(Id) then begin
                 case VariantNo of
                     1, 4, 6, 7: Mode := Mode::UnpostedDocuments;
                     5: Mode := Mode::SetupAndMasterData;
-                    2: Mode := Mode::PostedMovements;
+                    2, 8: Mode := Mode::PostedMovements;
                     3: Mode := Mode::FollowUpProcesses;
                 end;
-                if VariantNo = 4 then
+                if VariantNo = 8 then
+                    Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, 'PROJECTS')
+                else if VariantNo = 4 then
                     Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, 'WAREHOUSE|CRM')
                 else
                     Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
@@ -147,6 +155,7 @@ codeunit 90155 "BCSF Starter Catalog"
                     5: Profile.ConfigureGeneration(Id, "BCSF Generation Kind"::MasterData, EmptySource, false, false, 0, 0, 0, 0, 0);
                     6: Profile.ConfigureTransactionDraft(Id, true, false, 15, 0, 0, 0, 0);
                     7: Profile.ConfigureTransactionDraft(Id, false, true, 0, 20, 0, 0, 0);
+                    8: Profile.ConfigureTransactionDraft(Id, false, false, 0, 0, 0, 0, 0);
                 end;
                 if VariantNo > 1 then begin
                     Scenario.Get(Id);
@@ -157,6 +166,7 @@ codeunit 90155 "BCSF Starter Catalog"
                         5: Scenario.Description := MasterWholesaleLbl;
                         6: Scenario.Description := PurchaseSourceWholesaleLbl;
                         7: Scenario.Description := SalesSourceWholesaleLbl;
+                        8: Scenario.Description := WholesaleProjectsLbl;
                     end;
                     // Loading a test template never grants posting or payment approval.
                     Scenario.Modify(true);
@@ -677,7 +687,7 @@ codeunit 90155 "BCSF Starter Catalog"
         end;
         // Drugstore starters keep a custom or renamed description; only an untouched default is shown translated.
         if (Scenario."Profile Code" = 'ECOMMERCE') and (Scenario."Profile Version" = '1') then
-            for VariantNo := 1 to 4 do begin
+            for VariantNo := 1 to 5 do begin
                 Evaluate(Id, '{B55C4600-AB51-4046-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
                 if Scenario."Scenario Id" = Id then begin
                     case VariantNo of
@@ -685,6 +695,7 @@ codeunit 90155 "BCSF Starter Catalog"
                         2: if Scenario.Description in [DrugstoreUnpostedLbl, 'Drogerie-Test: ungebuchte Belege (klein)', 'Drugstore test: unposted documents (small)'] then Name := DrugstoreUnpostedLbl;
                         3: if Scenario.Description in [DrugstorePostedLbl, 'Drogerie-Test: gebuchte Belege mit Bestandsaufbau (klein)', 'Drugstore test: posted documents with stock build-up (small)'] then Name := DrugstorePostedLbl;
                         4: if Scenario.Description in [DrugstoreFollowUpLbl, 'Drogerie-Test: Zahlungen, Ausgleich und Retouren (klein)', 'Drugstore test: payments, application and returns (small)'] then Name := DrugstoreFollowUpLbl;
+                        5: if Scenario.Description in [DrugstoreProjectsLbl, 'Drogerie: nur Unternehmensprojekte (vorhandene Stammdaten)', 'Drugstore: company projects only (existing master data)'] then Name := DrugstoreProjectsLbl;
                     end;
                     exit;
                 end;
@@ -812,6 +823,8 @@ codeunit 90155 "BCSF Starter Catalog"
         MasterWholesaleLbl: Label 'Wholesale: master data only';
         PurchaseSourceWholesaleLbl: Label 'Wholesale: 15 purchase orders (select master-data source)';
         SalesSourceWholesaleLbl: Label 'Wholesale: 20 sales orders (select master-data source)';
+        WholesaleProjectsLbl: Label 'Wholesale: company projects only (existing master data)';
+        DrugstoreProjectsLbl: Label 'Drugstore: company projects only (existing master data)';
         WholesaleReferenceLbl: Label 'Wholesale company';
         PostedWholesaleLbl: Label 'Wholesale - mixed posted documents';
         DrugstoreMasterLbl: Label 'Drugstore test: master data (small)';

@@ -28,6 +28,7 @@ codeunit 90144 "BCSF Snapshot Writer"
     SalesSettings: JsonObject;
     PurchaseSettings: JsonObject;
     PaymentSettings: JsonObject;
+    ProjectSettings: JsonObject;
     PartnerSettings: JsonObject;
     MasterBinding: JsonObject;
     Targets: JsonArray;
@@ -119,6 +120,9 @@ codeunit 90144 "BCSF Snapshot Writer"
     OnCapturePaymentSetup(Scenario, PaymentSettings);
     if PaymentSettings.Keys().Count() > 0 then
       Payload.Add('paymentSetup', PaymentSettings);
+    OnCaptureProjectSetup(Scenario, ProjectSettings);
+    if ProjectSettings.Keys().Count() > 0 then
+      Payload.Add('projectSetup', ProjectSettings);
     ScenarioModule.SetRange("Scenario Id", ScenarioId);
     if ScenarioModule.FindSet() then
       repeat
@@ -237,6 +241,11 @@ codeunit 90144 "BCSF Snapshot Writer"
 
   [IntegrationEvent(false, false)]
   local procedure OnCapturePaymentSetup(Scenario: Record "BCSF Scenario"; var Settings: JsonObject)
+  begin
+  end;
+
+  [IntegrationEvent(false, false)]
+  local procedure OnCaptureProjectSetup(Scenario: Record "BCSF Scenario"; var Settings: JsonObject)
   begin
   end;
 

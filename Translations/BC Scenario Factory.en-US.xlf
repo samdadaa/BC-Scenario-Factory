@@ -1209,6 +1209,12 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType NewDatasetLbl</note>
         </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3864519217" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.</source>
+          <target state="translated">Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType OptionalHintLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 3584415651" size-unit="char" translate="yes" xml:space="preserve">
           <source> All resulting posted purchase and sales invoices are fully paid and applied between their invoice date and the period end through standard journal posting; unposted documents remain open.</source>
           <target state="translated"> All resulting posted purchase and sales invoices are fully paid and applied between their invoice date and the period end through standard journal posting; unposted documents remain open.</target>
@@ -1238,6 +1244,24 @@
           <target state="translated">Master data only,With unposted documents,With posted documents,With payments and application</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProcessesLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 88624692" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Projects are planned only; choose a posting process to see progress.</source>
+          <target state="translated"> Projects are planned only; choose a posting process to see progress.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPlannedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 1229403455" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Project hours are posted so that standard Business Central shows the progress.</source>
+          <target state="translated"> Project hours are posted so that standard Business Central shows the progress.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3767736522" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Company projects: %1, with phases, sub tasks and responsible persons.</source>
+          <target state="translated"> Company projects: %1, with phases, sub tasks and responsible persons.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of projects</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsReviewLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 2007738364" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 · %2 · %3 · %4. Customers: %5; vendors: %6; items: %7.</source>
@@ -2841,6 +2865,54 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Table BCSF Finance Package - Field Version - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 3552262928" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The complete chart is applied for every package size. Missing accounts are added once; existing accounts are never changed.</source>
+          <target state="translated">The complete chart is applied for every package size. Missing accounts are added once; existing accounts are never changed.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1139351363" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DATEV chart %1</source>
+          <target state="translated">DATEV chart %1</target>
+          <note from="Developer" annotates="general" priority="2">%1 = SKR03 or SKR04</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ChartNameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1312882223" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The packaged chart data for %1 is missing or damaged. Reinstall the app.</source>
+          <target state="translated">The packaged chart data for %1 is missing or damaged. Reinstall the app.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = chart name or account number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType DataErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 1990439737" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 accounts in the chart data: %2 already exist, %3 will be created, %4 existing numbers belong to non-posting accounts and are skipped.</source>
+          <target state="translated">%1 accounts in the chart data: %2 already exist, %3 will be created, %4 existing numbers belong to non-posting accounts and are skipped.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = total, %2 = existing, %3 = missing, %4 = skipped</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType FindingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Creating the missing chart accounts requires effective read and insert permissions on G/L accounts in this test company.</source>
+          <target state="translated">Creating the missing chart accounts requires effective read and insert permissions on G/L accounts in this test company.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType PermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 2009142491" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Required standard read or write permission is missing.</source>
+          <target state="translated">Required standard read or write permission is missing.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType PermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 430596335" size-unit="char" translate="yes" xml:space="preserve">
+          <source>DATEV chart %1, edition %2, article %3</source>
+          <target state="translated">DATEV chart %1, edition %2, article %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = chart, %2 = edition year, %3 = DATEV article number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType RequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3974146746 - NamedType 129197026" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Review the standard BC setup or permissions before applying. No existing setup will be overwritten.</source>
+          <target state="translated">Review the standard BC setup or permissions before applying. No existing setup will be overwritten.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Chart Data Mgt - NamedType ResolveLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 517982695 - NamedType 2230233351" size-unit="char" translate="yes" xml:space="preserve">
           <source>The credit memo dimensions are blocked or required dimensions are missing. Review the customer, vendor and item defaults.</source>
           <target state="translated">The credit memo dimensions are blocked or required dimensions are missing. Review the customer, vendor and item defaults.</target>
@@ -3232,8 +3304,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType ServiceGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 1895768393" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.</source>
-          <target state="translated">Locally authored SKR03/SKR04-based subset, reference year 2026. No official chart data is imported.</target>
+          <source>DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.</source>
+          <target state="translated">DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType SourceLbl</note>
         </trans-unit>
@@ -3250,8 +3322,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType TestGroupLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2902468460 - NamedType 3864731164" size-unit="char" translate="yes" xml:space="preserve">
-          <source>For sandbox trade tests only. This is not a complete DATEV chart or statutory report.</source>
-          <target state="translated">For sandbox trade tests only. This is not a complete DATEV chart or statutory report.</target>
+          <source>For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.</source>
+          <target state="translated">For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Finance Package Mgt - NamedType TestOnlyLbl</note>
         </trans-unit>
@@ -3332,6 +3404,156 @@
           <target state="translated">Payment setup, synthetic clearing bank or standard posting permissions are missing or changed. Review the company foundation; no bank data is sent.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Payment Processor - NamedType SetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1312882223" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The packaged posting setup data is missing or damaged. Reinstall the app.</source>
+          <target state="translated">The packaged posting setup data is missing or damaged. Reinstall the app.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType DataErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3632508958" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 is missing, blocked or not a posting account.</source>
+          <target state="translated">Account %1 is missing, blocked or not a posting account.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueAccountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2660630215" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 has a posting type that contradicts its role.</source>
+          <target state="translated">Account %1 has a posting type that contradicts its role.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueConflictLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1662496767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General posting setup %1/%2 is missing.</source>
+          <target state="translated">General posting setup %1/%2 is missing.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = general business group, %2 = general product group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueGeneralLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3246897608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting group %1 is missing.</source>
+          <target state="translated">Posting group %1 is missing.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1354905723" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory posting setup for group %1 is missing.</source>
+          <target state="translated">Inventory posting setup for group %1 is missing.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = inventory posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3490484109" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 lacks its posting type or posting groups.</source>
+          <target state="translated">Account %1 lacks its posting type or posting groups.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueLinkLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1439234995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>System account %1 allows direct posting.</source>
+          <target state="translated">System account %1 allows direct posting.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueProtectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1880982052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1/%2 is missing.</source>
+          <target state="translated">VAT posting setup %1/%2 is missing.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business group, %2 = VAT product group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueVATLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3458440745" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account missing or blocked for %1.</source>
+          <target state="translated">Account missing or blocked for %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group combination</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType MissingAccountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2997444059" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting group %1 does not exist. %2</source>
+          <target state="translated">Posting group %1 does not exist. %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group, %2 = additional detail</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType MissingGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 921212076" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No permission for %1 %2.</source>
+          <target state="translated">No permission for %1 %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = table caption, %2 = record key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType NoPermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 919315257" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the permissions and the G/L accounts named here, then run the setup again.</source>
+          <target state="translated">Check the permissions and the G/L accounts named here, then run the setup again.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ProblemActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2993150994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting setup problems</source>
+          <target state="translated">Posting setup problems</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ProblemRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2921380941" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The finance setup is incomplete, so no dependent data is generated. %1 problems: %2</source>
+          <target state="translated">The finance setup is incomplete, so no dependent data is generated. %1 problems: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of problems, %2 = first problems</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SetupInvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3281443716" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only missing records are added. Existing and manual setup is never overwritten.</source>
+          <target state="translated">Only missing records are added. Existing and manual setup is never overwritten.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3337375434" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 records are created or assigned, %2 already exist, %3 existing records differ and stay unchanged, %4 could not be set up.</source>
+          <target state="translated">%1 records are created or assigned, %2 already exist, %3 existing records differ and stay unchanged, %4 could not be set up.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = created or assigned, %2 = existing, %3 = kept, %4 = failed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1467530243" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting groups and posting matrix (SKR03/SKR04)</source>
+          <target state="translated">Posting groups and posting matrix (SKR03/SKR04)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2863949066" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign the product posting group of these accounts manually if they are needed for direct posting.</source>
+          <target state="translated">Assign the product posting group of these accounts manually if they are needed for direct posting.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1519680548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 accounts could not be classified and keep their default group: %2</source>
+          <target state="translated">%1 accounts could not be classified and keep their default group: %2</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number, %2 = first account numbers</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3918077977" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accounts without a clear product group</source>
+          <target state="translated">Accounts without a clear product group</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3307191025" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The check only reports. Complete the named setup manually or run the setup again.</source>
+          <target state="translated">The check only reports. Complete the named setup manually or run the setup again.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2855983613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 of %2 checks found a problem: %3</source>
+          <target state="translated">%1 of %2 checks found a problem: %3</target>
+          <note from="Developer" annotates="general" priority="2">%1 = problems, %2 = checks, %3 = first problems</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationIssuesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 75498015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 checks passed. Accounts, groups, matrices and generated master data are consistent.</source>
+          <target state="translated">%1 checks passed. Accounts, groups, matrices and generated master data are consistent.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = number of checks</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationOkLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2637038986" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Validation of the posting setup</source>
+          <target state="translated">Validation of the posting setup</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationRequirementLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 945390612 - NamedType 2230233351" size-unit="char" translate="yes" xml:space="preserve">
           <source>The return order dimensions are blocked or required dimensions are missing. Review the customer, vendor and item defaults.</source>
@@ -3452,6 +3674,12 @@
           <target state="translated">Drugstore test: posted documents with stock build-up (small)</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstorePostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2678431905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Drugstore: company projects only (existing master data)</source>
+          <target state="translated">Drugstore: company projects only (existing master data)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DrugstoreProjectsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 2643894237" size-unit="char" translate="yes" xml:space="preserve">
           <source>Drugstore test: unposted documents (small)</source>
@@ -3608,6 +3836,12 @@
           <target state="translated">Training Partners</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType TrainingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2826879418" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Wholesale: company projects only (existing master data)</source>
+          <target state="translated">Wholesale: company projects only (existing master data)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType WholesaleProjectsLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 1892776461" size-unit="char" translate="yes" xml:space="preserve">
           <source>Wholesale company</source>
@@ -4557,11 +4791,23 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType PeriodChangedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2531880237 - NamedType 1284281024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The module %1 creates its data along new purchase documents. Select Purchasing and the process "With payments and application", or deselect the module.</source>
+          <target state="translated">The module %1 creates its data along new purchase documents. Select Purchasing and the process "With payments and application", or deselect the module.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = module name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType PurchaseModuleErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2531880237 - NamedType 1803812000" size-unit="char" translate="yes" xml:space="preserve">
           <source>Select a valid generation kind, executable modules and document quantities within the company limits. Existing company master data may be used without a source run.</source>
           <target state="translated">Select a valid generation kind, executable modules and document quantities within the company limits. Existing company master data may be used without a source run.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType RequestErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2531880237 - NamedType 2344049201" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The module %1 creates its data along new sales documents. Select Sales and the process "With payments and application", or deselect the module.</source>
+          <target state="translated">The module %1 creates its data along new sales documents. Select Sales and the process "With payments and application", or deselect the module.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = module name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Company Initialization - NamedType SalesModuleErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 603844782 - NamedType 4214633774" size-unit="char" translate="yes" xml:space="preserve">
           <source>Full company table for inspection/export, including existing data. Posted entries cannot be reimported through RapidStart.</source>
@@ -4904,6 +5150,24 @@
           <target state="translated">Company foundation</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FoundationLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 2309040879" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Exit full screen</source>
+          <target state="translated">Exit full screen</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenExitLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 120432547" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Open full screen</source>
+          <target state="translated">Open full screen</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenOpenLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 2914691537" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Full screen is not available in this browser or Business Central session.</source>
+          <target state="translated">Full screen is not available in this browser or Business Central session.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType FullscreenUnavailableLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3898954772 - NamedType 2698933906" size-unit="char" translate="yes" xml:space="preserve">
           <source>Generation: %1. Purchasing: %2; sales: %3. Master data source: %4.</source>
@@ -6927,6 +7191,54 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Process Coordinator - NamedType ContractErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 282344563" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company projects need at least one unblocked customer without foreign currency.</source>
+          <target state="translated">Company projects need at least one unblocked customer without foreign currency.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType CustomerErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 1981706351" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Projects with Tasks, Responsibilities and Progress</source>
+          <target state="translated">Company Projects with Tasks, Responsibilities and Progress</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType NameLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 3327902359" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Enter a usable project number series in Projects Setup before generating projects.</source>
+          <target state="translated">Enter a usable project number series in Projects Setup before generating projects.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType NumberSeriesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 315309378" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Read or write permission is missing for %1. Review standard project permissions.</source>
+          <target state="translated">Read or write permission is missing for %1. Review standard project permissions.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = table caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType PermissionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 217047905" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No usable general posting setup row is available for the project team. Complete the posting setup first.</source>
+          <target state="translated">No usable general posting setup row is available for the project team. Complete the posting setup first.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType PostingRowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 2714761632" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company project results are missing, changed or already recorded. Review the batch; uncertain work is not repeated.</source>
+          <target state="translated">Company project results are missing, changed or already recorded. Review the batch; uncertain work is not repeated.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType ResultErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 2685700126" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company projects require the captured project setup, the synthetic project team and an allowed posting period.</source>
+          <target state="translated">Company projects require the captured project setup, the synthetic project team and an allowed posting period.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType SetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2938844550 - NamedType 1676801253" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The unit of measure %1 for project hours is missing. Complete the company foundation first.</source>
+          <target state="translated">The unit of measure %1 for project hours is missing. Complete the company foundation first.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = unit of measure code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Generator - NamedType UnitErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3975767345 - NamedType 2714761632" size-unit="char" translate="yes" xml:space="preserve">
           <source>Project results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.</source>
           <target state="translated">Project results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.</target>
@@ -6944,6 +7256,12 @@
           <target state="translated">Total</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Project Processor - NamedType TotalLbl</note>
+        </trans-unit>
+        <trans-unit id="Enum 224228713 - EnumValue 2587550491 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Enum 224228713">
+          <source>Company Projects</source>
+          <target state="translated">Company Projects</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">EnumExtension BCSF Project Binding - EnumValue CompanyProjects - Property Caption</note>
         </trans-unit>
         <trans-unit id="Codeunit 1050560864 - NamedType 1422195362" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase posting did not produce the expected vendor, inventory and accounting evidence. Keep the batch blocked for review.</source>
@@ -8661,6 +8979,12 @@
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Frozen Modules - NamedType PlanningLbl</note>
         </trans-unit>
+        <trans-unit id="Page 2572083249 - NamedType 723428434" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Optional; 2, 5 or 8 company projects by data size, also without new documents</source>
+          <target state="translated">Optional; 2, 5 or 8 company projects by data size, also without new documents</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Frozen Modules - NamedType ProjectsScopeLbl</note>
+        </trans-unit>
         <trans-unit id="Page 2572083249 - NamedType 4114026249" size-unit="char" translate="yes" xml:space="preserve">
           <source>This module needs Business Central Premium objects that the current license or permissions do not provide.</source>
           <target state="translated">This module needs Business Central Premium objects that the current license or permissions do not provide.</target>
@@ -9176,6 +9500,12 @@
           <target state="translated">Items</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Enum BCSF Entity Type - EnumValue Item - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3731727281 - EnumValue 2328870583 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Company Projects</source>
+          <target state="translated">Company Projects</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Enum BCSF Entity Type - EnumValue Project - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 3731727281 - EnumValue 1156622152 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Purchase Credit Memos</source>

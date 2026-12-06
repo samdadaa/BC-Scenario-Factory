@@ -67,10 +67,40 @@ page 90141 "BCSF Frozen Modules"
     CurrPage.Update(false);
   end;
 
+  /// <summary>A transaction run on an initialized company offers only the optional modules.</summary>
+  internal procedure ShowOptionalOnly(OptionalOnly: Boolean)
+  var
+    ModuleType: Enum "BCSF Module Type";
+    Filters: Text;
+    Ordinal: Integer;
+  begin
+    Rec.FilterGroup(2);
+    Rec.SetRange(Module);
+    if OptionalOnly then begin
+      foreach Ordinal in ModuleType.Ordinals() do begin
+        ModuleType := "BCSF Module Type".FromInteger(Ordinal);
+        if Selection.IsFollowUpModule(ModuleType) then
+          if not (TempRequired.Get(Rec."Scenario Id", ModuleType) and TempRequired.Enabled) then begin
+            if Filters <> '' then
+              Filters += '|';
+            Filters += Format(Ordinal, 0, 9);
+          end;
+      end;
+      Rec.SetFilter(Module, Filters);
+    end;
+    Rec.FilterGroup(0);
+    if Rec.FindFirst() then;
+    CurrPage.Update(false);
+  end;
+
   internal procedure GetSelection(var TempModules: Record "BCSF Scenario Module" temporary)
   begin
     CurrPage.SaveRecord();
     TempModules.Copy(Rec, true);
+    // The optional-only view filter must not hide required modules from the caller.
+    TempModules.FilterGroup(2);
+    TempModules.SetRange(Module);
+    TempModules.FilterGroup(0);
   end;
 
   trigger OnAfterGetRecord()
@@ -84,7 +114,10 @@ page 90141 "BCSF Frozen Modules"
       if not CanSelect then
         ModuleScope := IncludedLbl
       else
-        ModuleScope := PlanningLbl;
+        if Rec.Module = Rec.Module::Projects then
+          ModuleScope := ProjectsScopeLbl
+        else
+          ModuleScope := PlanningLbl;
   end;
 
   var
@@ -96,5 +129,6 @@ page 90141 "BCSF Frozen Modules"
     IncludedLbl: Label 'Included in industry package';
     UnavailableScopeLbl: Label 'Not available: needs a Premium license or permissions';
     UnavailableErr: Label 'This module needs Business Central Premium objects that the current license or permissions do not provide.';
+    ProjectsScopeLbl: Label 'Optional; 2, 5 or 8 company projects by data size, also without new documents';
     PlanningLbl: Label 'Optional module; generates data in the follow-up stage';
 }

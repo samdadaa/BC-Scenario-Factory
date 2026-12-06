@@ -1,5 +1,6 @@
 namespace BCScenarioFactory.SetupManager;
 
+using Microsoft.Projects.Project.Setup;
 using BCScenarioFactory.Core;
 using BCScenarioFactory.DependencyManager;
 using BCScenarioFactory.ModuleRegistry;
@@ -59,7 +60,7 @@ codeunit 90226 "BCSF Setup Manager"
     TempTargets.SetFilter(Quantity, '>0');
     if TempTargets.FindSet() then
       repeat
-        PartnersOnly := PartnersOnly and (TempTargets.Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item, "BCSF Entity Type"::SalesQuote, "BCSF Entity Type"::SalesBlanketOrder, "BCSF Entity Type"::SalesOrder, "BCSF Entity Type"::SalesInvoice, "BCSF Entity Type"::PurchaseOrder]);
+        PartnersOnly := PartnersOnly and (TempTargets.Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item, "BCSF Entity Type"::SalesQuote, "BCSF Entity Type"::SalesBlanketOrder, "BCSF Entity Type"::SalesOrder, "BCSF Entity Type"::SalesInvoice, "BCSF Entity Type"::PurchaseOrder, "BCSF Entity Type"::Project]);
         NeedSales := NeedSales or (TempTargets.Module = "BCSF Module Type"::Sales);
         NeedPurchases := NeedPurchases or (TempTargets.Module = "BCSF Module Type"::Purchasing);
         NeedDocuments := NeedDocuments or Policy.IsDocument(TempTargets.Entity);
@@ -286,6 +287,7 @@ codeunit 90226 "BCSF Setup Manager"
     SalesSetup: Record "Sales & Receivables Setup";
     PurchaseSetup: Record "Purchases & Payables Setup";
     InventorySetup: Record "Inventory Setup";
+    JobsSetup: Record "Jobs Setup";
     TableId: Integer;
     FieldNo: Integer;
     PostedFieldNo: Integer;
@@ -355,6 +357,11 @@ codeunit 90226 "BCSF Setup Manager"
           FieldNo := PurchaseSetup.FieldNo("Credit Memo Nos.");
           PostedFieldNo := PurchaseSetup.FieldNo("Posted Credit Memo Nos.");
         end;
+      "BCSF Entity Type"::Project:
+        begin
+          TableId := Database::"Jobs Setup";
+          FieldNo := JobsSetup.FieldNo("Job Nos.");
+        end;
       else Error(TargetErr);
     end;
     CheckSeries(TableId, FieldNo, StartingDate, TempDiff);
@@ -364,7 +371,7 @@ codeunit 90226 "BCSF Setup Manager"
       if ReceiptFieldNo <> 0 then
         CheckSeries(TableId, ReceiptFieldNo, StartingDate, TempDiff);
     end;
-    if not (Target.Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item]) then
+    if not (Target.Entity in ["BCSF Entity Type"::Customer, "BCSF Entity Type"::Vendor, "BCSF Entity Type"::Item, "BCSF Entity Type"::Project]) then
       if Target.Module = "BCSF Module Type"::Sales then
         CheckTable(Database::"Sales Header", true, TempDiff)
       else
