@@ -98,9 +98,9 @@ codeunit 90701 "BCSF Chart Tests"
         Before.Add(Fields.Get(1));
     end;
 
-    ChartData.SyncChart(Mode, 'SFTEST', 'SFTESTD', 'SFTEST7', 'SFTEST0', true, TempDiff);
+    ChartData.SyncChart(Mode, 'SFTEST', 'SFTESTD', 'SFTEST7', 'SFTEST0', 'SFTESTF', 'SFTESTN', true, TempDiff);
     CountAfterFirst := Account.Count();
-    ChartData.SyncChart(Mode, 'SFTEST', 'SFTESTD', 'SFTEST7', 'SFTEST0', true, TempDiff);
+    ChartData.SyncChart(Mode, 'SFTEST', 'SFTESTD', 'SFTEST7', 'SFTEST0', 'SFTESTF', 'SFTESTN', true, TempDiff);
     Assert(Account.Count() = CountAfterFirst, 'A second run must not create accounts.');
 
     Account.Get(PreexistingNo);
@@ -144,6 +144,8 @@ codeunit 90701 "BCSF Chart Tests"
     CreateProductGroups('SFTESTD', 'SFTEST', 19, VATProduct, GenProduct);
     CreateProductGroups('SFTEST7', 'SFTEST7', 7, VATProduct, GenProduct);
     CreateProductGroups('SFTEST0', 'SFTEST0', 0, VATProduct, GenProduct);
+    CreateProductGroups('SFTESTF', 'SFTESTF', 0, VATProduct, GenProduct);
+    CreateProductGroups('SFTESTN', 'SFTESTN', 0, VATProduct, GenProduct);
   end;
 
   local procedure CreateProductGroups(GenCode: Code[20]; VATCode: Code[20]; Rate: Decimal; var VATProduct: Record "VAT Product Posting Group"; var GenProduct: Record "Gen. Product Posting Group")

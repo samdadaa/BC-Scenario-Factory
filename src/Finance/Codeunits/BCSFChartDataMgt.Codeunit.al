@@ -14,7 +14,7 @@ codeunit 90409 "BCSF Chart Data Mgt"
   Access = Internal;
 
   /// <summary>Checks (Write = false) or applies (Write = true) the missing chart accounts. Existing accounts stay untouched.</summary>
-  internal procedure SyncChart(Mode: Enum "BCSF Finance Mode"; DomesticGroup: Code[20]; ServiceGroup: Code[20]; ReducedGroup: Code[20]; ZeroGroup: Code[20]; Write: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
+  internal procedure SyncChart(Mode: Enum "BCSF Finance Mode"; DomesticGroup: Code[20]; ServiceGroup: Code[20]; ReducedGroup: Code[20]; ZeroGroup: Code[20]; FreeGroup: Code[20]; NotTaxableGroup: Code[20]; Write: Boolean; var TempDiff: Record "BCSF Setup Diff" temporary)
   var
     Account: Record "G/L Account";
     FinanceMgt: Codeunit "BCSF Finance Package Mgt";
@@ -54,7 +54,7 @@ codeunit 90409 "BCSF Chart Data Mgt"
         if Write then begin
           if not CanInsert then
             Error(PermissionErr);
-          InsertAccount(Fields, DomesticGroup, ServiceGroup, ReducedGroup, ZeroGroup);
+          InsertAccount(Fields, DomesticGroup, ServiceGroup, ReducedGroup, ZeroGroup, FreeGroup, NotTaxableGroup);
         end;
       end;
     end;
@@ -101,7 +101,7 @@ codeunit 90409 "BCSF Chart Data Mgt"
       Error(DataErr, ChartKey(Mode));
   end;
 
-  local procedure InsertAccount(Fields: List of [Text]; DomesticGroup: Code[20]; ServiceGroup: Code[20]; ReducedGroup: Code[20]; ZeroGroup: Code[20])
+  local procedure InsertAccount(Fields: List of [Text]; DomesticGroup: Code[20]; ServiceGroup: Code[20]; ReducedGroup: Code[20]; ZeroGroup: Code[20]; FreeGroup: Code[20]; NotTaxableGroup: Code[20])
   var
     Account: Record "G/L Account";
     Link: Text;
@@ -139,6 +139,17 @@ codeunit 90409 "BCSF Chart Data Mgt"
           begin
             VATProduct := ReducedGroup;
             GenProduct := ReducedGroup;
+          end;
+        'F':
+          begin
+            // Tax exempt: own VAT product group, the general product group of the zero rate carries the accounts.
+            VATProduct := FreeGroup;
+            GenProduct := ZeroGroup;
+          end;
+        'N':
+          begin
+            VATProduct := NotTaxableGroup;
+            GenProduct := ZeroGroup;
           end;
         else begin
           VATProduct := ZeroGroup;

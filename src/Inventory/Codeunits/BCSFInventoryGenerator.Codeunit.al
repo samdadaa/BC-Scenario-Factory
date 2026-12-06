@@ -138,6 +138,8 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     Masters: Codeunit "BCSF Item Masters";
     Registry: Codeunit "BCSF Record Registry";
     Contract: Codeunit "BCSF Contract JSON";
+    GenProduct: Code[20];
+    VATProduct: Code[20];
     Numbers: Codeunit "No. Series";
     Rules: Codeunit "BCSF Partner Rules";
     Settings: JsonObject;
@@ -156,8 +158,9 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     Item.Validate(Type, Item.Type::Inventory);
     Item.Validate(Description, CopyStr(Contract.GetText(Values, 'description'), 1, MaxStrLen(Item.Description)));
     Item.Validate("Costing Method", Item."Costing Method"::FIFO);
-    Item.Validate("Gen. Prod. Posting Group", CopyStr(Contract.GetCode(Settings, 'genProduct'), 1, MaxStrLen(Item."Gen. Prod. Posting Group")));
-    Item.Validate("VAT Prod. Posting Group", CopyStr(Contract.GetCode(Settings, 'vatProduct'), 1, MaxStrLen(Item."VAT Prod. Posting Group")));
+    Setup.GetItemGroups(Settings, Values, GenProduct, VATProduct);
+    Item.Validate("Gen. Prod. Posting Group", GenProduct);
+    Item.Validate("VAT Prod. Posting Group", VATProduct);
     Item.Validate("Inventory Posting Group", CopyStr(Contract.GetCode(Settings, 'inventoryGroup'), 1, MaxStrLen(Item."Inventory Posting Group")));
     Item.Insert(true);
     ParentId := Registry.RegisterResult(RunId, 'ITEM', LogicalKey, 'ITEM', BatchId, Item.RecordId(), NoParent);
@@ -256,6 +259,8 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     Masters: Codeunit "BCSF Item Masters";
     Relations: Codeunit "BCSF Item Relations";
     Rules: Codeunit "BCSF Partner Rules";
+    GenProduct: Code[20];
+    VATProduct: Code[20];
     Values: JsonObject;
     Settings: JsonObject;
     RunId: Guid;
@@ -285,8 +290,9 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
       Item.TestField("Purch. Unit of Measure", Contract.GetText(Settings, 'packUnit'));
       Item.TestField("Sales Unit of Measure", Item."Base Unit of Measure");
       Item.TestField("Inventory Posting Group", Contract.GetText(Settings, 'inventoryGroup'));
-      Item.TestField("Gen. Prod. Posting Group", Contract.GetText(Settings, 'genProduct'));
-      Item.TestField("VAT Prod. Posting Group", Contract.GetText(Settings, 'vatProduct'));
+      Setup.GetItemGroups(Settings, Values, GenProduct, VATProduct);
+      Item.TestField("Gen. Prod. Posting Group", GenProduct);
+      Item.TestField("VAT Prod. Posting Group", VATProduct);
       Item.TestField("Item Category Code", Catalog.CategoryCode(RunId, CopyStr(Contract.GetCode(Values, 'category'), 1, 10)));
       Item.TestField(Blocked, false);
       Item.TestField(Type, Item.Type::Inventory);

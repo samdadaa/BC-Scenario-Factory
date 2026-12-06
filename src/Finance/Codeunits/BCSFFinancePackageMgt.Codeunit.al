@@ -96,6 +96,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
     var
         TempDiff: Record "BCSF Setup Diff" temporary;
         ChartData: Codeunit "BCSF Chart Data Mgt";
+        PostingSetup: Codeunit "BCSF Posting Setup Mgt";
         Guard: Codeunit "BCSF Environment Guard";
         Mode: Enum "BCSF Finance Mode";
     begin
@@ -105,7 +106,25 @@ codeunit 90400 "BCSF Finance Package Mgt"
         Guard.EnsureCanConfigure(CompanyName());
         if not HasSetupWritePermission(Database::"G/L Account", true) then
             exit;
-        ChartData.SyncChart(Mode, GetTestPostingGroup(Mode), ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), true, TempDiff);
+        PostingSetup.EnsureGroups(Mode, true);
+        ChartData.SyncChart(Mode, GetTestPostingGroup(Mode), ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), ExtraGroup(Mode, 'FREI'), ExtraGroup(Mode, 'OHNE'), true, TempDiff);
+        // SCF-FIN (SF-062): product groups, VAT/general matrix and partner groups; adds only what is missing.
+        PostingSetup.CompleteExisting(Mode);
+    end;
+
+    /// <summary>G/L account numbers of the package roles (bank, receivables, sales, ...). They keep the groups the package gave them.</summary>
+    internal procedure GetPackageAccountNos(Mode: Enum "BCSF Finance Mode"; var AccountNos: List of [Code[20]])
+    var
+        TempDiff: Record "BCSF Setup Diff" temporary;
+        Nos: Dictionary of [Code[20], Code[20]];
+        AccountNo: Code[20];
+    begin
+        Clear(AccountNos);
+        if not (Mode in [Mode::SKR03, Mode::SKR04]) then
+            exit;
+        BuildAccounts(Mode, Nos, false, false, TempDiff);
+        foreach AccountNo in Nos.Values() do
+            AccountNos.Add(AccountNo);
     end;
 
     procedure CheckInitialization(Mode: Enum "BCSF Finance Mode")
@@ -225,6 +244,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
         SetupManager: Codeunit "BCSF Setup Manager";
         ExistingFoundation: Codeunit "BCSF Demo Partner Setup";
         ChartData: Codeunit "BCSF Chart Data Mgt";
+        PostingSetup: Codeunit "BCSF Posting Setup Mgt";
         AccountNos: Dictionary of [Code[20], Code[20]];
         GroupCode: Code[20];
         ReportPrefix: Code[6];
@@ -254,7 +274,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
             Ledger.LockTable();
         AllowCreate := Ledger.IsEmpty();
         if Package.Get(PackageKeyTok) then begin
-            if (Package.Mode <> Mode) or (Package."Reference Year" <> 2026) or not (Package.Version in ['1.0.0', '2.0.0', '3.0.0', VersionTok]) then begin
+            if (Package.Mode <> Mode) or (Package."Reference Year" <> 2026) or not (Package.Version in ['1.0.0', '2.0.0', '3.0.0', '4.0.0', VersionTok]) then begin
                 if Write then
                     Error(ApplyBlockedErr);
                 SetupManager.AddFinding(TempDiff, Format(Mode), true, DifferentPackageLbl, ResolveLbl);
@@ -284,8 +304,11 @@ codeunit 90400 "BCSF Finance Package Mgt"
         GenProduct(GroupCode, Write, AllowCreate, TempDiff);
         InventoryGroup(GroupCode, Write, AllowCreate, TempDiff);
         // Order of the extended setup: posting groups, then G/L accounts linked to them, then the VAT and general posting matrices.
-        if IsExtended(Mode) then
+        if IsExtended(Mode) then begin
             ExtendedGroups(Mode, Write, AllowCreate, TempDiff);
+            // The product groups of the central posting setup must exist before the accounts that refer to them.
+            PostingSetup.EnsureGroups(Mode, Write);
+        end;
         BuildAccounts(Mode, AccountNos, Write, AllowCreate, TempDiff);
         CustomerGroup(GroupCode, AccountNos.Get('AR'), Write, AllowCreate, TempDiff);
         VendorGroup(GroupCode, AccountNos.Get('AP'), Write, AllowCreate, TempDiff);
@@ -300,7 +323,9 @@ codeunit 90400 "BCSF Finance Package Mgt"
         if IsExtended(Mode) then begin
             ExtendedGeneralMatrix(Mode, AccountNos, Write, AllowCreate, TempDiff);
             // Complete DATEV chart (SF-061): after the groups and matrices it links to; independent of package size and of posted entries.
-            ChartData.SyncChart(Mode, GroupCode, ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), Write, TempDiff);
+            ChartData.SyncChart(Mode, GroupCode, ExtraGroup(Mode, 'DIENST'), ExtraGroup(Mode, 'ERM'), ExtraGroup(Mode, 'NULL'), ExtraGroup(Mode, 'FREI'), ExtraGroup(Mode, 'OHNE'), Write, TempDiff);
+            // SCF-FIN (SF-062): remaining posting groups, account assignment, VAT and general matrix; after the chart accounts exist.
+            PostingSetup.Complete(Mode, Write, TempDiff);
         end;
         InventoryMatrix('', GroupCode, AccountNos.Get('STOCK'), AccountNos.Get('INTERIMSTOCK'), Write, AllowCreate, TempDiff);
         if Inventory.ReadPermission() then
@@ -326,7 +351,24 @@ codeunit 90400 "BCSF Finance Package Mgt"
     local procedure IsExtended(Mode: Enum "BCSF Finance Mode"): Boolean
     begin
         // Version 4.0.0 adds the posting group set, linked accounts and matrices below. Companies with 3.0.0 stay as they are.
+        exit((Mode in [Mode::SKR03, Mode::SKR04]) and (GetVersion(Mode) in ['4.0.0', VersionTok]));
+    end;
+
+    /// <summary>
+    /// Version 5.0.0 (SF-063) corrects the initial finance setup: business groups on the package accounts, purpose specific product groups
+    /// for the package expense accounts, no stock or sales accounts on pure expense groups. Companies with 4.0.0 keep their expected values.
+    /// </summary>
+    internal procedure IsCorrected(Mode: Enum "BCSF Finance Mode"): Boolean
+    begin
         exit((Mode in [Mode::SKR03, Mode::SKR04]) and (GetVersion(Mode) = VersionTok));
+    end;
+
+    /// <summary>The reduced rate (7 %) product group of the extended package, empty for packages without it.</summary>
+    internal procedure GetReducedRateGroup(Mode: Enum "BCSF Finance Mode"): Code[20]
+    begin
+        if IsExtended(Mode) then
+            exit(ExtraGroup(Mode, 'ERM'));
+        exit('');
     end;
 
     local procedure GroupSuffix(Mode: Enum "BCSF Finance Mode"): Code[2]
@@ -370,6 +412,11 @@ codeunit 90400 "BCSF Finance Package Mgt"
                 begin
                     PostingType := PostingType::Purchase;
                     GenProduct := ExtraGroup(Mode, 'DIENST');
+                    if IsCorrected(Mode) then
+                        if RoleCode = 'OFFICE' then
+                            GenProduct := ExtraGroup(Mode, 'BUERO')
+                        else
+                            GenProduct := ExtraGroup(Mode, 'SONSTIGES');
                     VATProduct := GetTestPostingGroup(Mode);
                     exit(true);
                 end;
@@ -378,6 +425,11 @@ codeunit 90400 "BCSF Finance Package Mgt"
                     PostingType := PostingType::Purchase;
                     GenProduct := ExtraGroup(Mode, 'NULL');
                     VATProduct := ExtraGroup(Mode, 'NULL');
+                    if IsCorrected(Mode) then begin
+                        // Rent is the purpose; letting of real estate is tax exempt unless the landlord opted for tax.
+                        GenProduct := ExtraGroup(Mode, 'RAUMKOSTEN');
+                        VATProduct := ExtraGroup(Mode, 'FREI');
+                    end;
                     exit(true);
                 end;
             'PURCH7':
@@ -399,6 +451,8 @@ codeunit 90400 "BCSF Finance Package Mgt"
                     PostingType := PostingType::Sale;
                     GenProduct := ExtraGroup(Mode, 'NULL');
                     VATProduct := ExtraGroup(Mode, 'NULL');
+                    if IsCorrected(Mode) then
+                        VATProduct := ExtraGroup(Mode, 'FREI');
                     exit(true);
                 end;
         end;
@@ -530,9 +584,13 @@ codeunit 90400 "BCSF Finance Package Mgt"
         BusinessCodes.Add(ExtraGroup(Mode, 'DRITT'));
         BusinessCodes.Add('');
         foreach Business in BusinessCodes do begin
-            GenMatrix(Business, ExtraGroup(Mode, 'DIENST'), Nos.Get('SALES'), Nos.Get('EXPENSE'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+            // From 5.0.0 the service and zero rate groups are pure expense/revenue groups without stock accounts; the posting
+            // setup completion (BCSF Posting Setup Mgt) creates their rows from the central data.
+            if not IsCorrected(Mode) then
+                GenMatrix(Business, ExtraGroup(Mode, 'DIENST'), Nos.Get('SALES'), Nos.Get('EXPENSE'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
             GenMatrix(Business, ExtraGroup(Mode, 'ERM'), Nos.Get('SALES7'), Nos.Get('PURCH7'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
-            GenMatrix(Business, ExtraGroup(Mode, 'NULL'), Nos.Get('SALES0'), Nos.Get('RENT'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
+            if not IsCorrected(Mode) then
+                GenMatrix(Business, ExtraGroup(Mode, 'NULL'), Nos.Get('SALES0'), Nos.Get('RENT'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
         end;
         // Goods (19%) for the EU and third country partners; the domestic and blank rows already exist.
         GenMatrix(ExtraGroup(Mode, 'EU'), Domestic, Nos.Get('SALES'), Nos.Get('PURCHASES'), Nos.Get('COST'), Nos.Get('ACCRUAL'), Write, AllowCreate, TempDiff);
@@ -636,15 +694,21 @@ codeunit 90400 "BCSF Finance Package Mgt"
         MatchFields.Add(Expected.FieldNo("Direct Posting"));
         MatchFields.Add(Expected.FieldNo(Blocked));
         MatchFields.Add(Expected.FieldNo("Gen. Posting Type"));
-        MatchFields.Add(Expected.FieldNo("Gen. Bus. Posting Group"));
-        MatchFields.Add(Expected.FieldNo("Gen. Prod. Posting Group"));
-        MatchFields.Add(Expected.FieldNo("VAT Bus. Posting Group"));
-        MatchFields.Add(Expected.FieldNo("VAT Prod. Posting Group"));
+        // The posting groups are compared only for the older packages. From 4.0.0 on, the group assignment is part of the creation
+        // (5.0.0 also sets the business groups); a companion checks the result and companies with 4.0.0 stay compatible.
+        if not IsExtended(Mode) then begin
+            MatchFields.Add(Expected.FieldNo("Gen. Bus. Posting Group"));
+            MatchFields.Add(Expected.FieldNo("Gen. Prod. Posting Group"));
+            MatchFields.Add(Expected.FieldNo("VAT Bus. Posting Group"));
+            MatchFields.Add(Expected.FieldNo("VAT Prod. Posting Group"));
+        end;
         MatchFields.Add(Expected.FieldNo("Debit/Credit"));
         if NeedsInsert(Expected, MatchFields, Write, AllowCreate, TempDiff)
         then begin
             Expected.Validate(Name, AccountName);
             if HasLink then begin
+                if IsCorrected(Mode) then
+                    Expected.Validate("Gen. Bus. Posting Group", GetTestPostingGroup(Mode));
                 Expected.Validate("Gen. Prod. Posting Group", LinkGenProduct);
                 Expected.Validate("VAT Prod. Posting Group", LinkVATProduct);
             end;
@@ -1054,7 +1118,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
         ReportLine(PL, 20000, 'COGS', CostLbl, Pick(Nos, 'PURCHASES,PURCH7,COST'), false, Write, AllowCreate, TempDiff);
         ReportLine(PL, 30000, 'OPEX', ExpenseLbl, Pick(Nos, 'EXPENSE,OFFICE,RENT'), false, Write, AllowCreate, TempDiff);
         ReportLine(PL, 40000, 'RESULT', ProfitLbl, 'SALES+COGS+OPEX', true, Write, AllowCreate, TempDiff);
-        if GetVersion(GetAppliedModeForPrefix(Prefix)) in ['3.0.0', VersionTok] then
+        if GetVersion(GetAppliedModeForPrefix(Prefix)) in ['3.0.0', '4.0.0', VersionTok] then
             BuildOperatingReport(Prefix, PLCol, Nos, Write, AllowCreate, TempDiff);
         Report(BS, BSCol, BalanceLbl, Write, AllowCreate, TempDiff);
         Report(PL, PLCol, IncomeLbl, Write, AllowCreate, TempDiff);
@@ -1634,7 +1698,7 @@ codeunit 90400 "BCSF Finance Package Mgt"
         OperatingLbl: Label 'Operating statement (limited test scope)';
         GrossLbl: Label 'Gross operating result';
         ReconcileLbl: Label 'Reconciliation difference (expected zero)';
-        VersionTok: Label '4.0.0', Locked = true;
+        VersionTok: Label '5.0.0', Locked = true;
         PackageLbl: Label '%1 / reference year %2 / package version %3', Comment = '%1 = package name, %2 = reference year, %3 = package version';
         SourceLbl: Label 'DATEV standard chart of accounts 2026 (SKR03 article 11174, SKR04 article 11175) with the packaged accounts, posting groups and matrices.';
         TestOnlyLbl: Label 'For sandbox tests only. The posting groups, matrices and reports cover the supported trade scenarios, not statutory reporting.';

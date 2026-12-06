@@ -2818,6 +2818,131 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Payment Processor - NamedType SetupErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1312882223" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The packaged posting setup data is missing or damaged. Reinstall the app.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType DataErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3632508958" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 is missing, blocked or not a posting account.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueAccountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2660630215" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 has a posting type that contradicts its role.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueConflictLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1662496767" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General posting setup %1/%2 is missing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = general business group, %2 = general product group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueGeneralLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3246897608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting group %1 is missing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1354905723" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory posting setup for group %1 is missing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = inventory posting group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueInventoryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3490484109" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account %1 lacks its posting type or posting groups.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueLinkLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1439234995" size-unit="char" translate="yes" xml:space="preserve">
+          <source>System account %1 allows direct posting.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = G/L account no.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueProtectedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1880982052" size-unit="char" translate="yes" xml:space="preserve">
+          <source>VAT posting setup %1/%2 is missing.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = VAT business group, %2 = VAT product group</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType IssueVATLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3458440745" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Account missing or blocked for %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group combination</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType MissingAccountLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2997444059" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting group %1 does not exist. %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = posting group, %2 = additional detail</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType MissingGroupLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 921212076" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No permission for %1 %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = table caption, %2 = record key</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType NoPermissionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 919315257" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check the permissions and the G/L accounts named here, then run the setup again.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ProblemActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2993150994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting setup problems</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ProblemRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2921380941" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The finance setup is incomplete, so no dependent data is generated. %1 problems: %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of problems, %2 = first problems</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SetupInvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3281443716" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Only missing records are added. Existing and manual setup is never overwritten.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3337375434" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 records are created or assigned, %2 already exist, %3 existing records differ and stay unchanged, %4 could not be set up.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = created or assigned, %2 = existing, %3 = kept, %4 = failed</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1467530243" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posting groups and posting matrix (SKR03/SKR04)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType SummaryRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2863949066" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Assign the product posting group of these accounts manually if they are needed for direct posting.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 1519680548" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 accounts could not be classified and keep their default group: %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number, %2 = first account numbers</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3918077977" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Accounts without a clear product group</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType UnclassifiedRequirementLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 3307191025" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The check only reports. Complete the named setup manually or run the setup again.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationActionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2855983613" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 of %2 checks found a problem: %3</source>
+          <note from="Developer" annotates="general" priority="2">%1 = problems, %2 = checks, %3 = first problems</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationIssuesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 75498015" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 checks passed. Accounts, groups, matrices and generated master data are consistent.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of checks</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationOkLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1327502335 - NamedType 2637038986" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Validation of the posting setup</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Posting Setup Mgt - NamedType ValidationRequirementLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 945390612 - NamedType 2230233351" size-unit="char" translate="yes" xml:space="preserve">
           <source>The return order dimensions are blocked or required dimensions are missing. Review the customer, vendor and item defaults.</source>
           <note from="Developer" annotates="general" priority="2"></note>

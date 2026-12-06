@@ -118,3 +118,29 @@ Details und Grenzen: [DATEV_CHART.md](DATEV_CHART.md). Alle Fälle jeweils für 
 | MT-110 | MwSt. 7 % und 19 % | Einkauf Sachkonto 3108/5908 (7 %) und 3106/5906 (19 %); Verkauf Erlöse 7 % und 19 %. | Sätze 7 % und 19 % korrekt berechnet und auf die jeweiligen Vor-/Umsatzsteuerkonten gebucht; 0 %-Konto (z. B. 3109/5909) ohne Steuerposten. |  |
 | MT-111 | Kreditorenzahlung, Ausgleich, Gutschrift | Gebuchte Einkaufsrechnung per Zahlungsbuchblatt bezahlen und ausgleichen; zu einer weiteren Rechnung eine Einkaufsgutschrift mit Sachkonto buchen. | Posten ausgeglichen; Gutschrift storniert Aufwand und Vorsteuer entsprechend. |  |
 | MT-112 | Geschützte Konten | Direktbuchung versuchen auf Sammelkonto (SKR03 1400/1600, SKR04 1200/3300), Vorsteuerkonto (1576/1406), Bestandskonto (3980/1140), Anlagenkonto (z. B. 0200 bzw. SKR04 0400) und Sondersteuerkonto (z. B. SKR03 3120 bzw. SKR04 5920) in Buchblatt und Sachkontozeile. | Jeweils Fehlermeldung, Direktbuchung nicht zulässig; keine Buchung. |  |
+| MT-113 | Einkaufsrechnung Artikel | Rechnung mit Artikel (WAREN 19 %) und Sachkonto 4930/6815 buchen. Jeweils mit SKR03 und SKR04. | Keine Matrix-/Gruppenfehler; Sachposten, MwSt.-Posten 19 % und Kreditorenposten korrekt. |  |
+| MT-114 | Gemischt 7 %/19 % | Rechnung mit Zeilen 7 % und 19 % (z. B. 3300 und 3400). Jeweils mit SKR03 und SKR04. | Zwei MwSt.-Posten mit passenden Vorsteuerkonten. |  |
+| MT-115 | Steuerfrei / nicht steuerbar | Zeile mit MwSt.-Produktgruppe FREI bzw. OHNE buchen (Kreditor INLAND). Jeweils mit SKR03 und SKR04. | Kein MwSt.-Betrag; Identifier BCSFFREI/BCSFNST. |  |
+| MT-116 | Fracht/Verpackung/Dienstleistung | Zeilen mit Konten 3800/5800, 4710/6710, 4950/6825 buchen. Jeweils mit SKR03 und SKR04. | Alle buchbar ohne Zusatzeinrichtung. |  |
+| MT-117 | Einkaufsgutschrift, Bestellung | Gutschrift und Bestellung mit Wareneingang und Rechnung. Jeweils mit SKR03 und SKR04. | Gegenbuchung auf Einkaufs-/Gutschriftskonto. |  |
+| MT-118 | IG-Erwerb | Kreditor mit MwSt.-Geschäftsgruppe IGE0x, Produktgruppe INLAND0x buchen. Jeweils mit SKR03 und SKR04. | Reverse Charge 19 %: Vorsteuer 1574/1404 und Umsatzsteuer 1774/3804. |  |
+| MT-119 | Reverse Charge § 13b | Kreditor mit Geschäftsgruppe 13B0x buchen. Jeweils mit SKR03 und SKR04. | Vorsteuer 1577/1407, Umsatzsteuer 1787/3837. |  |
+| MT-120 | Verkauf | Verkaufsrechnung mit Artikel, Sachkonto, gemischt; Gutschrift; steuerfreie Lieferung (EU0x/FREI0x). Jeweils mit SKR03 und SKR04. | Erlös-, MwSt.- und Debitorenposten korrekt. |  |
+| MT-121 | Zahlung mit Skonto | Kreditoren- und Debitorenzahlung mit Skonto und Ausgleich. Jeweils mit SKR03 und SKR04. | Skonto auf 3700/5700 bzw. 8700/4700. |  |
+| MT-122 | Umbuchungen | Sachkonten- und Bankumbuchung im Buchblatt; Lagerbuchung/Lagerwertregulierung. Jeweils mit SKR03 und SKR04. | Buchbar; Matrixzeilen vorhanden. |  |
+| MT-123 | Stabilität | Einrichtung wiederholen, in Bestandsmandant nachrüsten, Pakete klein/mittel/groß, Vorschau prüfen. Jeweils mit SKR03 und SKR04. | Keine Duplikate; Vorschau zeigt Zusammenfassung und Prüfung ohne Probleme. |  |
+| MT-124 | Regression | Bestehende gebuchte Großhandels-/Drogerieläufe starten. Jeweils mit SKR03 und SKR04. | Unverändertes Verhalten. |  |
+
+## SF-063 — Initiale Finanzeinrichtung 5.0.0 (nicht ausgeführt)
+
+Je frischer Mandant SKR03 und SKR04, Paketgröße Klein/Mittel/Groß. Vorab: Initialisierung läuft ohne Abbruchfehler; Vorschau zeigt keine harten Befunde.
+
+| ID | Prüfung | Erwartung |
+| --- | --- | --- |
+| MT-125 | Rollenkonten (4120, 4300, 4400, 5300, 5400, 6300, 6310, 6815; SKR03-Entsprechungen) | Geschäftsgruppe gesetzt; 6815 BUERO, 6310 RAUMKOSTEN, 6300 SONSTIGES |
+| MT-126 | Einkauf: Bürobedarf, Beratung, Versicherung (steuerfrei), Bankgebühren, Porto, gemischt 7 %/19 %, Gutschrift, Bestellung | Beleg buchbar; Sach- und MwSt.-Posten korrekt (Versicherung ohne MwSt.) |
+| MT-127 | Einkauf IG-Erwerb, Reverse Charge, Einfuhr-USt (Full VAT auf 1588/1433) | Steuer- und Vorsteuerposten korrekt |
+| MT-128 | Verkauf: Ware 19 %/7 %, Dienstleistung, steuerfrei, Gutschrift, FRACHT/FREMDLEISTUNG | Erlöse, Gutschriftenkonto = Verkaufskonto |
+| MT-129 | FiBu-Buchung, Umbuchung, Zahlung, Skonto, Rundung, Lagerbuchung | Reine FiBu-Konten nicht in Belegen wählbar; keine Fehler |
+| MT-130 | Drogerie: Halsbonbons/Tiersnack/Kauknochen | ERM-Gruppen, 7 % im Beleg |
+| MT-131 | Regression: bestehender 4.0.0-Mandant | Keine Abweichungsmeldung, keine Änderung |

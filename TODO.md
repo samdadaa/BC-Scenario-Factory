@@ -110,6 +110,8 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-058](#sf-058) | P2 | Zur Prüfung | Dashboard in drei Ansichten (Generierung, Mandantendaten, Läufe), Detail-Overlay, kompakter Kopf; native Abnahme offen; Kompaktierung 26.11.2026 (Logo, einzeiliger Kopf, kleinere Karten/Kacheln, flache Laufliste) lokal geprüft, nativ offen |
 | [SF-059](#sf-059) | P2 | Offen | Branchenpaket E-Commerce/Einzelhandel (Drogerie, 10 % Retouren, Varianten, Lager): Spezifikation und Umsetzung offen; Großhandel-Daten dürfen nicht wiederverwendet werden |
 | [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
+| [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
+| [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
 
 
 ## Ticketdetails
@@ -1117,6 +1119,29 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 - [ ] **Offen:** AL-Build (nicht möglich: Compiler benötigt .NET 10), XLIFF-Sync, AL-Tests, alle Buchungsszenarien nativ (SKR03/SKR04, Klein/Groß, Bestandsfirma, Rechte), Stichproben der Bezeichnungen gegen das PDF, Unterkategorien (nicht gesetzt), DATEV-Ausgabe 2027 (nicht ausgewertet).
 
 **Abnahme:** [ ] Menschliche Abnahme offen; **nicht kompiliert, nicht ausgeführt**. Die Daten dürfen nicht öffentlich weitergegeben werden (DATEV-Nachdruckvermerk).
+
+### SF-062 — SCF-FIN: Vollständige Buchungsgruppen- und MwSt.-Einrichtung für SKR03 und SKR04
+**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-060, SF-061 · Nutzerauftrag 06.12.2026
+
+**Ausgangslage/Ziel:** Konten aus den CSV-Kontenrahmen hatten nur grobe Gruppen (`DIENST`/`ERM`/`NULL`), es fehlten Produktgruppen für Kostenarten, MwSt.-Zeilen für steuerfrei/nicht steuerbar/Reverse Charge/IG-Erwerb, Buchungsmatrixzeilen und Skonto-/Rundungskonten; Lesewerk warnte bei vorgeschlagenen Konten.
+**Umsetzung:** Zentrale Datei `Resources/Charts/PostingSetup.csv`, Codeunit `BCSF Posting Setup Mgt` (90410), Einhängepunkte in `Inspect` und `SyncChartAccounts` (nachträgliche Ergänzung bestehender 4.0.0-Mandanten). Nur Ergänzung, keine Überschreibung, paketgrößenunabhängig. Details, Grenzen und Zu-prüfen-Punkte: [POSTING_SETUP.md](docs/POSTING_SETUP.md).
+**Querschnitt:** Dashboard unverändert; Workflow kein neuer Schritt (Vorschau der Finanzeinrichtung zeigt Zusammenfassung/Prüfung); Stammdaten werden nur geprüft, nicht geändert; Einrichtung wie beschrieben; Übersetzungen `Translations/sf062.de.json` (XLIFF-Sync nach Build offen). Vorlagen: keine Änderung nötig.
+
+- [x] CSV-Zuordnung, Codeunit, Berechtigungssatz, Prüfskript `scripts/check_posting_setup.py` (lokal bestanden: Kontenbezüge, Regelabdeckung), Tests `BCSFPostingSetupTests` (90702, vier Tests), DE-Texte, Dokumentation.
+- [ ] **Offen:** AL-Build (.NET 10 fehlt), XLIFF-Sync (`check_translations.py` schlägt bis zum Build erwartungsgemäß fehl), AL-Tests, alle Buchungsszenarien aus dem Ticket (Einkauf, Verkauf, Zahlung/Skonto, Umbuchung, IG-Erwerb, Reverse Charge, Lager) mit SKR03 und SKR04, jede Paketgröße, Bestandsmandant, Rechte, Lesewerk-Gegenprobe. Fachliche Freigabe der Konten für Skonto/Rundung/Einfuhr-USt.
+- Nicht umgesetzt: Verkaufsseitige IGL-/Ausfuhrkonten in der Matrix, 5 %/16 %-Sätze, Währungskonten über vorhandene Währungen hinaus.
+
+**Abnahme:** [ ] Menschliche Abnahme offen; nicht kompiliert, nicht ausgeführt.
+
+### SF-063 — SCF-FIN: Stabilisierung und fachliche Korrektur der initialen Finanzbuchhaltungseinrichtung
+**Status:** Erledigt · **Priorität:** P1 · **Abhängigkeiten:** SF-060–SF-062 · Nutzerauftrag 06.12.2026 (Export eines neuen SKR04-Mandanten)
+
+Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SETUP.md#sf-063--stabilisierung-der-initialen-finanzeinrichtung-paketversion-500). Paketversion **5.0.0** nur für neu initialisierte Mandanten; keine Reparatur, keine Migration, keine neuen Seiten. Querschnitt: Dashboard unverändert; Workflow unverändert (Initialisierung bricht bei unvollständiger Einrichtung klar ab); Stammdaten: Drogerie 7-%-Familien; Übersetzungen `sf062.de.json` (eine neue Meldung); Vorlagen unverändert.
+
+- [x] Ursachen identifiziert; Geschäftsgruppen der Paketkonten; BUERO/RAUMKOSTEN/SONSTIGES; Zweck/Steuer getrennt (`reclassify.py`, FiBu-/Beleg-/Statistik-/Systemkonten); FREI/OHNE verwendet; DIENST/NULL ohne Lagerkonten; Direktkosten/Gutschriftenkonten; Einfuhr-USt als Full VAT; strikte Prüfung vor der Generierung; Drogerie-Artikel mit 7 %.
+- [ ] **Offen:** Build, XLIFF-Sync, AL-Tests, alle Buchungstests (Einkauf/Verkauf/FiBu/Regression, SKR03+SKR04, alle Paketgrößen), Unterkategorien, EU-/Drittland-Partner und steuerfreie Leistungsartikel (nicht umgesetzt), Zeilenauswertung des Exports.
+
+**Abnahme:** [x] Menschliche Abnahme durch den Nutzer am 06.12.2026 (Rückmeldung: funktioniert). Die restlichen offenen Punkte (EU-/Drittland-Partner, Unterkategorien) bleiben bestehen.
 
 ### Detaillierte Arbeitspakete für bereits bestehende offene Modultickets
 

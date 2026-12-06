@@ -98,6 +98,11 @@ codeunit 90493 "BCSF Drugstore Catalog"
     Result.Add('description', Brand + ' ' + FamilyName + ' ' + Line + ' ' + Content);
     Result.Add('family', Family);
     Result.Add('category', Group);
+    // Food-like families (sweets, pet food) are taxed with the reduced rate; all other drugstore articles with the regular rate.
+    if Family in [16, 21, 24] then
+      Result.Add('vatRate', 7)
+    else
+      Result.Add('vatRate', 19);
     Result.Add('cost', Cost);
     Result.Add('price', Round(Cost * (145 + (Family mod 4) * 8) / 100, 0.01));
     Result.Add('packQuantity', PackQuantity);

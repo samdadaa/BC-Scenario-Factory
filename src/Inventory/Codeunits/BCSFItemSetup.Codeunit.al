@@ -2,6 +2,7 @@ namespace BCScenarioFactory.Inventory;
 
 using BCScenarioFactory.Core;
 using BCScenarioFactory.DataGeneration;
+using BCScenarioFactory.Finance;
 using BCScenarioFactory.ScenarioManagement;
 using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
@@ -88,6 +89,7 @@ codeunit 90478 "BCSF Item Setup"
       CodeValue := VAT."VAT Prod. Posting Group";
     end;
     Settings.Add('vatProduct', CodeValue);
+    AddReducedRate(Scenario, Settings);
     if Scenario."Item Vendor No." <> '' then begin
       Supplier.SecurityFiltering(SecurityFilter::Disallowed);
       Supplier.Get(Scenario."Item Vendor No.");
@@ -96,6 +98,56 @@ codeunit 90478 "BCSF Item Setup"
       Settings.Add('secondVendorSystemId', Format(Supplier.SystemId, 0, 4));
     end;
     Settings.Add('postingFingerprint', PostingFingerprint(Settings));
+  end;
+
+  /// <summary>
+  /// Articles of reduced-rate families (value vatRate = 7) take the reduced-rate product groups of the package. Only for the defaults
+  /// of the extended package and only when its general and VAT matrix rows exist; selected groups are never replaced.
+  /// </summary>
+  local procedure AddReducedRate(Scenario: Record "BCSF Scenario"; var Settings: JsonObject)
+  var
+    General: Record "General Posting Setup";
+    VAT: Record "VAT Posting Setup";
+    FinanceMgt: Codeunit "BCSF Finance Package Mgt";
+    Contract: Codeunit "BCSF Contract JSON";
+    Reduced: Code[20];
+    GenReduced: Text;
+    VATReduced: Text;
+  begin
+    if (Scenario."Profile Code" = 'ECOMMERCE') and (Scenario."Item Product Group" = '') and (Scenario."Item VAT Product Group" = '') then begin
+      Reduced := FinanceMgt.GetReducedRateGroup(FinanceMgt.GetAppliedMode());
+      General.SecurityFiltering(SecurityFilter::Disallowed);
+      VAT.SecurityFiltering(SecurityFilter::Disallowed);
+      if (Reduced <> '') and General.Get(Contract.GetCode(Settings, 'genBus'), Reduced) and VAT.Get(Contract.GetCode(Settings, 'vatBus'), Reduced) then
+        if (VAT."VAT %" = 7) and (VAT."VAT Calculation Type" = VAT."VAT Calculation Type"::"Normal VAT") then begin
+          GenReduced := Reduced;
+          VATReduced := Reduced;
+        end;
+    end;
+    Settings.Add('genProductReduced', GenReduced);
+    Settings.Add('vatProductReduced', VATReduced);
+  end;
+
+  /// <summary>General and VAT product group of an article: the reduced-rate groups for reduced-rate articles, otherwise the run defaults.</summary>
+  procedure GetItemGroups(Settings: JsonObject; Values: JsonObject; var GenProduct: Code[20]; var VATProduct: Code[20])
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+    Token: JsonToken;
+  begin
+    GenProduct := CopyStr(Contract.GetCode(Settings, 'genProduct'), 1, MaxStrLen(GenProduct));
+    VATProduct := CopyStr(Contract.GetCode(Settings, 'vatProduct'), 1, MaxStrLen(VATProduct));
+    if not Values.Get('vatRate', Token) then
+      exit;
+    if Token.AsValue().AsInteger() <> 7 then
+      exit;
+    if not Settings.Get('genProductReduced', Token) then
+      exit;
+    if (Token.AsValue().AsText() = '') or not Settings.Get('vatProductReduced', Token) then
+      exit;
+    if Token.AsValue().AsText() = '' then
+      exit;
+    GenProduct := CopyStr(Contract.GetCode(Settings, 'genProductReduced'), 1, MaxStrLen(GenProduct));
+    VATProduct := CopyStr(Contract.GetCode(Settings, 'vatProductReduced'), 1, MaxStrLen(VATProduct));
   end;
 
   local procedure ResolveLocation(SelectedCode: Code[10]; WithBins: Boolean): Code[10]
@@ -275,6 +327,13 @@ codeunit 90478 "BCSF Item Setup"
       CheckAccount(General."Purch. Account") + '|' + CheckAccount(General."COGS Account") + '|';
     VAT.TestField("VAT Calculation Type", VAT."VAT Calculation Type"::"Normal VAT");
     Result += CheckAccount(VAT."Purchase VAT Account") + '|' + CheckAccount(VAT."Sales VAT Account") + '|' + Format(VAT."VAT %", 0, 9);
+    if Settings.Contains('genProductReduced') then
+      if Contract.GetText(Settings, 'genProductReduced') <> '' then begin
+        General.Get(Contract.GetCode(Settings, 'genBus'), Contract.GetCode(Settings, 'genProductReduced'));
+        VAT.Get(Contract.GetCode(Settings, 'vatBus'), Contract.GetCode(Settings, 'vatProductReduced'));
+        Result += '|' + CheckAccount(General."Sales Account") + '|' + CheckAccount(General."Purch. Account") + '|' +
+          CheckAccount(VAT."Purchase VAT Account") + '|' + CheckAccount(VAT."Sales VAT Account") + '|' + Format(VAT."VAT %", 0, 9);
+      end;
     if not Contract.GetBoolean(Settings, 'generatedVendors') then begin
       Result += '|' + ExistingVendorFingerprint(Settings, false);
       Result += '|' + ExistingVendorFingerprint(Settings, true);
