@@ -112,6 +112,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
 | [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
+| [SF-065](#sf-065) | P1 | Zur Prüfung | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; kompiliert, nicht nativ geprüft |
 | [SF-064](#sf-064) | P1 | Zur Prüfung | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; kompiliert, nicht nativ geprüft |
 
 
@@ -1205,3 +1206,29 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 - [ ] Menschliche Abnahme; erst danach Erledigt.
 
 **Testprotokoll:** [TESTS.md](docs/TESTS.md#sf-064--prüfstand).
+
+<a name="sf-065"></a>
+
+### SF-065 — Projektlebenszyklus und realistische Projektszenarien
+
+**Status:** Zur Prüfung · **Priorität:** P1
+**Abhängigkeiten:** SF-064 · **Betroffene Module:** Projects, DataGeneration (Registry-Skipform), Core (Prüftext, Berechtigung)
+
+**Ausgangslage (Bestandsanalyse):** Alle Ressourcenstunden waren reine Budgetzeilen, fakturierbar war nur eine Artikelzeile (Erlöse von wenigen Euro). Keine Kapazitäten, immer dieselbe Projektleitung, keine Einkäufe/Rechnungen, Szenarien unterschieden sich nur im Fortschritt.
+
+**Umgesetzt:**
+- Szenarien je Projekt: 1 laufend, 2 kritisch (überfällig, Budgetüberschreitung, negative Planmarge, offene verspätete Bestellung), 3 abgeschlossen mit Gewinn, 4 Planung, 5 abgeschlossen mit Verlust, 6 Handlungsbedarf, 7 Angebot, 8 intern ohne Erlös. Klein = 1–2, Mittel = 1–5, Groß = 1–8.
+- Kundenprojekte mit kombinierten Budget-/fakturierbaren Zeilen; wöchentliche Ressourcenplanung je Arbeitspaket; wechselnde Projektleitung; Ressourcengruppen.
+- Standard-Ressourcenkapazitäten (40/30/20 Stunden je Woche, Mo–Fr) für die acht `BCSF-PRJ`-Ressourcen; vorhandene Tage bleiben unverändert.
+- Material nur bei Projekten mit physischen Gütern; projektbezogene Bestellung (offen, teilweise oder vollständig geliefert und berechnet).
+- Fakturierung über `Job Create-Invoice` und Standardbuchung; ungebuchte Stufe: Bestellung und Rechnungsentwurf. Unpassende Einrichtung führt zu dokumentiertem Skip (`PROJPURCH-SKIP`, `PROJBILL-SKIP`).
+- Generatorversion 2: vor dem Update geplante, noch offene Projektläufe müssen neu gestartet werden.
+- Startvorlagen geprüft: unverändert nutzbar; Buchungen nur mit gesetzter Verkaufs- und Einkaufsfreigabe.
+
+**Nicht umgesetzt (offen):** Zeitblätter; Gutschriften; Dokumentanhänge; Feld *Project Manager* (benötigt BC-Benutzer); externe und Maschinenressourcen; zusätzliche Projekttypen; Einkauf von Dienstleistungen; Summen für Kosten/Erlöse im Monitor (nur Datensätze und Skips). Materialartikel stammen aus dem vorhandenen Sortiment und sind fachlich nicht auf das Projekt abgestimmt.
+
+- [x] App und Test-App lokal kompiliert, XLIFF synchronisiert und geprüft.
+- [ ] AL-Tests ausführen (Codeunit 90703).
+- [ ] Native Prüfung MT-140..MT-148 in der Sandbox (SKR03 und SKR04).
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+

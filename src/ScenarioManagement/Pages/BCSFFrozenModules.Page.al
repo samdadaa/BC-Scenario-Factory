@@ -29,6 +29,9 @@ page 90141 "BCSF Frozen Modules"
               Error(UnavailableErr);
             if SelectionMode and TempRequired.Get(Rec."Scenario Id", Rec.Module) and TempRequired.Enabled then
               Rec.TestField(Enabled, true);
+            // Stored at once: the wizard reads the shared buffer without saving the (possibly hidden) part.
+            if SelectionMode then
+              Rec.Modify();
           end;
         }
         field(CompanyScope; ModuleScope)
@@ -95,7 +98,7 @@ page 90141 "BCSF Frozen Modules"
 
   internal procedure GetSelection(var TempModules: Record "BCSF Scenario Module" temporary)
   begin
-    CurrPage.SaveRecord();
+    // No CurrPage.SaveRecord: on the filtered, not yet shown part it tries to insert the current row a second time.
     TempModules.Copy(Rec, true);
     // The optional-only view filter must not hide required modules from the caller.
     TempModules.FilterGroup(2);

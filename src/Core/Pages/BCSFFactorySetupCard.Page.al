@@ -594,8 +594,8 @@ page 90101 "BCSF Factory Setup Card"
     ModulesHint: Text;
     OptionalHintLbl: Label 'Add optional modules to the initialized company. Company projects work on their own; deselect Purchasing and Sales for a projects-only run. Other modules need new purchase or sales documents with payments and application.';
     ProjectsReviewLbl: Label ' Company projects: %1, with phases, sub tasks and responsible persons.', Comment = '%1 = number of projects';
-    ProjectsPostedLbl: Label ' Project hours are posted so that standard Business Central shows the progress.';
-    ProjectsPlannedLbl: Label ' Projects are planned only; choose a posting process to see progress.';
+    ProjectsPostedLbl: Label ' Project hours, material purchases and invoices are posted so that standard Business Central shows cost, revenue and progress.';
+    ProjectsPlannedLbl: Label ' Projects get plans and resource capacities without postings; choose a posting process to see actual cost and revenue.';
     ModulesHintLbl: Label 'Wholesale requires Sales, Purchasing, Inventory and the shared Finance foundation. Select optional modules; they generate data in the follow-up stage of the company package.';
     OpenAsWorkflow: Boolean;
     WizardStep: Integer;

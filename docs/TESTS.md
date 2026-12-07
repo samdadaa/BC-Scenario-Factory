@@ -1055,3 +1055,7 @@ Lokal ausgeführt: `python3 -I scripts/check_posting_setup.py` (OK), Editor-Diag
 ## SF-064 — Prüfstand
 
 Lokal ausgeführt: AL-Kompilierung der App und von `tests/SF019` mit dem installierten BC-28-Compiler (keine Fehler), XLIFF-Sync und `check_translations.py` (PASS, 1669 Einträge), `check_template_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und Partnerkatalogprüfung. `check_inventory_contracts.py`, `check_modular_contracts.py`, `check_purchase_contracts.py` und die Paketprüfung schlagen wie im Ausgangsstand fehl. **Nicht ausgeführt:** AL-Tests, neue Testobjekte (nicht beauftragt), native Prüfung MT-132..MT-139.
+
+## SF-065 — Prüfstand
+
+Lokal ausgeführt: AL-Kompilierung der App und von `tests/SF019` (mit `BCSFTESTS`; nur mit auf „Sam Da“ angepasstem Publisher in einer temporären Kopie, weil `tests/SF019/app.json` noch „Default Publisher“ nennt und die App ihre Interna dafür nicht freigibt), XLIFF-Sync, `check_translations.py`, `check_template_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py`, `check_sales_contracts.py` (bestanden). `check_inventory_contracts.py`, `check_modular_contracts.py` und `check_purchase_contracts.py` schlagen wie im Ausgangsstand fehl. **Nicht ausgeführt:** AL-Tests (neue Codeunit 90703 prüft nur die Szenarioregeln), native Prüfung MT-140..MT-148.

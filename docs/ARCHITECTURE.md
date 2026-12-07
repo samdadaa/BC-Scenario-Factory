@@ -264,3 +264,7 @@ Nutzer bestätigt vollständige Tabellen einschließlich Fremddaten. Bereitstell
 ## SF-064 – Unternehmensprojekte
 
 `PROJECT.COMPANY` läuft über Registry, Planner, Snapshot, Queue und Checkpoints wie die übrigen Generatoren. Beim Snapshot werden Ressourcen `BCSF-PRJ1`..`8` vorbereitet und Nummernserie, Buchungsfreigabe sowie bis zu 20 vorhandene Debitoren, Kreditoren und Artikel erfasst; im Lauf erzeugte Stämme haben Vorrang. Abhängigkeiten auf Debitor, Kreditor und Artikel bestehen nur, wenn der Lauf diese Ziele enthält. Je Projekt eine Arbeitseinheit: Projekt, 17 Aufgaben, Planungszeilen und optional Verbrauchsbuchung über *Job Jnl.-Post Line*; Herkunft je Artefakt in der Record Registry. Kataloginhalt in `BCSF Project Catalog`. Der Folgeprozessor `BCSF Project Processor` (Kundenprojekte) bleibt davon unabhängig. Generator-Checkliste SF-042: Wiederanlauf, Rechte und Last sind nativ noch nicht nachgewiesen (MT-138).
+
+## SF-065 – Datenfluss Unternehmensprojekte
+
+Je Projekt in einer Batch-Transaktion ohne Commit: Kapazität ergänzen → Projekt, Aufgaben, Planungszeilen → Projektbestellung (Standardbuchung verbraucht das Material) → Ressourcenstunden (`Job Jnl.-Post Line`) → Rechnung (`Job Create-Invoice`, `Sales-Post`) → Abschluss. Projekte mit Stundenüberschreitung nutzen keine Verbrauchsverknüpfung, damit der Standard das Budget nicht anhebt. Jeder Buchung geht eine lesende Vorprüfung voraus.

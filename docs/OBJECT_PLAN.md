@@ -428,3 +428,10 @@ Keine neuen Tabellen/Seiten; [additiver Datenvertrag](MODULAR_GENERATION.md).
 | Projects | 90497 | Enum Extension | BCSF Project Binding | `src/Projects/EnumExtensions/BCSFProjectBinding.EnumExt.al` |
 
 Zusätzlich Enum-Wert 11 `Project` in `BCSF Entity Type` und Wert 90495 in `BCSF Generator Type`. Keine neuen Tabellen oder Seiten.
+
+## SF-065 – reale Ergänzungen
+
+| Modul | ID | Typ | Objekt | Pfad |
+| --- | --- | --- | --- | --- |
+| Projects | 90498 | Codeunit | BCSF Project Transactions | `src/Projects/Codeunits/BCSFProjectTransactions.Codeunit.al` |
+| Tests | 90703 | Codeunit | BCSF Project Scenario Tests | `tests/SF019/BCSFProjectScenarioTests.Codeunit.al` |

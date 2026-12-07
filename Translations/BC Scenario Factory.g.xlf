@@ -1039,12 +1039,12 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProcessesLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 88624692" size-unit="char" translate="yes" xml:space="preserve">
-          <source> Projects are planned only; choose a posting process to see progress.</source>
+          <source> Projects get plans and resource capacities without postings; choose a posting process to see actual cost and revenue.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPlannedLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 1229403455" size-unit="char" translate="yes" xml:space="preserve">
-          <source> Project hours are posted so that standard Business Central shows the progress.</source>
+          <source> Project hours, material purchases and invoices are posted so that standard Business Central shows cost, revenue and progress.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ProjectsPostedLbl</note>
         </trans-unit>

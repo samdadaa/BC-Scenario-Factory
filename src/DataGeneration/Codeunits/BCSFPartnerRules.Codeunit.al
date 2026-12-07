@@ -380,7 +380,11 @@ codeunit 90256 "BCSF Partner Rules"
       Error(ExecutionErr);
     Step.Get(RunId, Contract.GetCode(Target, 'entityCode'));
     Step.TestField("Generator Code", GeneratorCode);
-    Step.TestField("Generator Version", '1');
+    // Company projects declare version 2 (SF-065); all other shared generators are still version 1.
+    if GeneratorCode = 'PROJECT.COMPANY' then
+      Step.TestField("Generator Version", '2')
+    else
+      Step.TestField("Generator Version", '1');
     Step.TestField("Contract Version", 1);
     Step.TestField("Work Units", Contract.GetInteger(Target, 'quantity'));
     Step.TestField("Module Code", Contract.GetCode(Target, 'moduleCode'));

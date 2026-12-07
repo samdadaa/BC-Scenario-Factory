@@ -19,6 +19,69 @@ codeunit 90496 "BCSF Project Catalog"
     exit(8);
   end;
 
+  /// <summary>
+  /// Life cycle per project: 1 running, 2 critical, 3 completed profitable, 4 planning, 5 completed with loss,
+  /// 6 needs attention, 7 quote, 8 internal. The small package already contains a healthy and a critical project.
+  /// </summary>
+  procedure Scenario(LogicalKey: Integer): Integer
+  begin
+    exit(1 + ((LogicalKey - 1) mod ProjectsPerIndustry()));
+  end;
+
+  /// <summary>Target progress in percent: 100 is finished, 0 is not started yet.</summary>
+  procedure Progress(Scenario: Integer): Integer
+  begin
+    exit(Pick(Scenario, '60,90,100,0,100,80,0,45'));
+  end;
+
+  /// <summary>Actual hours in percent of the planned hours of the finished work.</summary>
+  procedure UsagePercent(Scenario: Integer): Integer
+  begin
+    exit(Pick(Scenario, '95,140,92,0,145,125,0,100'));
+  end;
+
+  /// <summary>Resource sales price in percent of the unit cost. Below 100 is a negative planned margin; 0 is not billable.</summary>
+  procedure PricePercent(Scenario: Integer): Integer
+  begin
+    exit(Pick(Scenario, '180,95,190,170,110,125,175,0'));
+  end;
+
+  /// <summary>Share of the finished billable work that is invoiced.</summary>
+  procedure InvoicedPercent(Scenario: Integer): Integer
+  begin
+    exit(Pick(Scenario, '50,30,100,0,100,0,0,0'));
+  end;
+
+  /// <summary>Planned hours per working day and work package; overlapping projects create the high and over utilisation.</summary>
+  procedure DailyHours(Scenario: Integer): Integer
+  begin
+    exit(Pick(Scenario, '4,7,4,3,4,6,3,2'));
+  end;
+
+  /// <summary>Only projects with physical goods get material and project purchases; software or consulting projects never do.</summary>
+  procedure HasMaterial(ProfileCode: Text; Scenario: Integer): Boolean
+  begin
+    if ProfileCode = 'ECOMMERCE' then
+      exit(Scenario in [2, 4, 5, 7]);
+    exit(Scenario in [1, 8]);
+  end;
+
+  procedure LeadRole(LogicalKey: Integer): Integer
+  begin
+    exit(Pick(1 + ((LogicalKey - 1) mod TeamSize()), '1,2,4,7,3,5,6,8'));
+  end;
+
+  /// <summary>Capacity per working day: full time, 30 hours (marketing) and 20 hours (finance) per week.</summary>
+  procedure CapacityHours(Role: Integer): Decimal
+  begin
+    exit(Pick(Role, '8,8,8,8,8,6,4,8'));
+  end;
+
+  local procedure Pick(Index: Integer; Values: Text) Value: Integer
+  begin
+    Evaluate(Value, SelectStr(Index, Values));
+  end;
+
   procedure PersonName(Role: Integer): Text[100]
   begin
     exit(CopyStr(SelectStr(Role, 'Julia Brandt,Mehmet Arslan,Sabine Krüger,Tobias Wagner,Nadine Hoffmann,Lukas Becker,Claudia Neumann,Daniel Schulz'), 1, 100));

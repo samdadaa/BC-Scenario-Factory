@@ -156,6 +156,9 @@ codeunit 90252 "BCSF Record Registry"
         (Entry."Table Id" = Database::"Purch. Inv. Header") and (Entry."Node Code" = 'PURCHASE.ORDER')) or
         ((Entry."Skip Reason Code" in ['COVERED', 'SOURCE']) and (Entry."Artifact Code" = 'PLANNING-SKIP') and
         (Entry."Table Id" = Database::"Sales Invoice Header") and (Entry."Node Code" in ['SALES.ORDER', 'SALES.INVOICE'])) or
+        // Company projects: purchase or billing rejected by read-only preflight before the posting.
+        ((Entry."Skip Reason Code" = 'SOURCE') and (Entry."Artifact Code" in ['PROJPURCH-SKIP', 'PROJBILL-SKIP']) and
+        (Entry."Table Id" = Database::Job) and (Entry."Node Code" = 'PROJECT')) or
         // Optional modules: a read-only preflight rejected the case before any write.
         ((Entry."Skip Reason Code" in ['SOURCE', 'STOCK']) and (Entry."Artifact Code" in ['ASSET-SKIP', 'WHSE-SKIP', 'PRODUCTION-SKIP', 'RETURN-SKIP']) and
         (Entry."Table Id" = Database::"Purch. Inv. Header") and (Entry."Node Code" = 'PURCHASE.ORDER')) or

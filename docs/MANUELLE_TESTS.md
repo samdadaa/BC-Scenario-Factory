@@ -157,3 +157,18 @@ Je frischer Mandant SKR03 und SKR04, Paketgröße Klein/Mittel/Groß. Vorab: Ini
 | MT-137 | Optionale Module bei Bewegungsdaten ohne die nötigen Belege wählen | Verständliche Fehlermeldung vor dem Start; mit Belegen und Folgeprozessstufe startet der Lauf |
 | MT-138 | Erstinitialisierung mit Modul Projekte; Wiederaufnahme nach Pause; Dashboard | Projekte nach Stammdaten, keine Duplikate, Fortschritt und Drilldown korrekt |
 | MT-139 | Startvorlagen „nur Unternehmensprojekte“; Oberfläche DE/EN | Vorlagen nutzbar (Fortschritt nur mit gesetzter Verkaufs- und Einkaufsbuchungsfreigabe); keine fehlenden Übersetzungen |
+
+## SF-065 — Projektlebenszyklus (nicht ausgeführt)
+
+| ID | Prüfung | Erwartung |
+| --- | --- | --- |
+| MT-140 | Paket Groß, gebucht, je SKR03 und SKR04 | 8 Projekte mit unterschiedlichen Szenarien; Lauf ohne Fehler; Skips mit Ursache nachvollziehen |
+| MT-141 | Projektkarte und Planungszeilen | Kundenprojekte mit plausiblen Budgetkosten und Vertragserlösen; internes Projekt ohne Erlös; Termine im Projektzeitraum |
+| MT-142 | Ressourcenkapazität und Verfügbarkeit | Kapazität je Werktag; freie, normale und überlastete Wochen aus Planungszeilen erkennbar |
+| MT-143 | Abgeschlossene Projekte | Eines mit positiver, eines mit negativer Marge aus Projektposten; voll fakturiert |
+| MT-144 | Kritisches Projekt | Ist-Kosten über Budget für die erledigten Pakete, Enddatum überschritten, offene verspätete Bestellung, teilfakturiert |
+| MT-145 | Projekteinkauf | Offene, teil- und vollgelieferte Bestellungen mit Projekt und Aufgabe; keine doppelten Planungszeilen oder Verbräuche |
+| MT-146 | Ungebuchte Stufe bzw. Stufe ohne Belege | Ungebucht: Bestellungen und Rechnungsentwurf, keine Posten. Ohne Belege: nur Planung und Kapazität |
+| MT-147 | Zweiter Lauf im selben Mandanten | Neue Projekte, keine doppelten Kapazitätstage |
+| MT-148 | Klein und Mittel, Drogerie und Großhandel; Assistent DE/EN | 2 bzw. 5 vollständige Projekte; Prüftexte übersetzt |
+| MT-149 | Fehlerkorrektur Modulliste: Erzeugungsart Bewegungsdaten wählen, Weiter/Zurück, Projekte an- und abwählen, Start (Großhandel und Drogerie) | Keine Meldung „Datensatz existiert bereits in Szenariomodul“; Modulauswahl bleibt erhalten |
