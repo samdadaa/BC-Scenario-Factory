@@ -33,6 +33,7 @@ codeunit 90478 "BCSF Item Setup"
     Supplier: Record Vendor;
     Contract: Codeunit "BCSF Contract JSON";
     Catalog: Codeunit "BCSF Item Catalog";
+    Consulting: Codeunit "BCSF Consulting Catalog";
     CodeValue: Code[20];
   begin
     Target.SetRange("Scenario Id", Scenario."Scenario Id");
@@ -44,8 +45,14 @@ codeunit 90478 "BCSF Item Setup"
     Inventory.Get();
     Settings.Add('version', 1);
     Settings.Add('series', Inventory."Item Nos.");
-    Settings.Add('baseUnit', DefaultCode(Scenario."Item Base Unit", 'STK'));
-    Settings.Add('packUnit', DefaultCode(Scenario."Item Pack Unit", 'KRT'));
+    // Consulting services are billed per hour (STD); the piece unit is only the required second unit of the shared item contract.
+    if Consulting.Supports(Scenario."Profile Code", Scenario."Profile Version") then begin
+      Settings.Add('baseUnit', DefaultCode(Scenario."Item Base Unit", 'STD'));
+      Settings.Add('packUnit', DefaultCode(Scenario."Item Pack Unit", 'STK'));
+    end else begin
+      Settings.Add('baseUnit', DefaultCode(Scenario."Item Base Unit", 'STK'));
+      Settings.Add('packUnit', DefaultCode(Scenario."Item Pack Unit", 'KRT'));
+    end;
     Settings.Add('location', ResolveLocation(Scenario."Item Location Code", Catalog.UsesBins(Scenario."Profile Code")));
     Settings.Add('bins', Catalog.UsesBins(Scenario."Profile Code"));
     Settings.Add('vendor', Scenario."Item Vendor No.");
@@ -397,7 +404,8 @@ codeunit 90478 "BCSF Item Setup"
     VendorCount: Integer;
   begin
     if not ((Contract.GetText(Context, 'profileCode') = 'TRADE') and (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) and
-      not ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) then
+      not ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) and
+      not ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4')) then
       exit(ResolveVendor(Context, 1));
     if not Contract.GetBoolean(ReadSettings(Context), 'generatedVendors') then
       exit(ResolveVendor(Context, 1));

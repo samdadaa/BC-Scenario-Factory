@@ -7642,8 +7642,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
-          <target state="translated">Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel und Drogerie (Einzelhandel) sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.</target>
+          <source>Select an implemented company package. Wholesale, drugstore retail and consulting are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
+          <target state="translated">Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel) und Beratung sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -7792,8 +7792,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType PostingErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 3052855244" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select Small, Medium or Large for the supported wholesale package.</source>
-          <target state="translated">Klein, Mittel oder Groß für das unterstützte Großhandelspaket wählen.</target>
+          <source>Select Small, Medium or Large for the selected industry package.</source>
+          <target state="translated">Klein, Mittel oder Groß für das gewählte Branchenpaket wählen.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType SizeErr</note>
         </trans-unit>
@@ -9562,8 +9562,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PostingMixDrugstoreLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale,Drugstore</source>
-          <target state="translated">Großhandel,Drogerie</target>
+          <source>Wholesale,Drugstore,Consulting</source>
+          <target state="translated">Großhandel,Drogerie,Beratung</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
         </trans-unit>
@@ -10016,6 +10016,78 @@
           <target state="translated">Unternehmensprojekte</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Enum BCSF Entity Type - EnumValue Project - Property Caption</note>
+        </trans-unit>
+      <trans-unit id="Page 1896398021 - NamedType 912177710" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Planned sales quotes: %1; blanket orders: %2; sales orders: %3; sales invoices: %4. Services are never posted; there are no purchase orders. Revenue is posted through the company projects.</source>
+          <target state="translated"> Geplante Verkaufsangebote: %1; Rahmenaufträge: %2; Verkaufsaufträge: %3; Verkaufsrechnungen: %4. Dienstleistungen werden nicht gebucht; es gibt keine Einkaufsbestellungen. Erlöse werden über die Unternehmensprojekte gebucht.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = quotes, %2 = blanket orders, %3 = orders, %4 = invoices</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingDocumentsLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting</source>
+          <target state="translated">Beratung</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 997127152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.</source>
+          <target state="translated">Beratung benötigt Verkauf, Einkauf, Lager (Dienstleistungen), Projekte und die gemeinsame Finanzbasis. Wählen Sie weitere optionale Module; sie erzeugen Daten in der Folgeprozessstufe des Unternehmenspakets.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingModulesHintLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 1182775353" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Payments and application are not available for the consulting package. Select a different process.</source>
+          <target state="translated"> Zahlungen und Ausgleich sind für das Beratungspaket nicht verfügbar. Wählen Sie einen anderen Prozess.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingPaymentsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3645000870" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: master data (small)</source>
+          <target state="translated">Beratung-Test: Stammdaten (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3309648057" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: posted project hours and invoices (small)</source>
+          <target state="translated">Beratung-Test: gebuchte Projektstunden und Rechnungen (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3904152004" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting: company projects only (existing master data)</source>
+          <target state="translated">Beratung: nur Unternehmensprojekte (vorhandene Stammdaten)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingProjectsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 1840779576" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: unposted offers, orders and project plans (small)</source>
+          <target state="translated">Beratung-Test: ungebuchte Angebote, Aufträge und Projektplanung (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingUnpostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting company</source>
+          <target state="translated">Beratungsunternehmen</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType ConsultingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 228853348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.</source>
+          <target state="translated">Das Beratungspaket bucht Projektstunden und Projektrechnungen, erzeugt aber keine Zahlungen oder Ausgleiche. Wählen Sie Stammdaten, ungebuchte Belege oder gebuchte Belege.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType ConsultingPaymentsErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 501636605 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The consulting service catalog contains %1 distinct services; item number %2 exceeds it. Select a smaller package size.</source>
+          <target state="translated">Der Beratungskatalog enthält %1 eindeutige Leistungen; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = requested item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Consulting Catalog - NamedType CapacityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting</source>
+          <target state="translated">Beratung</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType ConsultingLbl</note>
         </trans-unit>
       </group>
     </body>

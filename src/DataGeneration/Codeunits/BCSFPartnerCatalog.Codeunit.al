@@ -59,6 +59,15 @@ codeunit 90257 "BCSF Partner Catalog"
         Company := SelectStr((Index mod 32) + 1, DrugCompanyNamesENTok) + ' ' +
           Activity(Context, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
     end else
+    if IsConsulting(Context) then begin
+      // Clients come from many industries, vendors are software, staffing and service suppliers of a consultancy.
+      if German then
+        Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
+          ConsultingActivity(Entity, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
+      else
+        Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
+          ConsultingActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
+    end else
     if German then
       Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
         Activity(Context, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
@@ -74,6 +83,13 @@ codeunit 90257 "BCSF Partner Catalog"
         Values.Replace('itemDescription', 'Shower gel');
       exit;
     end;
+    if IsConsulting(Context) then begin
+      if German then
+        Values.Replace('itemDescription', 'Prozessberatung ERP – Senior')
+      else
+        Values.Replace('itemDescription', 'Process consulting ERP – Senior');
+      exit;
+    end;
     if German then
       Values.Replace('itemDescription', 'Präzisionsverbinder')
     else
@@ -85,6 +101,25 @@ codeunit 90257 "BCSF Partner Catalog"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1'));
+  end;
+
+  procedure IsConsulting(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  local procedure ConsultingActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
+  begin
+    if Entity = 'VENDOR' then begin
+      if German then
+        exit(SelectStr((Index mod 8) + 1, ConsultingVendorDETok));
+      exit(SelectStr((Index mod 8) + 1, ConsultingVendorENTok));
+    end;
+    if German then
+      exit(SelectStr((Index mod 8) + 1, ConsultingClientDETok));
+    exit(SelectStr((Index mod 8) + 1, ConsultingClientENTok));
   end;
 
   procedure AddressValues(Context: JsonObject; Entity: Code[30]; LogicalKey: Integer; Role: Text): JsonObject
@@ -216,6 +251,10 @@ codeunit 90257 "BCSF Partner Catalog"
     DistributionENTok: Label 'Logistics,Goods Distribution,Warehouse Services,Distribution,Procurement,Specialist Distribution,Trade Logistics,Material Supply', Locked = true;
     EcommerceDETok: Label 'Onlinehandel,Direktvertrieb,Versandhandel,Digitalvertrieb,Einzelhandel,Onlineshop,Warenvertrieb,Handel', Locked = true;
     EcommerceENTok: Label 'Online Retail,Direct Sales,Mail Order,Digital Sales,Retail,Online Store,Distribution,Trading', Locked = true;
+    ConsultingClientDETok: Label 'Maschinenbau,Handel,Logistik,Medizintechnik,Energieversorgung,Bauwesen,Lebensmittelindustrie,Automobilzulieferer', Locked = true;
+    ConsultingClientENTok: Label 'Machinery,Retail,Logistics,Medical Devices,Energy Supply,Construction,Food Industry,Automotive Supply', Locked = true;
+    ConsultingVendorDETok: Label 'Softwarelizenzen,Personaldienstleistungen,Fachberatung,Cloud-Hosting,Schulungszentrum,Bürobedarf,Reisemanagement,Druckservice', Locked = true;
+    ConsultingVendorENTok: Label 'Software Licensing,Staffing Services,Specialist Consulting,Cloud Hosting,Training Centre,Office Supplies,Travel Management,Print Services', Locked = true;
     DrugActivitiesDETok: Label 'Drogeriebedarf,Kosmetikvertrieb,Körperpflege,Haushaltsbedarf,Hygieneartikel,Babybedarf,Tierbedarf,Gesundheitsprodukte', Locked = true;
     DrugActivitiesENTok: Label 'Drugstore Supplies,Cosmetics Distribution,Personal Care,Household Goods,Hygiene Products,Baby Supplies,Pet Supplies,Health Products', Locked = true;
     DrugCompanyNamesDETok: Label 'Lavendelhain,Seifenwerk,Klarwasser,Rosenblatt,Pflegehof,Mandelblüte,Duftgarten,Reinheim,Aloenau,Kamillental,Honigquell,Sanftwerk,Frischbach,Lindenduft,Veilchenau,Nordpflege,Birkenhauch,Sonnenhain,Wiesenduft,Perlquell,Kräuterhof,Salbeiwerk,Minzgrund,Blütenfeld,Zitronenau,Teebaumhof,Wacholderau,Orchideenhain,Lilienberg,Sternenduft,Morgentau,Klee und Mohn', Locked = true;

@@ -268,3 +268,8 @@ Nutzer bestätigt vollständige Tabellen einschließlich Fremddaten. Bereitstell
 ## SF-065 – Datenfluss Unternehmensprojekte
 
 Je Projekt in einer Batch-Transaktion ohne Commit: Kapazität ergänzen → Projekt, Aufgaben, Planungszeilen → Projektbestellung (Standardbuchung verbraucht das Material) → Ressourcenstunden (`Job Jnl.-Post Line`) → Rechnung (`Job Create-Invoice`, `Sales-Post`) → Abschluss. Projekte mit Stundenüberschreitung nutzen keine Verbrauchsverknüpfung, damit der Standard das Budget nicht anhebt. Jeder Buchung geht eine lesende Vorprüfung voraus.
+
+## SF-066 – Beratungspaket im gemeinsamen Ablauf
+
+Kein neuer Generator und kein eigener Assistent: `CONSULTING` 4 konfiguriert die vorhandenen Generatoren (Debitor, Kreditor, Artikel, Verkaufsbelege, Projekte). Der Artikelgenerator erzeugt Artikel vom Typ *Dienstleistung* ohne Lagerdaten; die Verkaufsbelege erlauben Dienstleistungsartikel ohne Lagerort und ohne Lagerprüfung. Belegziele sind immer ungebucht, Einkaufsziele entfallen; die gebuchte Stufe bucht ausschließlich über den Projektgenerator (Standardbuchung). Datenfluss und Grenzen: [CONSULTING_PACKAGE.md](CONSULTING_PACKAGE.md).
+

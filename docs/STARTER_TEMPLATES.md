@@ -4,6 +4,8 @@
 
 **SF-048:** Drei zusätzliche geschützte Großhandelsstarter mit Endziffern 005/006/007: nur Stammdaten, 15 Einkaufsbestellungen, 20 Verkaufsaufträge. Bei den beiden ungebuchten Belegvorlagen vor Start eine echte bestätigte Stammdatenquelle auf der bestehenden Szenariokarte auswählen; ohne Quelle ist kein Lauf möglich. Vorhandene/archivierte/entfernte Starter werden nicht ersetzt. Normalweg bleibt gemeinsamer Unternehmensassistent. [Bedienung und native Abnahme](MODULAR_GENERATION.md).
 
+**SF-066:** Vier geschützte Beratungsstarter mit Endziffern 001–004 (IDs `{B55C4700-AB51-4047-9C00-00000000000N}`): Stammdaten, ungebuchte Belege und Projektplanung, gebuchte Projektstunden/-rechnungen, nur Unternehmensprojekte auf vorhandenen Stammdaten. Beim Laden ergänzt, nie überschrieben; entfernte/archivierte Starter und eigene Namen bleiben geschützt; Freigaben werden nicht gesetzt. [Paket](CONSULTING_PACKAGE.md).
+
 ## Benutzung
 
 1. Den aktuellen Workspace verwenden, einschließlich lokaler Fixes. Vollständig gegen die Symbole der Ziel-Sandbox bauen; keine ältere Archivversion zurückkopieren.

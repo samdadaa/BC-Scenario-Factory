@@ -82,6 +82,44 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedSalesTemplate(Setup);
         SeedWholesaleReference();
         SeedDrugstoreReference();
+        SeedConsultingReference();
+    end;
+
+    // Consulting package (CONSULTING 4): service items, B2B clients, unposted service documents and company projects.
+    // Posted stages post project hours and invoices only; payments are not part of the package.
+    local procedure SeedConsultingReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('CONSULTING');
+        for VariantNo := 1 to 4 do begin
+            Evaluate(Id, '{B55C4700-AB51-4047-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3, 4: Mode := Mode::PostedMovements;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                if VariantNo = 4 then
+                    Profile.ConfigureTransactionDraft(Id, false, false, 0, 0, 0, 0, 0);
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := ConsultingMasterLbl;
+                    2: Scenario.Description := ConsultingUnpostedLbl;
+                    3: Scenario.Description := ConsultingPostedLbl;
+                    4: Scenario.Description := ConsultingProjectsLbl;
+                end;
+                // Loading a test template never grants posting approval.
+                Scenario.Modify(true);
+            end;
+        end;
     end;
 
     // Drugstore retail package (ECOMMERCE 1): own assortment with variants, retail partners, warehouse, 10 % returns.
@@ -641,6 +679,7 @@ codeunit 90155 "BCSF Starter Catalog"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"BCSF Scenario Manager", 'OnGetDisplayName', '', false, false)]
     local procedure LocalizeStarter(Scenario: Record "BCSF Scenario"; var Name: Text)
     var
+        Known: Text;
         Industry: Integer;
         VariantNo: Integer;
         Id: Guid;
@@ -697,6 +736,39 @@ codeunit 90155 "BCSF Starter Catalog"
                         4: if Scenario.Description in [DrugstoreFollowUpLbl, 'Drogerie-Test: Zahlungen, Ausgleich und Retouren (klein)', 'Drugstore test: payments, application and returns (small)'] then Name := DrugstoreFollowUpLbl;
                         5: if Scenario.Description in [DrugstoreProjectsLbl, 'Drogerie: nur Unternehmensprojekte (vorhandene Stammdaten)', 'Drugstore: company projects only (existing master data)'] then Name := DrugstoreProjectsLbl;
                     end;
+                    exit;
+                end;
+            end;
+        // Consulting starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'CONSULTING') and (Scenario."Profile Version" = '4') then
+            for VariantNo := 1 to 4 do begin
+                Evaluate(Id, '{B55C4700-AB51-4047-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1:
+                            begin
+                                Name := ConsultingMasterLbl;
+                                Known := 'Consulting test: master data (small)|Beratung-Test: Stammdaten (klein)';
+                            end;
+                        2:
+                            begin
+                                Name := ConsultingUnpostedLbl;
+                                Known := 'Consulting test: unposted offers, orders and project plans (small)|Beratung-Test: ungebuchte Angebote, Aufträge und Projektplanung (klein)';
+                            end;
+                        3:
+                            begin
+                                Name := ConsultingPostedLbl;
+                                Known := 'Consulting test: posted project hours and invoices (small)|Beratung-Test: gebuchte Projektstunden und Rechnungen (klein)';
+                            end;
+                        4:
+                            begin
+                                Name := ConsultingProjectsLbl;
+                                Known := 'Consulting: company projects only (existing master data)|Beratung: nur Unternehmensprojekte (vorhandene Stammdaten)';
+                            end;
+                    end;
+                    // A renamed starter keeps its own description.
+                    if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
+                        Name := Scenario.Description;
                     exit;
                 end;
             end;
@@ -827,6 +899,10 @@ codeunit 90155 "BCSF Starter Catalog"
         DrugstoreProjectsLbl: Label 'Drugstore: company projects only (existing master data)';
         WholesaleReferenceLbl: Label 'Wholesale company';
         PostedWholesaleLbl: Label 'Wholesale - mixed posted documents';
+        ConsultingMasterLbl: Label 'Consulting test: master data (small)';
+        ConsultingUnpostedLbl: Label 'Consulting test: unposted offers, orders and project plans (small)';
+        ConsultingPostedLbl: Label 'Consulting test: posted project hours and invoices (small)';
+        ConsultingProjectsLbl: Label 'Consulting: company projects only (existing master data)';
         DrugstoreMasterLbl: Label 'Drugstore test: master data (small)';
         DrugstoreUnpostedLbl: Label 'Drugstore test: unposted documents (small)';
         DrugstorePostedLbl: Label 'Drugstore test: posted documents with stock build-up (small)';

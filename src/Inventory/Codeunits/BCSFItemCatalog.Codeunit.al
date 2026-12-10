@@ -23,14 +23,23 @@ codeunit 90477 "BCSF Item Catalog"
   procedure SupportsProfile(Profile: Text; Version: Text): Boolean
   var
     Drugstore: Codeunit "BCSF Drugstore Catalog";
+    Consulting: Codeunit "BCSF Consulting Catalog";
   begin
-    if Drugstore.Supports(Profile, Version) then
+    if Drugstore.Supports(Profile, Version) or Consulting.Supports(Profile, Version) then
       exit(true);
     if Version = '1' then
       exit(Profile in ['TECH-TRADE', 'TECH-BINS']);
     if (Version in ['4', '5', '6']) and (Profile = 'TRADE') then
       exit(true);
     exit((Version = '3') and (Profile in ['TECH-SALES', 'GENERAL', 'TRADE', 'ECOMMERCE', 'DISTRIBUTION', 'MANUFACTURING', 'CONSULTING', 'CONSTRUCTION', 'SERVICE']));
+  end;
+
+  /// <summary>True for articles of type Service (consulting package). They have no stock, no inventory posting group and no pack unit.</summary>
+  procedure IsService(Values: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit(Values.Contains('itemType') and (Contract.GetText(Values, 'itemType') = 'service'));
   end;
 
   procedure UsesBins(Profile: Text): Boolean
@@ -43,6 +52,7 @@ codeunit 90477 "BCSF Item Catalog"
     Contract: Codeunit "BCSF Contract JSON";
     Seed: Codeunit "BCSF Seed Engine";
     Drugstore: Codeunit "BCSF Drugstore Catalog";
+    Consulting: Codeunit "BCSF Consulting Catalog";
     Result: JsonObject;
     SampleContext: JsonObject;
     German: Boolean;
@@ -59,6 +69,8 @@ codeunit 90477 "BCSF Item Catalog"
     // Branch packages with their own assortment never share the wholesale catalog.
     if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
       exit(Drugstore.BuildValues(Context, LogicalKey));
+    if Consulting.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
+      exit(Consulting.BuildValues(Context, LogicalKey));
     if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6']) then
       exit(BuildWholesaleValues(Context, LogicalKey));

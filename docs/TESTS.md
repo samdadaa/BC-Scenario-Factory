@@ -1059,3 +1059,12 @@ Lokal ausgeführt: AL-Kompilierung der App und von `tests/SF019` mit dem install
 ## SF-065 — Prüfstand
 
 Lokal ausgeführt: AL-Kompilierung der App und von `tests/SF019` (mit `BCSFTESTS`; nur mit auf „Sam Da“ angepasstem Publisher in einer temporären Kopie, weil `tests/SF019/app.json` noch „Default Publisher“ nennt und die App ihre Interna dafür nicht freigibt), XLIFF-Sync, `check_translations.py`, `check_template_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py`, `check_sales_contracts.py` (bestanden). `check_inventory_contracts.py`, `check_modular_contracts.py` und `check_purchase_contracts.py` schlagen wie im Ausgangsstand fehl. **Nicht ausgeführt:** AL-Tests (neue Codeunit 90703 prüft nur die Szenarioregeln), native Prüfung MT-140..MT-148.
+
+## SF-066 — Prüfstand
+
+Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.13.0 in einer isolierten Kopie mit `alc` 18.1 gegen die BC-28-Symbole aus `.alpackages`, CodeCop und UICop: **0 Fehler**, die Menge der Warnungen entspricht dem Ausgangsstand (74; keine neue, nach dem Ausrichten der XLIFF-Dateien auch keine Übersetzungswarnung AL0472). Kompilierung von `tests/SF019` mit `BCSFTESTS` (Publisher in der temporären Kopie auf „Sam Da“ gesetzt): keine Fehler. XLIFF-Sync (1681 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_package.py` (166 AL-Quellen), `check_template_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py`, `check_sales_contracts.py`, `check_partner_catalog.py` und `check_dashboard.mjs` bestanden.
+
+`check_inventory_contracts.py`, `check_modular_contracts.py` und `check_purchase_contracts.py` schlagen weiter an denselben bereits dokumentierten Stellen fehl (Dateien von SF-066 nicht betroffen).
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte, weil das Ticket sie nicht verlangt; Codeunit 90703 und die übrigen laufen lokal nicht), Sandbox-Lauf, Rechte-/Berechtigungsprüfung, Standardbuchung, Lasttest, Prüfung von Dienstleistungsartikeln in Verkaufs- und Projektbelegen. Besondere native Risiken: Zeilenvalidierung ohne Lagerort bei Dienstleistungsartikeln, Verhalten von `Item` Typ Service ohne Lagerbuchungsgruppe, Katalogeindeutigkeit bei 216 Artikeln, Lauf der Beratungsprojekte ohne Material. Manuelle Fälle: [MT-150 bis MT-158](MANUELLE_TESTS.md#sf-066--branchenpaket-beratung-nicht-ausgeführt).
+

@@ -61,6 +61,9 @@ codeunit 90496 "BCSF Project Catalog"
   /// <summary>Only projects with physical goods get material and project purchases; software or consulting projects never do.</summary>
   procedure HasMaterial(ProfileCode: Text; Scenario: Integer): Boolean
   begin
+    // A consultancy delivers services only: no material and no project purchase of stock items.
+    if ProfileCode = 'CONSULTING' then
+      exit(false);
     if ProfileCode = 'ECOMMERCE' then
       exit(Scenario in [2, 4, 5, 7]);
     exit(Scenario in [1, 8]);
@@ -96,6 +99,11 @@ codeunit 90496 "BCSF Project Catalog"
 
   procedure Definition(ProfileCode: Text; Index: Integer; German: Boolean): Text
   begin
+    if ProfileCode = 'CONSULTING' then begin
+      if German then
+        exit(ConsultingGerman(Index));
+      exit(ConsultingEnglish(Index));
+    end;
     if ProfileCode = 'ECOMMERCE' then begin
       if German then
         exit(RetailGerman(Index));
@@ -148,6 +156,53 @@ codeunit 90496 "BCSF Project Catalog"
         exit('ISO 9001 certification|Preparation~1~Run gap analysis~Define quality goals~Appoint owners|Documentation~4~Describe processes~Write work instructions~Train employees|Audit~1~Internal audit~Implement actions~Certification audit');
       8:
         exit('Solar system on warehouse roof|Feasibility~7~Check structural load~Collect consumption profile~Apply for funding|Installation~3~Commission installer~Mount panels~Connect to grid|Operation~7~Run acceptance~Set up monitoring~Evaluate payback');
+    end;
+    exit('');
+  end;
+
+  // Client engagements of a consultancy; engagement 8 is the internal project (scenario 8: no revenue).
+  local procedure ConsultingGerman(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('ERP-Einführung Maschinenbau-Mittelständler|Analyse und Konzept~1~Prozesse aufnehmen~Soll-Konzept erstellen~Projektplan abstimmen|Umsetzung~2~System konfigurieren~Stammdaten migrieren~Schnittstellen entwickeln|Einführung~8~Anwender schulen~Testbetrieb begleiten~Produktivstart unterstützen');
+      2:
+        exit('Prozessoptimierung Einkauf und Logistik|Ist-Analyse~3~Einkaufsprozesse analysieren~Lieferantenstruktur bewerten~Schwachstellen dokumentieren|Neugestaltung~4~Soll-Prozesse entwerfen~Kennzahlen definieren~Maßnahmen priorisieren|Umsetzung~1~Pilotbereich umstellen~Ergebnisse messen~Rollout planen');
+      3:
+        exit('Finanzreporting und Controlling-Dashboard|Anforderungen~7~Berichtsbedarf erheben~Kennzahlenkatalog festlegen~Datenquellen prüfen|Entwicklung~2~Datenmodell aufbauen~Berichte erstellen~Berechtigungen einrichten|Übergabe~7~Fachbereich schulen~Abnahme durchführen~Betrieb übergeben');
+      4:
+        exit('Cloud-Migration Fachanwendungen|Planung~2~Anwendungslandschaft bewerten~Zielarchitektur festlegen~Migrationsplan erstellen|Migration~2~Umgebung aufbauen~Daten übertragen~Funktionstests durchführen|Betrieb~4~Umschaltung begleiten~Hypercare leisten~Altsysteme abschalten');
+      5:
+        exit('IT-Sicherheitsaudit und Maßnahmenplan|Bestandsaufnahme~2~Systeme inventarisieren~Richtlinien prüfen~Interviews führen|Prüfung~2~Schwachstellen analysieren~Berechtigungen auswerten~Bericht erstellen|Maßnahmen~1~Maßnahmen priorisieren~Umsetzung begleiten~Nachprüfung durchführen');
+      6:
+        exit('Schulungsprogramm Digitale Kompetenz|Bedarf~8~Zielgruppen befragen~Lernziele festlegen~Curriculum entwerfen|Durchführung~5~Workshops vorbereiten~Schulungen durchführen~Materialien bereitstellen|Auswertung~8~Feedback einholen~Wirkung messen~Folgeangebot erstellen');
+      7:
+        exit('Datenmigration und Schnittstellen für Handelsgruppe|Vorbereitung~2~Datenbestand analysieren~Mapping festlegen~Testdaten bereitstellen|Migration~2~Migrationsläufe durchführen~Fehler bereinigen~Schnittstellen anbinden|Abnahme~7~Abstimmung mit Fachbereich~Abschlusslauf durchführen~Dokumentation übergeben');
+      8:
+        exit('Aufbau interne Wissensplattform|Konzept~1~Anforderungen sammeln~Struktur festlegen~Verantwortliche benennen|Aufbau~2~Plattform einrichten~Methodenbibliothek erfassen~Vorlagen bereitstellen|Betrieb~8~Beratende einweisen~Pflegeprozess einführen~Nutzung auswerten');
+    end;
+    exit('');
+  end;
+
+  local procedure ConsultingEnglish(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('ERP implementation for a machinery manufacturer|Analysis and concept~1~Record processes~Create target concept~Agree project plan|Implementation~2~Configure system~Migrate master data~Develop interfaces|Rollout~8~Train users~Support test operation~Support go-live');
+      2:
+        exit('Process optimisation for purchasing and logistics|Current state~3~Analyse purchasing processes~Assess supplier structure~Document weaknesses|Redesign~4~Design target processes~Define key figures~Prioritise measures|Implementation~1~Convert pilot area~Measure results~Plan rollout');
+      3:
+        exit('Financial reporting and controlling dashboard|Requirements~7~Collect reporting needs~Define key figure catalogue~Check data sources|Development~2~Build data model~Create reports~Set up permissions|Handover~7~Train business unit~Run acceptance~Hand over operation');
+      4:
+        exit('Cloud migration of business applications|Planning~2~Assess application landscape~Define target architecture~Create migration plan|Migration~2~Build environment~Transfer data~Run functional tests|Operation~4~Support cutover~Provide hypercare~Shut down legacy systems');
+      5:
+        exit('IT security audit and action plan|Inventory~2~Inventory systems~Review policies~Conduct interviews|Review~2~Analyse vulnerabilities~Evaluate permissions~Write report|Actions~1~Prioritise actions~Support implementation~Perform follow-up review');
+      6:
+        exit('Digital skills training programme|Needs~8~Survey target groups~Define learning goals~Design curriculum|Delivery~5~Prepare workshops~Run training sessions~Provide materials|Evaluation~8~Collect feedback~Measure impact~Draft follow-up offer');
+      7:
+        exit('Data migration and interfaces for a trading group|Preparation~2~Analyse data stock~Define mapping~Provide test data|Migration~2~Run migration cycles~Clean up errors~Connect interfaces|Acceptance~7~Reconcile with business unit~Run final cycle~Hand over documentation');
+      8:
+        exit('Build internal knowledge platform|Concept~1~Collect requirements~Define structure~Appoint owners|Build~2~Set up platform~Capture method library~Provide templates|Operation~8~Instruct consultants~Introduce maintenance process~Evaluate usage');
     end;
     exit('');
   end;

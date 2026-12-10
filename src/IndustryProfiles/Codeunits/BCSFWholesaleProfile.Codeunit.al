@@ -18,7 +18,7 @@ codeunit 90153 "BCSF Wholesale Profile"
   /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
   procedure UseIndustry(NewIndustryCode: Code[20])
   begin
-    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE']) then
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING']) then
       Error(IndustryErr);
     IndustryCode := NewIndustryCode;
   end;
@@ -40,6 +40,9 @@ codeunit 90153 "BCSF Wholesale Profile"
     // ECOMMERCE version 1 is the drugstore package; version 3 of the same code is the older technical planning template.
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit('1');
+    // CONSULTING versions 1 to 3 are older technical planning templates; version 4 is the consulting package.
+    if IndustryCodeOrDefault() = 'CONSULTING' then
+      exit('4');
     exit('6');
   end;
 
@@ -47,6 +50,8 @@ codeunit 90153 "BCSF Wholesale Profile"
   begin
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit(DrugstoreLbl);
+    if IndustryCodeOrDefault() = 'CONSULTING' then
+      exit(ConsultingLbl);
     exit(WholesaleLbl);
   end;
 
@@ -55,7 +60,10 @@ codeunit 90153 "BCSF Wholesale Profile"
     if ModuleType in [ModuleType::Sales, ModuleType::Purchasing, ModuleType::Inventory, ModuleType::Finance] then
       exit(true);
     // The drugstore package always works with a warehouse location.
-    exit((IndustryCodeOrDefault() = 'ECOMMERCE') and (ModuleType = ModuleType::Warehouse));
+    if (IndustryCodeOrDefault() = 'ECOMMERCE') and (ModuleType = ModuleType::Warehouse) then
+      exit(true);
+    // Projects are the core process of a consultancy: engagements, resources, hours and billing.
+    exit((IndustryCodeOrDefault() = 'CONSULTING') and (ModuleType = ModuleType::Projects));
   end;
 
   procedure LoadModules(AdditionalModules: Text; var TempModules: Record "BCSF Scenario Module" temporary)
@@ -157,6 +165,8 @@ codeunit 90153 "BCSF Wholesale Profile"
     end;
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit(DrugstoreQuantity(Size, Factor, Entity));
+    if IndustryCodeOrDefault() = 'CONSULTING' then
+      exit(ConsultingQuantity(Size, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -188,6 +198,33 @@ codeunit 90153 "BCSF Wholesale Profile"
     Error(SizeErr);
   end;
 
+  // Consultancy: B2B clients, a few suppliers, 12 x 6 x 3 services. Offers, orders and invoices are services and stay unposted;
+  // the company buys no stock, so there are no purchase orders. Revenue is posted through the company projects.
+  local procedure ConsultingQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(ChooseSize(Size, 15, 80, 400));
+      Entity::Vendor: exit(ChooseSize(Size, 4, 12, 30));
+      Entity::Item: exit(ChooseSize(Size, 24, 72, 216));
+      Entity::PurchaseOrder: exit(0);
+      Entity::SalesQuote: exit(ChooseSize(Size, 8, 40, 160));
+      Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
+      Entity::SalesOrder: exit(ChooseSize(Size, 6, 30, 120));
+      Entity::SalesInvoice: exit(ChooseSize(Size, 4, 20, 80));
+    end;
+    Error(SizeErr);
+  end;
+
+  local procedure ChooseSize(Size: Integer; Small: Integer; Medium: Integer; Large: Integer): Integer
+  begin
+    case Size of
+      0: exit(Small);
+      1: exit(Medium);
+      2: exit(Large);
+    end;
+    Error(SizeErr);
+  end;
+
   local procedure BlanketQuantity(Size: Integer): Integer
   begin
     case Size of
@@ -207,6 +244,9 @@ codeunit 90153 "BCSF Wholesale Profile"
     Quantity(Size, "BCSF Entity Type"::Item);
     if not (Mode in [Mode::SetupAndMasterData, Mode::UnpostedDocuments, Mode::PostedMovements, Mode::FollowUpProcesses]) then
       Error(PostingErr);
+    // Payments need posted sales invoices; the consulting package posts only project hours and project invoices.
+    if (IndustryCodeOrDefault() = 'CONSULTING') and (Mode = Mode::FollowUpProcesses) then
+      Error(ConsultingPaymentsErr);
     if Setup.Get(Setup.GetSetupKey()) then
       foreach Ordinal in Entity.Ordinals() do begin
         Entity := "BCSF Entity Type".FromInteger(Ordinal);
@@ -248,6 +288,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     Entity: Enum "BCSF Entity Type";
     Ordinal: Integer;
     WithProjects: Boolean;
+    Planned: Boolean;
     EmptyId: Guid;
   begin
     CheckDateRange(StartingDate, EndingDate, EndingDate);
@@ -292,8 +333,12 @@ codeunit 90153 "BCSF Wholesale Profile"
       until TempModules.Next() = 0;
     foreach Ordinal in Entity.Ordinals() do begin
       Entity := "BCSF Entity Type".FromInteger(Ordinal);
-      if (Entity in [Entity::Customer, Entity::Vendor, Entity::Item]) or (WithProjects and (Entity = Entity::Project)) or
-        ((Mode <> Mode::SetupAndMasterData) and (Entity in [Entity::PurchaseOrder, Entity::SalesQuote, Entity::SalesBlanketOrder, Entity::SalesOrder, Entity::SalesInvoice])) then begin
+      // Quantity is defined only for the package entities; AL does not guarantee short-circuit evaluation, so it is read separately.
+      Planned := (Entity in [Entity::Customer, Entity::Vendor, Entity::Item]) or (WithProjects and (Entity = Entity::Project));
+      if (Mode <> Mode::SetupAndMasterData) and
+        (Entity in [Entity::PurchaseOrder, Entity::SalesQuote, Entity::SalesBlanketOrder, Entity::SalesOrder, Entity::SalesInvoice]) then
+        Planned := Quantity(Size, Entity) > 0;
+      if Planned then begin
         Target.Init();
         Target."Scenario Id" := Scenario."Scenario Id";
         Target.Validate(Entity, Entity);
@@ -303,11 +348,15 @@ codeunit 90153 "BCSF Wholesale Profile"
           Target."Process Mode" := Mode;
           if Mode = Mode::FollowUpProcesses then
             Target."Process Mode" := Mode::PostedMovements;
-          if Entity in [Entity::SalesQuote, Entity::SalesBlanketOrder] then
+          // Consulting documents are services: they are never posted, only the project process posts.
+          if (Entity in [Entity::SalesQuote, Entity::SalesBlanketOrder]) or (IndustryCodeOrDefault() = 'CONSULTING') then
             Target."Process Mode" := Mode::UnpostedDocuments;
         end;
         Target."Unposted Percent" := 100;
-        if (Mode.AsInteger() >= 2) and Policy.IsDocument(Entity) and not (Entity in [Entity::SalesQuote, Entity::SalesBlanketOrder]) then begin
+        Target."Posted Percent" := 0;
+        Target."Partial Percent" := 0;
+        if (Mode.AsInteger() >= 2) and Policy.IsDocument(Entity) and not (Entity in [Entity::SalesQuote, Entity::SalesBlanketOrder]) and
+          (IndustryCodeOrDefault() <> 'CONSULTING') then begin
           if IndustryCodeOrDefault() = 'ECOMMERCE' then
             case Entity of
               Entity::PurchaseOrder:
@@ -448,7 +497,9 @@ codeunit 90153 "BCSF Wholesale Profile"
     IncludedModulesLbl: Label 'Industry modules: %1.', Comment = '%1 = included module names';
     OptionalModulesLbl: Label 'Optional modules: %1.', Comment = '%1 = selected optional module names';
     WholesaleLbl: Label 'Wholesale company';
-    SizeErr: Label 'Select Small, Medium or Large for the supported wholesale package.';
+    ConsultingLbl: Label 'Consulting company';
+    ConsultingPaymentsErr: Label 'The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.';
+    SizeErr: Label 'Select Small, Medium or Large for the selected industry package.';
     PostingErr: Label 'Select master data, unposted documents, posted documents or approved payments and application for wholesale.';
     LimitErr: Label 'This size exceeds the configured entity limit. Select a smaller size or review Factory Setup.';
 }

@@ -13,6 +13,7 @@ codeunit 90480 "BCSF Item Masters"
   var
     Catalog: Codeunit "BCSF Item Catalog";
     Drugstore: Codeunit "BCSF Drugstore Catalog";
+    Consulting: Codeunit "BCSF Consulting Catalog";
     Contract: Codeunit "BCSF Contract JSON";
     German: Boolean;
     IsWholesaleV5: Boolean;
@@ -22,6 +23,10 @@ codeunit 90480 "BCSF Item Masters"
     German := Contract.GetInteger(Context, 'dataLanguage') = 1;
     if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
       CreateDrugstoreCategories(RunId, BatchId, German);
+      exit;
+    end;
+    if Consulting.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
+      CreateConsultingCategories(RunId, BatchId, German);
       exit;
     end;
     // Wholesale v5 allows materials to vary within each category.
@@ -52,6 +57,17 @@ codeunit 90480 "BCSF Item Masters"
     RootId := NewCategory(RunId, BatchId, Drugstore.RootCode(), '', Drugstore.GroupCaption(Drugstore.RootCode(), German), RootId);
     foreach Group in Drugstore.GroupCodes().Split(',') do
       NewCategory(RunId, BatchId, CopyStr(Group, 1, 10), Drugstore.RootCode(), Drugstore.GroupCaption(CopyStr(Group, 1, 10), German), RootId);
+  end;
+
+  local procedure CreateConsultingCategories(RunId: Guid; BatchId: Guid; German: Boolean)
+  var
+    Consulting: Codeunit "BCSF Consulting Catalog";
+    Group: Text;
+    RootId: Guid;
+  begin
+    RootId := NewCategory(RunId, BatchId, Consulting.RootCode(), '', Consulting.GroupCaption(Consulting.RootCode(), German), RootId);
+    foreach Group in Consulting.GroupCodes().Split(',') do
+      NewCategory(RunId, BatchId, CopyStr(Group, 1, 10), Consulting.RootCode(), Consulting.GroupCaption(CopyStr(Group, 1, 10), German), RootId);
   end;
 
   local procedure NewCategory(RunId: Guid; BatchId: Guid; Suffix: Code[10]; ParentSuffix: Code[10]; Description: Text; ParentId: Guid): Guid
@@ -138,11 +154,25 @@ codeunit 90480 "BCSF Item Masters"
     Entry: Record "BCSF Generated Record";
     Catalog: Codeunit "BCSF Item Catalog";
     Drugstore: Codeunit "BCSF Drugstore Catalog";
+    Consulting: Codeunit "BCSF Consulting Catalog";
     Contract: Codeunit "BCSF Contract JSON";
     Group: Text;
     Suffix: Code[10];
     Index: Integer;
   begin
+    if Consulting.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
+      Entry.Get(RunId, 'ITEM', 1, 'CAT-' + Consulting.RootCode());
+      Category.GetBySystemId(Entry."Record SystemId");
+      Category.TestField(Code, Catalog.CategoryCode(RunId, Consulting.RootCode()));
+      Category.TestField("Parent Category", '');
+      foreach Group in Consulting.GroupCodes().Split(',') do begin
+        Entry.Get(RunId, 'ITEM', 1, 'CAT-' + Group);
+        Category.GetBySystemId(Entry."Record SystemId");
+        Category.TestField(Code, Catalog.CategoryCode(RunId, CopyStr(Group, 1, 10)));
+        Category.TestField("Parent Category", Catalog.CategoryCode(RunId, Consulting.RootCode()));
+      end;
+      exit;
+    end;
     if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
       Entry.Get(RunId, 'ITEM', 1, 'CAT-' + Drugstore.RootCode());
       Category.GetBySystemId(Entry."Record SystemId");

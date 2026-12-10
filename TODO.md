@@ -112,8 +112,9 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
 | [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
-| [SF-065](#sf-065) | P1 | Zur Prüfung | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; kompiliert, nicht nativ geprüft |
-| [SF-064](#sf-064) | P1 | Zur Prüfung | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; kompiliert, nicht nativ geprüft |
+| [SF-066](#sf-066) | P1 | Zur Prüfung | Branchenpaket Dienstleistung/Beratung (`CONSULTING` 4): Dienstleistungsartikel, B2B-Partner, Beratungsprojekte, Startvorlagen; kompiliert, nicht nativ geprüft |
+| [SF-065](#sf-065) | P1 | Erledigt | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; vom Nutzer abgenommen (10.12.2026) |
+| [SF-064](#sf-064) | P1 | Erledigt | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; vom Nutzer abgenommen (10.12.2026) |
 
 
 ## Ticketdetails
@@ -1185,7 +1186,7 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 ### SF-064 — Unternehmensprojekte je Branche und nachträgliche Modulauswahl
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (vom Nutzer abgenommen, 10.12.2026) · **Priorität:** P1
 **Abhängigkeiten:** SF-045, SF-055 · **Betroffene Module:** Projects, ScenarioManagement, IndustryProfiles, DependencyManager, SetupManager, Monitoring, Core, DataGeneration
 
 **Ausgangslage:** Der vorhandene Projektprozessor (SF-055) legt Kundenprojekte nur zufällig als Folge gebuchter Einkaufsrechnungen an, ohne Verantwortliche und ohne garantierte Anzahl. Ein Lauf auf einem initialisierten Mandanten bot nur Einkauf und Verkauf an.
@@ -1202,8 +1203,8 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 **Grenzen:** BC verlangt je Projekt einen Debitor; ein vorhandener bzw. im Lauf erzeugter Debitor wird verwendet. Projektaufgaben haben im Standard kein Verantwortlichenfeld. Jeder Lauf legt neue Projekte an. Die Artikelzeile bewegt keinen Bestand.
 
 - [x] Implementiert; App und Test-App lokal kompiliert, XLIFF synchronisiert (1669 Einträge, `check_translations.py` PASS).
-- [ ] Native Prüfung MT-132..MT-139 in der Sandbox.
-- [ ] Menschliche Abnahme; erst danach Erledigt.
+- [x] Native Prüfung MT-132..MT-139: vom Nutzer als abgenommen gemeldet (10.12.2026); kein Protokoll im Repository.
+- [x] Menschliche Abnahme (10.12.2026).
 
 **Testprotokoll:** [TESTS.md](docs/TESTS.md#sf-064--prüfstand).
 
@@ -1211,7 +1212,7 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 ### SF-065 — Projektlebenszyklus und realistische Projektszenarien
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (vom Nutzer abgenommen, 10.12.2026) · **Priorität:** P1
 **Abhängigkeiten:** SF-064 · **Betroffene Module:** Projects, DataGeneration (Registry-Skipform), Core (Prüftext, Berechtigung)
 
 **Ausgangslage (Bestandsanalyse):** Alle Ressourcenstunden waren reine Budgetzeilen, fakturierbar war nur eine Artikelzeile (Erlöse von wenigen Euro). Keine Kapazitäten, immer dieselbe Projektleitung, keine Einkäufe/Rechnungen, Szenarien unterschieden sich nur im Fortschritt.
@@ -1229,6 +1230,33 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 - [x] App und Test-App lokal kompiliert, XLIFF synchronisiert und geprüft.
 - [ ] AL-Tests ausführen (Codeunit 90703).
-- [ ] Native Prüfung MT-140..MT-148 in der Sandbox (SKR03 und SKR04).
+- [x] Native Prüfung MT-140..MT-148: vom Nutzer als abgenommen gemeldet (10.12.2026); kein Protokoll im Repository.
+- [x] Menschliche Abnahme (10.12.2026). Der AL-Testlauf (Codeunit 90703) bleibt offen.
+
+<a name="sf-066"></a>
+
+### SF-066 — Branchenpaket Dienstleistung/Beratung (`CONSULTING` Version 4)
+
+**Status:** Zur Prüfung · **Priorität:** P1
+**Abhängigkeiten:** SF-045, SF-064, SF-065 (vom Nutzer abgenommen, 10.12.2026) · **Betroffene Module:** IndustryProfiles, Inventory, DataGeneration, ProcessEngine, Sales, Projects, Core (Assistent, Berechtigung), Monitoring, Übersetzungen
+
+**Ausgangslage:** Ausführbar waren Großhandel und Drogerie. `CONSULTING` existierte nur als ältere technische Planungsvorlage (Versionen 1–3) ohne Generator. Der Artikelgenerator, die Verkaufsbelege und die Prüfungen setzten Lagerartikel voraus; der Projektprozess (SF-064/SF-065) war vorhanden.
+
+**Ziel:** Beratung als dritte Branche im gemeinsamen Ablauf Kontenplan → Branche → Größe → Prozessstufe → Start, ohne neuen Assistenten, neue Seiten, Tabellen oder Dependencies.
+
+**Umfang:**
+- Eigener Katalog mit 216 Dienstleistungsartikeln (12 Leistungsarten × 6 Fachgebiete × 3 Stufen), Typ *Dienstleistung*, Einheit Stunde, ohne Lagerdaten.
+- Nur Geschäftskunden; Kunden- und Lieferantennamen mit Branchenbezug.
+- Projekte als Pflichtmodul: acht Beratungsprojekte (DE/EN), kein Material.
+- Ungebuchte Angebote, Rahmenaufträge, Aufträge und Rechnungen über Dienstleistungsartikel; keine Einkaufsbestellungen.
+- Gebuchte Stufe bucht ausschließlich Projektstunden und Projektrechnungen über die Standardbuchung; Zahlungsstufe gesperrt.
+- Vier geschützte Startvorlagen, Assistent und Dashboard, Übersetzungen DE/EN, Berechtigungssatz, App 1.0.13.0.
+
+**Querschnitt:** Dashboard (Branchenbezeichnung, vorhandene Ergebnisse/Drilldowns), Workflow (Assistent, Zusammenfassung, Sperre Stufe 4), Stammdaten (Katalog, Partner, Projekte), Einrichtung (Einheiten `STD`/`STK`, Pflichtmodul Projekte, Standard-Lagerort nur geprüft), Übersetzungen (XLIFF 1681 Einheiten, Dashboard-Fallback).
+
+**Grenzen:** Keine gebuchten Verkaufsbelege über Dienstleistungsartikel (Belegnachweise sind lagerbezogen), keine Einkäufe, Zahlungen, Gutschriften, Zeitblätter oder externen Ressourcen; Transaktionsläufe auf vorhandenen Stammdaten erzeugen nur Projekte. [Vertrag](docs/CONSULTING_PACKAGE.md).
+
+- [x] Implementiert; App und Test-App lokal kompiliert (0 Fehler, keine neue Warnung), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-066--prüfstand)).
+- [ ] Native Prüfung MT-150..MT-158 in der Sandbox (SKR03 und SKR04); Regression Großhandel/Drogerie (MT-157).
 - [ ] Menschliche Abnahme; erst danach Erledigt.
 

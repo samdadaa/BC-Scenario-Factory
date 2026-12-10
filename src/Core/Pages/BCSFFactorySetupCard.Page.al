@@ -41,8 +41,8 @@ page 90101 "BCSF Factory Setup Card"
         field(Industry; IndustryChoice)
         {
           Caption = 'Industry';
-          OptionCaption = 'Wholesale,Drugstore';
-          ToolTip = 'Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
+          OptionCaption = 'Wholesale,Drugstore,Consulting';
+          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail and consulting are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
           trigger OnValidate()
           begin
             ApplyIndustry();
@@ -440,15 +440,21 @@ page 90101 "BCSF Factory Setup Card"
   begin
     if IndustryChoice = IndustryChoice::Drugstore then
       exit('ECOMMERCE');
+    if IndustryChoice = IndustryChoice::Consulting then
+      exit('CONSULTING');
     exit('');
   end;
 
   local procedure ApplyIndustry()
   begin
-    if IndustryChoice = IndustryChoice::Drugstore then
-      IndustryName := DrugstoreLbl
-    else
-      IndustryName := WholesaleLbl;
+    case IndustryChoice of
+      IndustryChoice::Drugstore:
+        IndustryName := DrugstoreLbl;
+      IndustryChoice::Consulting:
+        IndustryName := ConsultingLbl;
+      else
+        IndustryName := WholesaleLbl;
+    end;
     InitializeModules();
     SetDocumentQuantities();
     UpdateReview();
@@ -471,6 +477,8 @@ page 90101 "BCSF Factory Setup Card"
       ModulesHint := OptionalHintLbl
     else
       ModulesHint := ModulesHintLbl;
+    if IndustryChoice = IndustryChoice::Consulting then
+      ModulesHint := ConsultingModulesHintLbl;
     CurrPage.CompanyModules.Page.ShowOptionalOnly(GenerationKind = GenerationKind::Transactions);
   end;
 
@@ -505,19 +513,27 @@ page 90101 "BCSF Factory Setup Card"
       Profile.Quantity(SizeChoice, "BCSF Entity Type"::Customer), Profile.Quantity(SizeChoice, "BCSF Entity Type"::Vendor),
       Profile.Quantity(SizeChoice, "BCSF Entity Type"::Item));
     ReviewText += ' ' + Profile.DescribeModules(AdditionalModules) + ' ' + StrSubstNo(PeriodLbl, StartingDate, EndingDate);
-    if ProcessChoice >= ProcessChoice::Documents then
-      ReviewText += StrSubstNo(DocumentsLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::PurchaseOrder),
-        Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesQuote), Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesOrder),
-        Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesInvoice)) +
-        StrSubstNo(BlanketReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesBlanketOrder));
-    if ProcessChoice >= ProcessChoice::Posted then begin
+    if (ProcessChoice >= ProcessChoice::Documents) and (IndustryChoice = IndustryChoice::Consulting) then
+      ReviewText += StrSubstNo(ConsultingDocumentsLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesQuote),
+        Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesBlanketOrder), Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesOrder),
+        Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesInvoice))
+    else
+      if ProcessChoice >= ProcessChoice::Documents then
+        ReviewText += StrSubstNo(DocumentsLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::PurchaseOrder),
+          Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesQuote), Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesOrder),
+          Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesInvoice)) +
+          StrSubstNo(BlanketReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::SalesBlanketOrder));
+    if (ProcessChoice >= ProcessChoice::Posted) and (IndustryChoice <> IndustryChoice::Consulting) then begin
       if IndustryChoice = IndustryChoice::Drugstore then
         ReviewText += PostingMixDrugstoreLbl + CostPostingLbl
       else
         ReviewText += PostingMixLbl + CostPostingLbl;
     end;
     if ProcessChoice = ProcessChoice::Payments then
-      ReviewText += PaymentsReviewLbl;
+      if IndustryChoice = IndustryChoice::Consulting then
+        ReviewText += ConsultingPaymentsLbl
+      else
+        ReviewText += PaymentsReviewLbl;
     ReviewText := Format(GenerationKind) + ' · ' + ReviewText;
     if GenerationKind = GenerationKind::Transactions then begin
       ReviewText := StrSubstNo(SourceReviewLbl, MasterSourceId, PurchaseSelected, SalesSelected,
@@ -531,7 +547,8 @@ page 90101 "BCSF Factory Setup Card"
         ReviewText += PaymentsReviewLbl;
       ReviewText += ' ' + Profile.DescribeModules(AdditionalModules);
     end;
-    if Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) then begin
+    // Projects are a required module of the consulting package and therefore not part of the additional-module list.
+    if Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) or (IndustryChoice = IndustryChoice::Consulting) then begin
       ReviewText += StrSubstNo(ProjectsReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::Project));
       if ProcessChoice >= ProcessChoice::Posted then
         ReviewText += ProjectsPostedLbl
@@ -604,7 +621,7 @@ page 90101 "BCSF Factory Setup Card"
     ProcessChoice: Option Master,Documents,Posted,Payments;
     PostingApproved: Boolean;
     IndustryName: Text;
-    IndustryChoice: Option Wholesale,Drugstore;
+    IndustryChoice: Option Wholesale,Drugstore,Consulting;
     ReviewText: Text;
     ExistingFoundationLbl: Label ' Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.';
     NewDatasetLbl: Label 'A new run creates the displayed synthetic records in this company. ';
@@ -615,6 +632,10 @@ page 90101 "BCSF Factory Setup Card"
     ProcessesLbl: Label 'Master data only,With unposted documents,With posted documents,With payments and application';
     WholesaleLbl: Label 'Wholesale';
     DrugstoreLbl: Label 'Drugstore';
+    ConsultingLbl: Label 'Consulting';
+    ConsultingModulesHintLbl: Label 'Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
+    ConsultingDocumentsLbl: Label ' Planned sales quotes: %1; blanket orders: %2; sales orders: %3; sales invoices: %4. Services are never posted; there are no purchase orders. Revenue is posted through the company projects.', Comment = '%1 = quotes, %2 = blanket orders, %3 = orders, %4 = invoices';
+    ConsultingPaymentsLbl: Label ' Payments and application are not available for the consulting package. Select a different process.';
     PostingMixDrugstoreLbl: Label ' Purchase orders (stock for the whole assortment, three to six positions each): 10% unposted, 20% partial, 70% fully invoiced; sales orders: 20% unposted, 20% partial, 60% fully invoiced; sales invoices: 20% unposted, 80% posted. Returns: 5% of the sales documents completely, 5% single lines. Rounded down per target; remaining units stay unposted.';
     ReviewLbl: Label '%1 · %2 · %3 · %4. Customers: %5; vendors: %6; items: %7.', Comment = '%1 = chart, %2 = industry, %3 = size, %4 = process, %5 = customers, %6 = vendors, %7 = items';
     DocumentsLbl: Label ' Planned purchase orders: %1; sales quotes: %2; sales orders: %3; sales invoices: %4. Quotes remain unposted; posting follows the selected process and approval.', Comment = '%1 = purchases, %2 = quotes, %3 = orders, %4 = invoices';

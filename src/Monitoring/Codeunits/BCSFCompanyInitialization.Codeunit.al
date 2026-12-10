@@ -212,6 +212,7 @@ codeunit 90361 "BCSF Company Initialization"
             if Mode <> Packages.GetAppliedMode() then
                 Error(ChartErr);
         end;
+        Setup."Industry Code" := IndustryCode;
         CheckGenerationRequest(Kind, SourceId, ProcessMode, PurchaseSelected, SalesSelected, Purchases, Orders, Quotes, Invoices, Blankets, Setup, AdditionalModules);
         // Read-only finance preflight before accepting the background request.
         Packages.CheckInitialization(Mode);
@@ -382,7 +383,9 @@ codeunit 90361 "BCSF Company Initialization"
             (Invoices > Setup."Maximum Records per Entity") or (Blankets > Setup."Maximum Records per Entity"))) or
           (not (PurchaseSelected and (Purchases > 0)) and
             not (SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0))) and
-            not Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects)) then
+            not Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) and
+            // Projects are a required module of the consulting package.
+            (Setup."Industry Code" <> 'CONSULTING')) then
             Error(RequestErr);
         PurchaseDocuments := PurchaseSelected and (Purchases > 0);
         SalesDocuments := SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0));

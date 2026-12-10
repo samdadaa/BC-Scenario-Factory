@@ -141,7 +141,9 @@ codeunit 90430 "BCSF Sales Documents"
       Line.Insert(true);
       Line.Validate(Type, Line.Type::Item);
       Line.Validate("No.", Item."No.");
-      Line.Validate("Location Code", Header."Location Code");
+      // Services (consulting package) have no stock and therefore no location.
+      if Item.Type = Item.Type::Inventory then
+        Line.Validate("Location Code", Header."Location Code");
       Line.Validate("Unit of Measure Code", Item."Base Unit of Measure");
       Line.Validate(Quantity, Quantity);
       if (Line."Unit Price" <= 0) or (Line."Line Amount" <= 0) then

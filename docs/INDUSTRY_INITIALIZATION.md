@@ -193,3 +193,8 @@ Geänderte AL-Dateien gegenüber 1.0.7.2: Core `BCSFFactorySetupCard`, `BCSFFact
 ## SF-064 – Projekte und optionale Module nachträglich
 
 Mit dem Modul Projekte erzeugen beide Branchenpakete 2/5/8 Unternehmensprojekte (Klein/Mittel/Groß). Auf einem initialisierten Mandanten: Erzeugungsart Bewegungsdaten, Einkauf und Verkauf nach Bedarf abwählen, optionale Module wählen. Projekte laufen ohne neue Belege. Service, CRM und Planung benötigen neue Verkaufsbelege, Lager, Fertigung, Montage und Anlagen neue Einkaufsbelege, jeweils mit der Folgeprozessstufe. Native Abnahme offen.
+
+## SF-066 – Branchenpaket Beratung
+
+Als dritte Branche ist **Beratung** (`CONSULTING` Version 4) wählbar: Geschäftskunden, Beratungslieferanten, 216 Dienstleistungsartikel, Pflichtmodul Projekte mit acht Beratungsprojekten, ungebuchte Angebote/Rahmenaufträge/Aufträge/Rechnungen. Gebuchte Erlöse entstehen nur über Projektstunden und Projektrechnungen; Einkaufsbestellungen, Zahlungen und Ausgleich gibt es nicht (Stufe 4 gesperrt). [Vertrag und Grenzen](CONSULTING_PACKAGE.md). **Zur Prüfung**, native Abnahme offen.
+

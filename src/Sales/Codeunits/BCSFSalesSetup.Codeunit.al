@@ -137,7 +137,8 @@ codeunit 90429 "BCSF Sales Setup"
     CandidateCount := TargetQuantity(Context, Entity);
     if (Entity = Entity::Item) and (((Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or
-      ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1'))) then begin
+      ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) or
+      ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4'))) then begin
       // V6 includes every generated item; V5 snapshots retain their historical
       // candidate cap, which is part of the immutable selection contract.
       if (Contract.GetText(Context, 'profileVersion') = '5') and
@@ -447,7 +448,9 @@ codeunit 90429 "BCSF Sales Setup"
     InventorySetup: Record "Inventory Setup";
   begin
     CheckDefaultDimensions(Database::Item, Item."No.");
-    Item.TestField(Type, Item.Type::Inventory);
+    // Inventory items and services (consulting package) can be sold; non-inventory items are not part of any package.
+    if Item.Type <> Item.Type::Service then
+      Item.TestField(Type, Item.Type::Inventory);
     Item.TestField(Blocked, false);
     Item.TestField("Sales Blocked", false);
     if Item.Reserve = Item.Reserve::Always then
@@ -486,12 +489,17 @@ codeunit 90429 "BCSF Sales Setup"
       VAT.TestField("VAT Calculation Type", VAT."VAT Calculation Type"::"Normal VAT");
       if Posting then begin
         CheckAccount(General."Sales Account");
-        CheckAccount(General."COGS Account");
-        CheckAccount(General."Inventory Adjmt. Account");
+        if Item.Type = Item.Type::Inventory then begin
+          CheckAccount(General."COGS Account");
+          CheckAccount(General."Inventory Adjmt. Account");
+        end;
         if VAT."VAT %" <> 0 then
           CheckAccount(VAT."Sales VAT Account");
       end;
     end;
+    // A service has no inventory posting group.
+    if Item.Type <> Item.Type::Inventory then
+      exit;
     Inventory.Get(Contract.GetText(ReadSettings(Context), 'location'), Item."Inventory Posting Group");
     CheckAccount(Inventory."Inventory Account");
   end;

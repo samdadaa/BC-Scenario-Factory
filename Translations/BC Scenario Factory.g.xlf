@@ -968,6 +968,26 @@
           <note from="Developer" annotates="general" priority="2">%1 = blanket orders</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType BlanketReviewLbl</note>
         </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 912177710" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Planned sales quotes: %1; blanket orders: %2; sales orders: %3; sales invoices: %4. Services are never posted; there are no purchase orders. Revenue is posted through the company projects.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = quotes, %2 = blanket orders, %3 = orders, %4 = invoices</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingDocumentsLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 997127152" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingModulesHintLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 1182775353" size-unit="char" translate="yes" xml:space="preserve">
+          <source> Payments and application are not available for the consulting package. Select a different process.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ConsultingPaymentsLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 3474692067" size-unit="char" translate="yes" xml:space="preserve">
           <source> Automatic inventory cost posting is enabled only in a company without posted activity; an existing conflicting cost policy stops the run.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1129,7 +1149,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select an implemented company package. Wholesale and drugstore retail are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
+          <source>Select an implemented company package. Wholesale, drugstore retail and consulting are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -1139,7 +1159,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale,Drugstore</source>
+          <source>Wholesale,Drugstore,Consulting</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
         </trans-unit>
@@ -3033,6 +3053,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3645000870" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: master data (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3309648057" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: posted project hours and invoices (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingPostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3904152004" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting: company projects only (existing master data)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingProjectsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 1840779576" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting test: unposted offers, orders and project plans (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConsultingUnpostedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 2620145955" size-unit="char" translate="yes" xml:space="preserve">
           <source>Demo Partners</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3208,6 +3248,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType WholesaleReferenceLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting company</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType ConsultingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 228853348" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType ConsultingPaymentsErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 1477128594" size-unit="char" translate="yes" xml:space="preserve">
           <source>Enter a starting date no later than yesterday and an ending date within the approved period.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3254,7 +3304,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType PostingErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 3052855244" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select Small, Medium or Large for the supported wholesale package.</source>
+          <source>Select Small, Medium or Large for the selected industry package.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType SizeErr</note>
         </trans-unit>
@@ -3262,6 +3312,11 @@
           <source>Wholesale company</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType WholesaleLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 501636605 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The consulting service catalog contains %1 distinct services; item number %2 exceeds it. Select a smaller package size.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = requested item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Consulting Catalog - NamedType CapacityErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1777064832 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
           <source>The drugstore assortment supports up to %1 unique products. Requested item key %2 is out of range.</source>
@@ -4172,6 +4227,11 @@
           <source>Confirmed units</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType ConfirmedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 3461188498" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Consulting</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType ConsultingLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3898954772 - NamedType 291269830" size-unit="char" translate="yes" xml:space="preserve">
           <source>Created</source>

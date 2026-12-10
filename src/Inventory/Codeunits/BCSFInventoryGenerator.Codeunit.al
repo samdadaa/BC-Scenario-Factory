@@ -148,42 +148,55 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     ParentId: Guid;
     NoParent: Guid;
     German: Boolean;
+    IsService: Boolean;
   begin
     Settings := Setup.ReadSettings(Context);
     Values := Catalog.BuildValues(Context, LogicalKey);
+    IsService := Catalog.IsService(Values);
     Evaluate(BaseDate, Contract.GetText(Context, 'startingDate'), 9);
     Item.Init();
     Item."No. Series" := CopyStr(Contract.GetCode(Settings, 'series'), 1, MaxStrLen(Item."No. Series"));
     Item."No." := Numbers.GetNextNo(Item."No. Series", BaseDate);
-    Item.Validate(Type, Item.Type::Inventory);
+    if IsService then
+      Item.Validate(Type, Item.Type::Service)
+    else
+      Item.Validate(Type, Item.Type::Inventory);
     Item.Validate(Description, CopyStr(Contract.GetText(Values, 'description'), 1, MaxStrLen(Item.Description)));
-    Item.Validate("Costing Method", Item."Costing Method"::FIFO);
+    if not IsService then
+      Item.Validate("Costing Method", Item."Costing Method"::FIFO);
     Setup.GetItemGroups(Settings, Values, GenProduct, VATProduct);
     Item.Validate("Gen. Prod. Posting Group", GenProduct);
     Item.Validate("VAT Prod. Posting Group", VATProduct);
-    Item.Validate("Inventory Posting Group", CopyStr(Contract.GetCode(Settings, 'inventoryGroup'), 1, MaxStrLen(Item."Inventory Posting Group")));
+    // A service has no stock: it never gets an inventory posting group.
+    if not IsService then
+      Item.Validate("Inventory Posting Group", CopyStr(Contract.GetCode(Settings, 'inventoryGroup'), 1, MaxStrLen(Item."Inventory Posting Group")));
     Item.Insert(true);
     ParentId := Registry.RegisterResult(RunId, 'ITEM', LogicalKey, 'ITEM', BatchId, Item.RecordId(), NoParent);
     Item.Validate("Base Unit of Measure", CopyStr(Contract.GetCode(Settings, 'baseUnit'), 1, MaxStrLen(Item."Base Unit of Measure")));
     Measure.Get(Item."No.", Item."Base Unit of Measure");
     Measure.TestField("Qty. per Unit of Measure", 1);
     Registry.RegisterResult(RunId, 'ITEM', LogicalKey, 'BASE-UOM', BatchId, Measure.RecordId(), ParentId);
-    Measure.Init();
-    Measure.Validate("Item No.", Item."No.");
-    Measure.Validate(Code, CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, MaxStrLen(Measure.Code)));
-    Measure.Validate("Qty. per Unit of Measure", Contract.GetInteger(Values, 'packQuantity'));
-    Measure.Insert(true);
-    Registry.RegisterResult(RunId, 'ITEM', LogicalKey, 'PACK-UOM', BatchId, Measure.RecordId(), ParentId);
-    Item.Validate("Purch. Unit of Measure", Measure.Code);
+    // A service is bought and sold in its base unit and is never replenished.
+    if not IsService then begin
+      Measure.Init();
+      Measure.Validate("Item No.", Item."No.");
+      Measure.Validate(Code, CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, MaxStrLen(Measure.Code)));
+      Measure.Validate("Qty. per Unit of Measure", Contract.GetInteger(Values, 'packQuantity'));
+      Measure.Insert(true);
+      Registry.RegisterResult(RunId, 'ITEM', LogicalKey, 'PACK-UOM', BatchId, Measure.RecordId(), ParentId);
+      Item.Validate("Purch. Unit of Measure", Measure.Code);
+    end;
     Item.Validate("Sales Unit of Measure", Item."Base Unit of Measure");
     Item.Validate("Unit Cost", Rules.GetDecimal(Values, 'cost'));
     Item.Validate("Unit Price", Rules.GetDecimal(Values, 'price'));
-    Item.Validate("Reordering Policy", Item."Reordering Policy"::"Fixed Reorder Qty.");
-    if Values.Contains('reorderPoint') then
-      Item.Validate("Reorder Point", Contract.GetInteger(Values, 'reorderPoint'))
-    else
-      Item.Validate("Reorder Point", 12);
-    Item.Validate("Reorder Quantity", Contract.GetInteger(Values, 'packQuantity'));
+    if not IsService then begin
+      Item.Validate("Reordering Policy", Item."Reordering Policy"::"Fixed Reorder Qty.");
+      if Values.Contains('reorderPoint') then
+        Item.Validate("Reorder Point", Contract.GetInteger(Values, 'reorderPoint'))
+      else
+        Item.Validate("Reorder Point", 12);
+      Item.Validate("Reorder Quantity", Contract.GetInteger(Values, 'packQuantity'));
+    end;
     Item.Validate("Vendor No.", Setup.PrimaryVendor(Context, LogicalKey));
     Item.Validate("Item Category Code", Catalog.CategoryCode(RunId, CopyStr(Contract.GetCode(Values, 'category'), 1, 10)));
     Item.Modify(true);
@@ -267,6 +280,7 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
     BatchId: Guid;
     LogicalKey: Integer;
     German: Boolean;
+    IsService: Boolean;
   begin
     Clear(Findings);
     Contract.CheckBatch(Context, Target, Batch);
@@ -284,26 +298,34 @@ codeunit 90475 "BCSF Inventory Generator" implements "BCSF Generator"
       Entry.TestField("Table Id", Database::Item);
       Item.GetBySystemId(Entry."Record SystemId");
       Values := Catalog.BuildValues(Context, LogicalKey);
-      Item.TestField(Type, Item.Type::Inventory);
+      IsService := Catalog.IsService(Values);
+      if IsService then
+        Item.TestField(Type, Item.Type::Service)
+      else
+        Item.TestField(Type, Item.Type::Inventory);
       Item.TestField(Description, Contract.GetText(Values, 'description'));
       Item.TestField("Base Unit of Measure", Contract.GetText(Settings, 'baseUnit'));
-      Item.TestField("Purch. Unit of Measure", Contract.GetText(Settings, 'packUnit'));
+      if not IsService then begin
+        Item.TestField("Purch. Unit of Measure", Contract.GetText(Settings, 'packUnit'));
+        Item.TestField("Inventory Posting Group", Contract.GetText(Settings, 'inventoryGroup'));
+      end;
       Item.TestField("Sales Unit of Measure", Item."Base Unit of Measure");
-      Item.TestField("Inventory Posting Group", Contract.GetText(Settings, 'inventoryGroup'));
       Setup.GetItemGroups(Settings, Values, GenProduct, VATProduct);
       Item.TestField("Gen. Prod. Posting Group", GenProduct);
       Item.TestField("VAT Prod. Posting Group", VATProduct);
       Item.TestField("Item Category Code", Catalog.CategoryCode(RunId, CopyStr(Contract.GetCode(Values, 'category'), 1, 10)));
       Item.TestField(Blocked, false);
-      Item.TestField(Type, Item.Type::Inventory);
-      Item.TestField("Costing Method", Item."Costing Method"::FIFO);
+      if not IsService then
+        Item.TestField("Costing Method", Item."Costing Method"::FIFO);
       Item.TestField("Unit Cost", Rules.GetDecimal(Values, 'cost'));
       Item.TestField("Unit Price", Rules.GetDecimal(Values, 'price'));
       Item.TestField("Vendor No.", Setup.PrimaryVendor(Context, LogicalKey));
       Measure.Get(Item."No.", Item."Base Unit of Measure");
       Measure.TestField("Qty. per Unit of Measure", 1);
-      Measure.Get(Item."No.", Item."Purch. Unit of Measure");
-      Measure.TestField("Qty. per Unit of Measure", Contract.GetInteger(Values, 'packQuantity'));
+      if not IsService then begin
+        Measure.Get(Item."No.", Item."Purch. Unit of Measure");
+        Measure.TestField("Qty. per Unit of Measure", Contract.GetInteger(Values, 'packQuantity'));
+      end;
       if Values.Contains('attributes') then
         CheckAttributes(Item, Values)
       else begin

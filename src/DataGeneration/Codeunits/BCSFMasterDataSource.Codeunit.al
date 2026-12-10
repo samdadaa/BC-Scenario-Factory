@@ -332,6 +332,9 @@ codeunit 90259 "BCSF Master Data Source"
     Inventory: Record "Inventory Posting Setup";
     InventorySetup: Record "Inventory Setup";
   begin
+    // Consulting services are sold but never bought, stocked or tracked: no location, inventory posting or replenishment rules.
+    if (Item.Type = Item.Type::Service) and SalesSelected and not PurchaseSelected then
+      exit(EligibleServiceItem(Item));
     if PurchaseSelected then
       if not EligiblePurchaseItem(Item, LocationCode, SalesSelected, true) or (Item."Unit Cost" <= 0) then
         exit(false);
@@ -352,6 +355,20 @@ codeunit 90259 "BCSF Master Data Source"
     if not Inventory.Get(LocationCode, Item."Inventory Posting Group") then
       exit(false);
     exit(ValidAccount(Inventory."Inventory Account") and ValidDimensions(Database::Item, Item."No."));
+  end;
+
+  local procedure EligibleServiceItem(Item: Record Item): Boolean
+  var
+    Unit: Record "Item Unit of Measure";
+  begin
+    if Item.Blocked or Item."Sales Blocked" or (Item."Unit Price" <= 0) or (Item."Item Tracking Code" <> '') or
+      (Item."Base Unit of Measure" = '') or (Item."Gen. Prod. Posting Group" = '') or (Item."VAT Prod. Posting Group" = '') then
+      exit(false);
+    if not Unit.Get(Item."No.", Item."Base Unit of Measure") then
+      exit(false);
+    if Unit."Qty. per Unit of Measure" <> 1 then
+      exit(false);
+    exit(ValidDimensions(Database::Item, Item."No."));
   end;
 
   local procedure ValidAccount(No: Code[20]): Boolean
@@ -543,6 +560,9 @@ codeunit 90259 "BCSF Master Data Source"
       Evaluate(Id, Token.AsValue().AsText());
       Item.GetBySystemId(Id);
       Pair := Item."Gen. Prod. Posting Group" + '|' + Item."VAT Prod. Posting Group";
+      // Non-inventory items need no cost of goods sold or inventory adjustment accounts; the prefix marks them.
+      if Item.Type <> Item.Type::Inventory then
+        Pair := 'S:' + Pair;
       if not PostingPairs.Contains(Pair) then
         PostingPairs.Add(Pair);
     end;
@@ -562,12 +582,16 @@ codeunit 90259 "BCSF Master Data Source"
     Divider: Integer;
     ProductGroup: Code[20];
     VATGroup: Code[20];
+    IsService: Boolean;
   begin
     if not Posting.Get(Customer."Customer Posting Group") then
       exit(false);
     if (Posting."Receivables Account" = '') or (CheckAccounts and not ValidAccount(Posting."Receivables Account")) then
       exit(false);
     foreach Pair in PostingPairs do begin
+      IsService := CopyStr(Pair, 1, 2) = 'S:';
+      if IsService then
+        Pair := CopyStr(Pair, 3);
       Divider := StrPos(Pair, '|');
       if Divider < 2 then
         exit(false);
@@ -575,11 +599,11 @@ codeunit 90259 "BCSF Master Data Source"
       VATGroup := CopyStr(Pair, Divider + 1, MaxStrLen(VATGroup));
       if not General.Get(Customer."Gen. Bus. Posting Group", ProductGroup) then
         exit(false);
-      if General.Blocked or (General."Sales Account" = '') or (General."COGS Account" = '') or
-        (General."Inventory Adjmt. Account" = '') then
+      if General.Blocked or (General."Sales Account" = '') or
+        (not IsService and ((General."COGS Account" = '') or (General."Inventory Adjmt. Account" = ''))) then
         exit(false);
       if CheckAccounts and (not ValidAccount(General."Sales Account") or
-        not ValidAccount(General."COGS Account") or not ValidAccount(General."Inventory Adjmt. Account")) then
+        (not IsService and (not ValidAccount(General."COGS Account") or not ValidAccount(General."Inventory Adjmt. Account")))) then
         exit(false);
       if not VAT.Get(Customer."VAT Bus. Posting Group", VATGroup) then
         exit(false);
@@ -878,7 +902,8 @@ codeunit 90259 "BCSF Master Data Source"
           begin
             Item.GetBySystemId(Entry."Record SystemId");
             Item.TestField(Blocked, false);
-            Item.TestField(Type, Item.Type::Inventory);
+            if Item.Type <> Item.Type::Service then
+              Item.TestField(Type, Item.Type::Inventory);
             Unit.Get(Item."No.", Item."Base Unit of Measure");
             Unit.TestField("Qty. per Unit of Measure", 1);
             Vendor.Get(Item."Vendor No.");

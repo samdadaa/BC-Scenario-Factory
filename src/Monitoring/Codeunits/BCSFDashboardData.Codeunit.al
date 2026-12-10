@@ -127,10 +127,14 @@ codeunit 90365 "BCSF Dashboard Data"
     JobId := Setup."Industry Job Id";
     if not IsNullGuid(JobId) then begin
       Profile.UseIndustry(Setup."Industry Code");
-      if Setup."Industry Code" = 'ECOMMERCE' then
-        Company.Replace('industry', DrugstoreLbl)
-      else
-        Company.Replace('industry', WholesaleLbl);
+      case Setup."Industry Code" of
+        'ECOMMERCE':
+          Company.Replace('industry', DrugstoreLbl);
+        'CONSULTING':
+          Company.Replace('industry', ConsultingLbl);
+        else
+          Company.Replace('industry', WholesaleLbl);
+      end;
       Company.Replace('modules', Profile.DescribeModules(Setup."Industry Additional Modules"));
       if Setup."Industry Generation Kind" = "BCSF Generation Kind"::Transactions then
         Company.Replace('modules', StrSubstNo(GenerationScopeLbl, Format(Setup."Industry Generation Kind"),
@@ -816,6 +820,7 @@ codeunit 90365 "BCSF Dashboard Data"
     MissingJobLbl: Label 'Background job unavailable - review the existing request before continuing';
     WholesaleLbl: Label 'Wholesale';
     DrugstoreLbl: Label 'Drugstore';
+    ConsultingLbl: Label 'Consulting';
     InitializedLbl: Label 'Company initialized';
     InitializingLbl: Label 'Company setup queued or running';
     FailedLbl: Label 'Phase failed - review setup or the current batch before continuing';

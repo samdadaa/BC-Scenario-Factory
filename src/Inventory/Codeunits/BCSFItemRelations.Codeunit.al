@@ -31,13 +31,18 @@ codeunit 90479 "BCSF Item Relations"
     ParentId := Entry."Entry Id";
     Settings := Setup.ReadSettings(Context);
     German := Contract.GetInteger(Context, 'dataLanguage') = 1;
-    AddReference(Item, '', CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, 10), Setup.PrimaryVendor(Context, LogicalKey), LogicalKey, 'SUPPLIER1', RunId, BatchId, ParentId, '<3D>');
+    AddReference(Item, '', ReferenceUnit(Item, Settings), Setup.PrimaryVendor(Context, LogicalKey), LogicalKey, 'SUPPLIER1', RunId, BatchId, ParentId, '<3D>');
     if LogicalKey = 1 then begin
-      AddReference(Item, '', CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, 10), Setup.ResolveVendor(Context, 2), LogicalKey, 'SUPPLIER2', RunId, BatchId, ParentId, '<7D>');
+      AddReference(Item, '', ReferenceUnit(Item, Settings), Setup.ResolveVendor(Context, 2), LogicalKey, 'SUPPLIER2', RunId, BatchId, ParentId, '<7D>');
+      // A service has no stock: no stockkeeping unit, variants, substitution or bins.
+      if Item.Type = Item.Type::Service then
+        exit;
       AddSKU(Item, CopyStr(Contract.GetCode(Settings, 'location'), 1, 10), RunId, BatchId, LogicalKey, ParentId);
       if (Setup.Quantity(Context, "BCSF Entity Type"::Customer) > 0) and not Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
         AddCustomerReference(Item, RunId, BatchId, ParentId);
     end;
+    if Item.Type = Item.Type::Service then
+      exit;
     if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
       CreateDrugstoreVariants(Item, German, RunId, BatchId, LogicalKey, ParentId)
     else
@@ -52,6 +57,16 @@ codeunit 90479 "BCSF Item Relations"
       AddSubstitution(Item, RunId, BatchId, ParentId);
     if Catalog.UsesBins(Contract.GetText(Context, 'profileCode')) and (LogicalKey in [1, 3]) then
       AddBin(Item, CopyStr(Contract.GetCode(Settings, 'location'), 1, 10), RunId, BatchId, LogicalKey, ParentId);
+  end;
+
+  /// <summary>Services have no pack unit; their vendor reference uses the base unit.</summary>
+  local procedure ReferenceUnit(Item: Record Item; Settings: JsonObject): Code[10]
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    if Item.Type = Item.Type::Service then
+      exit(Item."Base Unit of Measure");
+    exit(CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, 10));
   end;
 
   local procedure CreateDrugstoreVariants(Item: Record Item; German: Boolean; RunId: Guid; BatchId: Guid; LogicalKey: Integer; ParentId: Guid)
@@ -254,7 +269,7 @@ codeunit 90479 "BCSF Item Relations"
     Entry.Get(RunId, 'ITEM', LogicalKey, 'SUPPLIER1');
     Reference.GetBySystemId(Entry."Record SystemId");
     Reference.TestField("Item No.", Item."No.");
-    Reference.TestField("Unit of Measure", CopyStr(Contract.GetCode(Settings, 'packUnit'), 1, 10));
+    Reference.TestField("Unit of Measure", ReferenceUnit(Item, Settings));
     Reference.TestField("Reference Type No.", Setup.PrimaryVendor(Context, LogicalKey));
     GetItemVendor(Supplier, Reference."Reference Type No.", Item."No.", '');
     Supplier.TestField("Vendor Item No.", Reference."Reference No.");
@@ -263,6 +278,8 @@ codeunit 90479 "BCSF Item Relations"
       Reference.GetBySystemId(Entry."Record SystemId");
       Reference.TestField("Item No.", Item."No.");
       Reference.TestField("Reference Type No.", Setup.ResolveVendor(Context, 2));
+      if Item.Type = Item.Type::Service then
+        exit;
       Entry.Get(RunId, 'ITEM', LogicalKey, 'SKU');
       SKU.GetBySystemId(Entry."Record SystemId");
       SKU.TestField("Item No.", Item."No.");
@@ -270,6 +287,8 @@ codeunit 90479 "BCSF Item Relations"
       SKU.TestField("Reorder Point", 48);
       SKU.TestField("Reorder Quantity", 96);
     end;
+    if Item.Type = Item.Type::Service then
+      exit;
     if Drugstore.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
       Codes := Drugstore.VariantCodes(LogicalKey);
       if Codes <> '' then

@@ -1,0 +1,15 @@
+{
+  "Select an implemented company package. Wholesale, drugstore retail and consulting are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.": "Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel) und Beratung sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.",
+  "Wholesale,Drugstore,Consulting": "Großhandel,Drogerie,Beratung",
+  "Consulting": "Beratung",
+  "Consulting company": "Beratungsunternehmen",
+  "Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.": "Beratung benötigt Verkauf, Einkauf, Lager (Dienstleistungen), Projekte und die gemeinsame Finanzbasis. Wählen Sie weitere optionale Module; sie erzeugen Daten in der Folgeprozessstufe des Unternehmenspakets.",
+  " Planned sales quotes: %1; blanket orders: %2; sales orders: %3; sales invoices: %4. Services are never posted; there are no purchase orders. Revenue is posted through the company projects.": " Geplante Verkaufsangebote: %1; Rahmenaufträge: %2; Verkaufsaufträge: %3; Verkaufsrechnungen: %4. Dienstleistungen werden nicht gebucht; es gibt keine Einkaufsbestellungen. Erlöse werden über die Unternehmensprojekte gebucht.",
+  " Payments and application are not available for the consulting package. Select a different process.": " Zahlungen und Ausgleich sind für das Beratungspaket nicht verfügbar. Wählen Sie einen anderen Prozess.",
+  "The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.": "Das Beratungspaket bucht Projektstunden und Projektrechnungen, erzeugt aber keine Zahlungen oder Ausgleiche. Wählen Sie Stammdaten, ungebuchte Belege oder gebuchte Belege.",
+  "The consulting service catalog contains %1 distinct services; item number %2 exceeds it. Select a smaller package size.": "Der Beratungskatalog enthält %1 eindeutige Leistungen; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.",
+  "Consulting test: master data (small)": "Beratung-Test: Stammdaten (klein)",
+  "Consulting test: unposted offers, orders and project plans (small)": "Beratung-Test: ungebuchte Angebote, Aufträge und Projektplanung (klein)",
+  "Consulting test: posted project hours and invoices (small)": "Beratung-Test: gebuchte Projektstunden und Rechnungen (klein)",
+  "Consulting: company projects only (existing master data)": "Beratung: nur Unternehmensprojekte (vorhandene Stammdaten)"
+}

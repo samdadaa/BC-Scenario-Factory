@@ -172,3 +172,18 @@ Je frischer Mandant SKR03 und SKR04, Paketgröße Klein/Mittel/Groß. Vorab: Ini
 | MT-147 | Zweiter Lauf im selben Mandanten | Neue Projekte, keine doppelten Kapazitätstage |
 | MT-148 | Klein und Mittel, Drogerie und Großhandel; Assistent DE/EN | 2 bzw. 5 vollständige Projekte; Prüftexte übersetzt |
 | MT-149 | Fehlerkorrektur Modulliste: Erzeugungsart Bewegungsdaten wählen, Weiter/Zurück, Projekte an- und abwählen, Start (Großhandel und Drogerie) | Keine Meldung „Datensatz existiert bereits in Szenariomodul“; Modulauswahl bleibt erhalten |
+
+## SF-066 — Branchenpaket Beratung (nicht ausgeführt)
+
+| ID | Prüfung | Erwartung |
+| --- | --- | --- |
+| MT-150 | Assistent: Branche „Beratung“ wählen (DE und EN), Größe Klein, Stufe Stammdaten | Modulliste zeigt Verkauf, Einkauf, Lager, Finanzen, Projekte als Pflicht; Zusammenfassung nennt 15 Debitoren, 4 Kreditoren, 24 Artikel und 2 Projekte; Start erzeugt Debitoren (nur Firmen), Kreditoren, Projekte |
+| MT-151 | Artikelliste des Laufs | 24 Artikel vom Typ Dienstleistung, Einheit Stunde, Kategorie unter „Beratungsleistungen“, Attribute Leistungsart/Fachgebiet/Erfahrungsstufe, Lieferantenreferenz vorhanden; keine Lagerhaltungsdaten, Varianten oder Lagerbuchungsgruppe |
+| MT-152 | Stufe ungebuchte Belege, Größe Klein | 8 Angebote, 3 Rahmenaufträge, 6 Aufträge, 4 Rechnungen jeweils ungebucht, 1–3 Positionen mit Stundenmengen 4–40; keine Einkaufsbestellungen; Projekte mit Rechnungsentwurf |
+| MT-153 | Stufe gebuchte Belege (Freigabe durch die Wahl), SKR03 und SKR04 | Verkaufsbelege weiter ungebucht; Projektstunden und Projektrechnungen gebucht; Projektposten und Debitorenposten stimmen; Lauf ohne Fehler |
+| MT-154 | Stufe Zahlungen und Ausgleich | Start wird mit verständlicher Meldung abgelehnt, nichts geplant |
+| MT-155 | Größen Mittel und Groß | 80/400 Debitoren, 12/30 Kreditoren, 72/216 Artikel, 5/8 Projekte; kein Fehler zur Katalogkapazität |
+| MT-156 | Startvorlagen laden (DE/EN), Beratungsvorlagen öffnen und starten | Vier Vorlagen mit übersetzten Namen; eigene Namen bleiben; Freigaben nicht gesetzt; Projekt-Vorlage auf vorhandenen Stammdaten erzeugt nur Projekte mit Beratungsdefinitionen |
+| MT-157 | Regression: Großhandel und Drogerie je klein (Stammdaten, ungebucht, gebucht) | Unverändertes Verhalten: Lagerartikel, Wareneingänge, Verkaufsbuchung, Retouren (Drogerie) |
+| MT-158 | Dashboard und Wiederaufnahme | Branche „Beratung“ angezeigt; Artikel/Debitoren/Kreditoren/Projekte als Ergebnisse mit Drilldown; Pause/Wiederaufnahme ohne Duplikate |
+

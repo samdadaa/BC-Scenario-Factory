@@ -231,8 +231,16 @@ codeunit 90275 "BCSF Process Coordinator"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     // The drugstore package (ECOMMERCE 1) uses the same assortment-wide, demand-based planning as wholesale 6.
+    // The consulting package (CONSULTING 4) uses the assortment-wide item selection; it has no purchase planning.
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context));
+      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context));
+  end;
+
+  procedure IsConsulting(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4'));
   end;
 
   procedure IsDrugstore(Context: JsonObject): Boolean
@@ -247,13 +255,19 @@ codeunit 90275 "BCSF Process Coordinator"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context));
+      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context));
   end;
 
   procedure WholesaleLineCount(Context: JsonObject; EntityCode: Code[30]; LogicalKey: Integer): Integer
   begin
     if not IsWholesaleQualityProfile(Context) then
       exit(1);
+    // Consulting offers and orders combine one to three services; framework agreements three.
+    if IsConsulting(Context) then begin
+      if EntityCode = 'SALES.BLANKET' then
+        exit(3);
+      exit(1 + ((LogicalKey - 1) mod 3));
+    end;
     // Stock-building purchase documents of the drugstore package group three to six positions.
     if IsDrugstore(Context) then begin
       if EntityCode = 'PURCHASE.ORDER' then
@@ -367,6 +381,10 @@ codeunit 90275 "BCSF Process Coordinator"
   var
     Seed: Codeunit "BCSF Seed Engine";
   begin
+    // Consulting positions are hours: four to forty in steps of four.
+    if IsConsulting(Context) then
+      exit(4 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
+        'CONSULTING.LINE.' + Format(LineIndex, 0, 9), 1, 10));
     exit(2 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
       'WHOLESALE.LINE.' + Format(LineIndex, 0, 9), 1, 6));
   end;
