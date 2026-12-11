@@ -41,8 +41,8 @@ page 90101 "BCSF Factory Setup Card"
         field(Industry; IndustryChoice)
         {
           Caption = 'Industry';
-          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction,Service';
-          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting, construction and service and maintenance are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
+          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction,Service,Distribution';
+          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance and distribution and logistics are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
           trigger OnValidate()
           begin
             ApplyIndustry();
@@ -446,6 +446,8 @@ page 90101 "BCSF Factory Setup Card"
       exit('CONSTRUCTION');
     if IndustryChoice = IndustryChoice::Service then
       exit('SERVICE');
+    if IndustryChoice = IndustryChoice::Distribution then
+      exit('DISTRIBUTION');
     exit('');
   end;
 
@@ -460,6 +462,8 @@ page 90101 "BCSF Factory Setup Card"
         IndustryName := ConstructionLbl;
       IndustryChoice::Service:
         IndustryName := ServiceLbl;
+      IndustryChoice::Distribution:
+        IndustryName := DistributionLbl;
       else
         IndustryName := WholesaleLbl;
     end;
@@ -491,6 +495,8 @@ page 90101 "BCSF Factory Setup Card"
       ModulesHint := ConstructionModulesHintLbl;
     if IndustryChoice = IndustryChoice::Service then
       ModulesHint := ServiceModulesHintLbl;
+    if IndustryChoice = IndustryChoice::Distribution then
+      ModulesHint := DistributionModulesHintLbl;
     CurrPage.CompanyModules.Page.ShowOptionalOnly(GenerationKind = GenerationKind::Transactions);
   end;
 
@@ -633,7 +639,7 @@ page 90101 "BCSF Factory Setup Card"
     ProcessChoice: Option Master,Documents,Posted,Payments;
     PostingApproved: Boolean;
     IndustryName: Text;
-    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction,Service;
+    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction,Service,Distribution;
     ReviewText: Text;
     ExistingFoundationLbl: Label ' Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.';
     NewDatasetLbl: Label 'A new run creates the displayed synthetic records in this company. ';
@@ -647,6 +653,8 @@ page 90101 "BCSF Factory Setup Card"
     ConsultingLbl: Label 'Consulting';
     ConstructionLbl: Label 'Construction';
     ServiceLbl: Label 'Service and maintenance';
+    DistributionLbl: Label 'Distribution and logistics';
+    DistributionModulesHintLbl: Label 'Distribution requires Sales, Purchasing, Inventory (logistics supplies), Warehouse (locations and transfers) and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ServiceModulesHintLbl: Label 'Service and maintenance requires Sales, Purchasing, Inventory (spare parts), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConstructionModulesHintLbl: Label 'Construction requires Sales, Purchasing, Inventory (building materials), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConsultingModulesHintLbl: Label 'Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';

@@ -16,6 +16,7 @@ codeunit 90480 "BCSF Item Masters"
     Consulting: Codeunit "BCSF Consulting Catalog";
     Construction: Codeunit "BCSF Construction Catalog";
     ServicePackage: Codeunit "BCSF Service Catalog";
+    DistributionPackage: Codeunit "BCSF Distribution Catalog";
     Contract: Codeunit "BCSF Contract JSON";
     German: Boolean;
     IsWholesaleV5: Boolean;
@@ -37,6 +38,10 @@ codeunit 90480 "BCSF Item Masters"
     end;
     if ServicePackage.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
       CreateServiceCategories(RunId, BatchId, German);
+      exit;
+    end;
+    if DistributionPackage.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
+      CreateDistributionCategories(RunId, BatchId, German);
       exit;
     end;
     // Wholesale v5 allows materials to vary within each category.
@@ -100,6 +105,17 @@ codeunit 90480 "BCSF Item Masters"
     RootId := NewCategory(RunId, BatchId, ServicePackage.RootCode(), '', ServicePackage.GroupCaption(ServicePackage.RootCode(), German), RootId);
     foreach Group in ServicePackage.GroupCodes().Split(',') do
       NewCategory(RunId, BatchId, CopyStr(Group, 1, 10), ServicePackage.RootCode(), ServicePackage.GroupCaption(CopyStr(Group, 1, 10), German), RootId);
+  end;
+
+  local procedure CreateDistributionCategories(RunId: Guid; BatchId: Guid; German: Boolean)
+  var
+    DistributionPackage: Codeunit "BCSF Distribution Catalog";
+    Group: Text;
+    RootId: Guid;
+  begin
+    RootId := NewCategory(RunId, BatchId, DistributionPackage.RootCode(), '', DistributionPackage.GroupCaption(DistributionPackage.RootCode(), German), RootId);
+    foreach Group in DistributionPackage.GroupCodes().Split(',') do
+      NewCategory(RunId, BatchId, CopyStr(Group, 1, 10), DistributionPackage.RootCode(), DistributionPackage.GroupCaption(CopyStr(Group, 1, 10), German), RootId);
   end;
 
   local procedure NewCategory(RunId: Guid; BatchId: Guid; Suffix: Code[10]; ParentSuffix: Code[10]; Description: Text; ParentId: Guid): Guid
@@ -189,11 +205,25 @@ codeunit 90480 "BCSF Item Masters"
     Consulting: Codeunit "BCSF Consulting Catalog";
     Construction: Codeunit "BCSF Construction Catalog";
     ServicePackage: Codeunit "BCSF Service Catalog";
+    DistributionPackage: Codeunit "BCSF Distribution Catalog";
     Contract: Codeunit "BCSF Contract JSON";
     Group: Text;
     Suffix: Code[10];
     Index: Integer;
   begin
+    if DistributionPackage.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
+      Entry.Get(RunId, 'ITEM', 1, 'CAT-' + DistributionPackage.RootCode());
+      Category.GetBySystemId(Entry."Record SystemId");
+      Category.TestField(Code, Catalog.CategoryCode(RunId, DistributionPackage.RootCode()));
+      Category.TestField("Parent Category", '');
+      foreach Group in DistributionPackage.GroupCodes().Split(',') do begin
+        Entry.Get(RunId, 'ITEM', 1, 'CAT-' + Group);
+        Category.GetBySystemId(Entry."Record SystemId");
+        Category.TestField(Code, Catalog.CategoryCode(RunId, CopyStr(Group, 1, 10)));
+        Category.TestField("Parent Category", Catalog.CategoryCode(RunId, DistributionPackage.RootCode()));
+      end;
+      exit;
+    end;
     if ServicePackage.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then begin
       Entry.Get(RunId, 'ITEM', 1, 'CAT-' + ServicePackage.RootCode());
       Category.GetBySystemId(Entry."Record SystemId");

@@ -407,7 +407,8 @@ codeunit 90478 "BCSF Item Setup"
       not ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) and
       not ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4')) and
       not ((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4')) and
-      not ((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') = '4')) then
+      not ((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') = '4')) and
+      not ((Contract.GetText(Context, 'profileCode') = 'DISTRIBUTION') and (Contract.GetText(Context, 'profileVersion') = '4')) then
       exit(ResolveVendor(Context, 1));
     if not Contract.GetBoolean(ReadSettings(Context), 'generatedVendors') then
       exit(ResolveVendor(Context, 1));

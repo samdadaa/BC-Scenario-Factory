@@ -459,3 +459,11 @@ Berechtigungssatz `BCSFADMIN` um das Codeunit ergänzt. Geändert: Item Catalog/
 | Inventory | 90500 | Codeunit | BCSF Service Catalog | `src/Inventory/Codeunits/BCSFServiceCatalog.Codeunit.al` |
 
 Geänderte Bestandsobjekte: Wholesale Profile, Starter Catalog, Item Catalog/Masters/Setup, Sales Setup, Master Data Source, Process Coordinator, Company Initialization, Partner Catalog, Project Catalog, Dashboard Data, Factory Setup Card, Berechtigungssatz BCSFADMIN. Keine neuen Tabellen oder Seiten.
+
+## SF-069 – reale Ergänzungen
+
+| Modul | ID | Typ | Name | Datei |
+| --- | --- | --- | --- | --- |
+| Inventory | 90501 | Codeunit | BCSF Distribution Catalog | `src/Inventory/Codeunits/BCSFDistributionCatalog.Codeunit.al` |
+
+Geänderte Bestandsobjekte wie SF-068, zusätzlich Company Initialization (Lagerverwaltung als Pflichtmodul). Keine neuen Tabellen oder Seiten.

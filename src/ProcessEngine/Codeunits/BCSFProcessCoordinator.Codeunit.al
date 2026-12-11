@@ -233,7 +233,15 @@ codeunit 90275 "BCSF Process Coordinator"
     // The drugstore package (ECOMMERCE 1) uses the same assortment-wide, demand-based planning as wholesale 6.
     // The consulting package (CONSULTING 4) uses the assortment-wide item selection; it has no purchase planning.
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context));
+      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context));
+  end;
+
+  /// <summary>The distribution and logistics package (DISTRIBUTION 4) uses the demand-based planning of wholesale 6 with trade quantities.</summary>
+  procedure IsDistribution(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'DISTRIBUTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
   end;
 
   /// <summary>The service and maintenance package (SERVICE 4) uses the demand-based planning of wholesale 6 with spare-part quantities.</summary>
@@ -271,7 +279,7 @@ codeunit 90275 "BCSF Process Coordinator"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context));
+      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context));
   end;
 
   procedure WholesaleLineCount(Context: JsonObject; EntityCode: Code[30]; LogicalKey: Integer): Integer
@@ -405,6 +413,10 @@ codeunit 90275 "BCSF Process Coordinator"
     if IsConstruction(Context) then
       exit(5 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
         'CONSTRUCTION.LINE.' + Format(LineIndex, 0, 9), 1, 10));
+    // Logistics supplies are sold in trade quantities: ten to one hundred in steps of ten.
+    if IsDistribution(Context) then
+      exit(10 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
+        'DISTRIBUTION.LINE.' + Format(LineIndex, 0, 9), 1, 10));
     // Spare parts are picked in small quantities: one to eight pieces.
     if IsServicePackage(Context) then
       exit(Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),

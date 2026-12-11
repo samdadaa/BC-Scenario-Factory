@@ -85,6 +85,7 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedConsultingReference();
         SeedConstructionReference();
         SeedServiceReference();
+        SeedDistributionReference();
     end;
 
     // Construction package (CONSTRUCTION 4): building materials, contractor partners, stock-building purchases and construction projects.
@@ -158,6 +159,41 @@ codeunit 90155 "BCSF Starter Catalog"
                     3: Scenario.Description := ServicePackagePostedLbl;
                     4: Scenario.Description := ServicePackageFollowUpLbl;
                     5: Scenario.Description := ServicePackageProjectsLbl;
+                end;
+                // Loading a test template never grants posting or payment approval.
+                Scenario.Modify(true);
+            end;
+        end;
+    end;
+
+    // Distribution package (DISTRIBUTION 4): logistics supplies, trade customers, stock-building purchases and transfers between locations.
+    local procedure SeedDistributionReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('DISTRIBUTION');
+        for VariantNo := 1 to 4 do begin
+            Evaluate(Id, '{B55C5000-AB51-4050-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3: Mode := Mode::PostedMovements;
+                    4: Mode := Mode::FollowUpProcesses;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := DistributionPackageMasterLbl;
+                    2: Scenario.Description := DistributionPackageUnpostedLbl;
+                    3: Scenario.Description := DistributionPackagePostedLbl;
+                    4: Scenario.Description := DistributionPackageFollowUpLbl;
                 end;
                 // Loading a test template never grants posting or payment approval.
                 Scenario.Modify(true);
@@ -928,6 +964,39 @@ codeunit 90155 "BCSF Starter Catalog"
                     exit;
                 end;
             end;
+        // Distribution starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'DISTRIBUTION') and (Scenario."Profile Version" = '4') then
+            for VariantNo := 1 to 4 do begin
+                Evaluate(Id, '{B55C5000-AB51-4050-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1:
+                            begin
+                                Name := DistributionPackageMasterLbl;
+                                Known := 'Distribution test: master data (small)|Distribution-Test: Stammdaten (klein)';
+                            end;
+                        2:
+                            begin
+                                Name := DistributionPackageUnpostedLbl;
+                                Known := 'Distribution test: unposted documents (small)|Distribution-Test: ungebuchte Belege (klein)';
+                            end;
+                        3:
+                            begin
+                                Name := DistributionPackagePostedLbl;
+                                Known := 'Distribution test: posted documents with stock build-up (small)|Distribution-Test: gebuchte Belege mit Bestandsaufbau (klein)';
+                            end;
+                        4:
+                            begin
+                                Name := DistributionPackageFollowUpLbl;
+                                Known := 'Distribution test: payments and application (small)|Distribution-Test: Zahlungen und Ausgleich (klein)';
+                            end;
+                    end;
+                    // A renamed starter keeps its own description.
+                    if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
+                        Name := Scenario.Description;
+                    exit;
+                end;
+            end;
         for Industry := 1 to 8 do
             for VariantNo := 1 to 7 do begin
                 Id := GetStarterId(Industry, VariantNo);
@@ -1065,6 +1134,10 @@ codeunit 90155 "BCSF Starter Catalog"
         ServicePackagePostedLbl: Label 'Service test: posted documents with spare-part build-up (small)';
         ServicePackageFollowUpLbl: Label 'Service test: payments and application (small)';
         ServicePackageProjectsLbl: Label 'Service: company projects only (existing master data)';
+        DistributionPackageMasterLbl: Label 'Distribution test: master data (small)';
+        DistributionPackageUnpostedLbl: Label 'Distribution test: unposted documents (small)';
+        DistributionPackagePostedLbl: Label 'Distribution test: posted documents with stock build-up (small)';
+        DistributionPackageFollowUpLbl: Label 'Distribution test: payments and application (small)';
         ConsultingMasterLbl: Label 'Consulting test: master data (small)';
         ConsultingUnpostedLbl: Label 'Consulting test: unposted offers, orders and project plans (small)';
         ConsultingPostedLbl: Label 'Consulting test: posted project hours and invoices (small)';

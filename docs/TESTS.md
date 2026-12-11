@@ -1079,3 +1079,9 @@ Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.14.0 mit `alc` (Code
 Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.15.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1701 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und `check_dashboard.mjs` bestanden (statische Prüfungen).
 
 **Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Standardbuchung, Projektmaterial, Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-170 bis MT-178](MANUELLE_TESTS.md#sf-068--branchenpaket-service-und-wartung-nicht-ausgeführt).
+
+## SF-069 — Prüfstand
+
+Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.16.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1710 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und `check_dashboard.mjs` bestanden (statische Prüfungen). Zuordnung Bestellposition ↔ Primärlieferant rechnerisch für alle Größen ohne Abweichung.
+
+**Nicht ausgeführt:** AL-Tests, Sandbox-Läufe aller Stufen, Standardbuchung, Lagerverwaltung/Umlagerung, Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-180 bis MT-188](MANUELLE_TESTS.md#sf-069--branchenpaket-distribution-und-logistik-nicht-ausgeführt).

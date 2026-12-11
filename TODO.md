@@ -114,6 +114,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
 | [SF-067](#sf-067) | P1 | Erledigt | Branchenpaket Bau/Projektgeschäft (`CONSTRUCTION` 4): Baustoffkatalog, Bau-Partner, Baustellenprojekte mit Material, Startvorlagen; vom Nutzer abgenommen (11.12.2026) nach Korrektur `itemType` |
 | [SF-068](#sf-068) | P1 | Erledigt | Branchenpaket Service und Wartung (`SERVICE` 4): Ersatzteilkatalog, Betreiber-Kunden, Serviceeinsatz-Projekte mit Material, Startvorlagen; Sandbox-Lauf vom Nutzer als funktionierend gemeldet (11.12.2026) nach Korrektur der Lieferantenzahl |
+| [SF-069](#sf-069) | P1 | Erledigt | Branchenpaket Distribution und Logistik (`DISTRIBUTION` 4): Logistikbedarf-Katalog, Handelskunden, Lagerverwaltung als Pflichtmodul, Startvorlagen; kompiliert, nicht nativ geprüft |
 | [SF-066](#sf-066) | P1 | Erledigt | Branchenpaket Dienstleistung/Beratung (`CONSULTING` 4): Dienstleistungsartikel, B2B-Partner, Beratungsprojekte, Startvorlagen; Sandbox-Lauf vom Nutzer als funktionierend gemeldet (10.12.2026) |
 | [SF-065](#sf-065) | P1 | Erledigt | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; vom Nutzer abgenommen (10.12.2026) |
 | [SF-064](#sf-064) | P1 | Erledigt | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; vom Nutzer abgenommen (10.12.2026) |
@@ -1303,4 +1304,23 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 - [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-068--prüfstand)).
 - [ ] Native Prüfung MT-170..MT-178 in der Sandbox (SKR03 und SKR04) einschließlich Regression.
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+
+### SF-069 — Branchenpaket Distribution und Logistik (`DISTRIBUTION` Version 4)
+
+**Status:** Erledigt (Nutzerabnahme 11.12.2026, Lauf funktioniert) · **Priorität:** P1
+**Abhängigkeiten:** SF-045, SF-064–SF-068 (alle abgenommen) · **Betroffene Module:** IndustryProfiles, Inventory, DataGeneration, ProcessEngine, Sales, Core (Assistent, Berechtigung), Monitoring, Übersetzungen
+
+**Ausgangslage:** Ausführbar waren Großhandel, Drogerie, Beratung, Bau und Service. `DISTRIBUTION` existierte nur als ältere technische Planungsvorlage (Versionen 1–3).
+
+**Ziel:** Distribution und Logistik als sechste Branche im gemeinsamen Ablauf, ohne eigenen Assistenten, neue Seiten, Tabellen oder Dependencies; Lagerorte und Umlagerungen über den vorhandenen Lagerprozess.
+
+**Umfang:** Eigener Logistikbedarf-Katalog (144 Lagerartikel), Handels- und Versandkunden, Hersteller als Lieferanten (Anzahl teilt Artikelzahl), Einkauf/Verkauf nach dem Großhandel-6-Pfad mit Wareneingang vor gebuchtem Verkauf, Handelsmengen (10–100), Lagerverwaltung als Pflichtmodul, vier Stufen einschließlich Zahlungen, vier Startvorlagen, Übersetzungen DE/EN. Vertrag: [DISTRIBUTION_PACKAGE.md](docs/DISTRIBUTION_PACKAGE.md).
+
+**Querschnitt:** Dashboard (Branchenbezeichnung, vorhandene Drilldowns), Workflow (sechste Branche, Pflichtmodul, Zusammenfassung), Stammdaten (Katalog, Partner), Einrichtung (Einheiten, Lagerort, Lagerverwaltungs-Grundlage), Übersetzungen (1710 Einheiten).
+
+**Grenzen:** Keine Retouren, Kommissionierung/Versandplanung, Frachtabrechnung; keine Projektvorlage (Projekte optional).
+
+- [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-069--prüfstand)).
+- [ ] Native Prüfung MT-180..MT-188 in der Sandbox (SKR03 und SKR04) einschließlich Regression.
 - [ ] Menschliche Abnahme; erst danach Erledigt.

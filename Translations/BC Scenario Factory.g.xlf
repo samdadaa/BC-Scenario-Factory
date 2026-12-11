@@ -1003,6 +1003,16 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType CostPostingLbl</note>
         </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 2720590772" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution and logistics</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType DistributionLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 3929879782" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution requires Sales, Purchasing, Inventory (logistics supplies), Warehouse (locations and transfers) and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType DistributionModulesHintLbl</note>
+        </trans-unit>
         <trans-unit id="Page 1896398021 - NamedType 3901634850" size-unit="char" translate="yes" xml:space="preserve">
           <source> Planned purchase orders: %1; sales quotes: %2; sales orders: %3; sales invoices: %4. Quotes remain unposted; posting follows the selected process and approval.</source>
           <note from="Developer" annotates="general" priority="2">%1 = purchases, %2 = quotes, %3 = orders, %4 = invoices</note>
@@ -1169,7 +1179,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select an implemented company package. Wholesale, drugstore retail, consulting, construction and service and maintenance are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
+          <source>Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance and distribution and logistics are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -1179,7 +1189,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale,Drugstore,Consulting,Construction,Service</source>
+          <source>Wholesale,Drugstore,Consulting,Construction,Service,Distribution</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
         </trans-unit>
@@ -3128,6 +3138,26 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DistributionLbl</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 55188474" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution test: payments and application (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DistributionPackageFollowUpLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2102913738" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution test: master data (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DistributionPackageMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 3818347749" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution test: posted documents with stock build-up (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DistributionPackagePostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 646161620" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution test: unposted documents (small)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType DistributionPackageUnpostedLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3043848220 - NamedType 3901634850" size-unit="char" translate="yes" xml:space="preserve">
           <source>Sales: Unposted Documents</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3338,6 +3368,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType DateRangeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 2720590772" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution and logistics company</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType DistributionLbl</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3298024591 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
           <source>Drugstore company</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -3402,6 +3437,11 @@
           <source>The consulting service catalog contains %1 distinct services; item number %2 exceeds it. Select a smaller package size.</source>
           <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = requested item number</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Consulting Catalog - NamedType CapacityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 959421767 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The distribution supplies catalog contains %1 distinct stock items; item number %2 exceeds it. Select a smaller package size.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = requested item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Distribution Catalog - NamedType CapacityErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1777064832 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
           <source>The drugstore assortment supports up to %1 unique products. Requested item key %2 is out of range.</source>
@@ -4347,6 +4387,11 @@
           <source>Diagnostics</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DiagnosticsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 2720590772" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Distribution and logistics</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DistributionLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 3898954772 - NamedType 35393987" size-unit="char" translate="yes" xml:space="preserve">
           <source>Drugstore</source>

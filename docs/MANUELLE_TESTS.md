@@ -220,3 +220,21 @@ Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.15.0. Alle Fälle s
 | MT-178 | Dashboard | Branche „Service und Wartung“; Artikel, Debitoren, Kreditoren, Belege, Projekte mit Drilldown |
 
 **Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Lasttest.
+
+## SF-069 — Branchenpaket Distribution und Logistik (nicht ausgeführt)
+
+Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.16.0. Alle Fälle sind lokal nicht ausgeführt.
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-180 | Assistent: Branche „Distribution“, klein, Stammdaten | 25 Debitoren, 4 Kreditoren, 24 Logistikartikel (Lagerartikel, 19 % MwSt.); Lagerverwaltung als Pflichtmodul; Zusammenfassung nennt Distribution und Logistik |
+| MT-181 | Katalog: Kategorien und Attribute | Wurzelkategorie Logistikbedarf mit vier Gruppen; Marke, Ausführung, Gebinde; Namen DE/EN |
+| MT-182 | Ungebuchte Belege | 12 Bestellungen, 4 Angebote, 3 Rahmenaufträge, 12 Aufträge, 5 Rechnungen; Mengen 10–100; keine übersprungenen Einheiten |
+| MT-183 | Gebuchte Stufe nach Freigabe | Wareneingänge vor Verkäufen; Standardbuchung; keine Duplikate nach Wiederaufnahme |
+| MT-184 | Zahlungsstufe | Zahlungen und Ausgleich für gebuchte Rechnungen |
+| MT-185 | Größen Mittel und Groß | 120/600 Debitoren, 12/24 Kreditoren, 72/144 Artikel; keine übersprungenen Bestellungen |
+| MT-186 | Startvorlagen laden (DE/EN) und starten | Vier Vorlagen, Namen übersetzt, eigene Namen bleiben, keine Freigaben |
+| MT-187 | Regression Großhandel, Drogerie, Beratung, Bau, Service je klein | Unverändertes Verhalten |
+| MT-188 | Dashboard und Lagerverwaltung | Branche „Distribution und Logistik“; Lagerorte und Umlagerungsposten vorhanden, Drilldowns |
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Lasttest.

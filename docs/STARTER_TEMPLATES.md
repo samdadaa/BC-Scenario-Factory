@@ -110,3 +110,7 @@ Fünf geschützte Vorlagen `{B55C4800-AB51-4048-9C00-00000000000N}` (CONSTRUCTIO
 ## SF-068 – Service-Startvorlagen
 
 Fünf geschützte Vorlagen `{B55C4900-AB51-4049-9C00-00000000000N}` (SERVICE Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege und Serviceeinsatzplanung, 3 gebuchte Belege mit Ersatzteilaufbau, 4 Zahlungen und Ausgleich, 5 nur Unternehmensprojekte auf vorhandenen Stammdaten. Eigene Namen/Werte, entfernte oder archivierte Starter und gespeicherte Läufe bleiben geschützt; Quoten wie Großhandel 6; keine Freigabe durch das Laden.
+
+## SF-069 – Distribution-Startvorlagen
+
+Vier geschützte Vorlagen `{B55C5000-AB51-4050-9C00-00000000000N}` (DISTRIBUTION Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege, 3 gebuchte Belege mit Bestandsaufbau, 4 Zahlungen und Ausgleich. Keine Projekte-Vorlage, da Projekte nicht Teil des Pakets sind. Eigene Namen/Werte, entfernte oder archivierte Starter und gespeicherte Läufe bleiben geschützt; keine Freigabe durch das Laden.

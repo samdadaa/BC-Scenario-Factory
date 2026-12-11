@@ -205,3 +205,7 @@ Vierte ausführbare Branche im gemeinsamen Ablauf (Kontenplan → Branche → Gr
 ## SF-068 – Paket Service und Wartung (SERVICE 4)
 
 Fünfte Branche im gemeinsamen Ablauf (Kontenplan → Branche → Größe → Stufe → Start). Eigener Ersatzteilkatalog (144 Lagerartikel), Betreiber als Kunden, Komponentenlieferanten, Serviceeinsätze als Projekte mit Ersatzteilverbrauch, alle vier Stufen. Vertrag: [SERVICE_PACKAGE.md](SERVICE_PACKAGE.md). Nicht nativ abgenommen.
+
+## SF-069 – Paket Distribution und Logistik (DISTRIBUTION 4)
+
+Sechste Branche im gemeinsamen Ablauf. Eigener Logistikbedarf-Katalog (144 Lagerartikel), Handels- und Versandkunden, Hersteller als Lieferanten, Lagerverwaltung als Pflichtmodul, alle vier Stufen. Vertrag: [DISTRIBUTION_PACKAGE.md](DISTRIBUTION_PACKAGE.md). Nicht nativ abgenommen.

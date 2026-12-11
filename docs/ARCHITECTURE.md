@@ -280,3 +280,7 @@ Der Paketschlüssel `CONSTRUCTION` Version 4 konfiguriert vorhandene Generatoren
 ## SF-068 – Branchenpaket Service und Wartung
 
 `SERVICE` Version 4 nutzt wie Bau den Großhandel-6-Pfad (`IsWholesaleV6`, `IsWholesaleQualityProfile`) und die Wareneingangs-Voraussetzung für gebuchte Verkäufe. Eigene Bausteine: Katalog 90500, Partnerpools, Projektdefinitionen, Mengen, Startvorlagen. Versionen 1–3 von `SERVICE` bleiben ältere technische Planungsvorlagen. Dienstleistungsartikel (SF-066) werden in diesem Paket nicht verwendet; siehe Entwurfsentscheidung in [SERVICE_PACKAGE.md](SERVICE_PACKAGE.md).
+
+## SF-069 – Branchenpaket Distribution und Logistik
+
+`DISTRIBUTION` Version 4 nutzt den Großhandel-6-Pfad (`IsWholesaleV6`, `IsWholesaleQualityProfile`) und macht das Lagerverwaltungsmodul zum Pflichtmodul (Grundlage in `BCSF Company Initialization` wie bei der Drogerie). Eigene Bausteine: Katalog 90501, Partnerpools, Mengen, Startvorlagen. Versionen 1–3 bleiben ältere Planungsvorlagen. Invariante: Lieferantenanzahl teilt Artikelanzahl.

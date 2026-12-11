@@ -68,6 +68,15 @@ codeunit 90257 "BCSF Partner Catalog"
         Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
           ConstructionPartnerActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
     end else
+    if IsDistribution(Context) then begin
+      // Clients are trading and shipping companies, vendors are packaging and equipment manufacturers.
+      if German then
+        Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
+          DistributionPartnerActivity(Entity, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
+      else
+        Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
+          DistributionPartnerActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
+    end else
     if IsServicePackage(Context) then begin
       // Clients are operators of technical plants and buildings, vendors are spare-part and component suppliers.
       if German then
@@ -106,6 +115,13 @@ codeunit 90257 "BCSF Partner Catalog"
         Values.Replace('itemDescription', 'Baufix Portlandzement CEM II 32 R')
       else
         Values.Replace('itemDescription', 'Baufix Portland cement CEM II 32 R');
+      exit;
+    end;
+    if IsDistribution(Context) then begin
+      if German then
+        Values.Replace('itemDescription', 'Logipack Versandkarton 300x200x150')
+      else
+        Values.Replace('itemDescription', 'Logipack Shipping carton 300x200x150');
       exit;
     end;
     if IsServicePackage(Context) then begin
@@ -147,6 +163,25 @@ codeunit 90257 "BCSF Partner Catalog"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  procedure IsDistribution(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'DISTRIBUTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  local procedure DistributionPartnerActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
+  begin
+    if Entity = 'VENDOR' then begin
+      if German then
+        exit(SelectStr((Index mod 8) + 1, DistributionVendorDETok));
+      exit(SelectStr((Index mod 8) + 1, DistributionVendorENTok));
+    end;
+    if German then
+      exit(SelectStr((Index mod 8) + 1, DistributionClientDETok));
+    exit(SelectStr((Index mod 8) + 1, DistributionClientENTok));
   end;
 
   procedure IsServicePackage(Context: JsonObject): Boolean
@@ -321,6 +356,10 @@ codeunit 90257 "BCSF Partner Catalog"
     DistributionENTok: Label 'Logistics,Goods Distribution,Warehouse Services,Distribution,Procurement,Specialist Distribution,Trade Logistics,Material Supply', Locked = true;
     EcommerceDETok: Label 'Onlinehandel,Direktvertrieb,Versandhandel,Digitalvertrieb,Einzelhandel,Onlineshop,Warenvertrieb,Handel', Locked = true;
     EcommerceENTok: Label 'Online Retail,Direct Sales,Mail Order,Digital Sales,Retail,Online Store,Distribution,Trading', Locked = true;
+    DistributionClientDETok: Label 'Versandhandel,Onlinehändler,Lebensmittelhandel,Möbelhandel,Getränkehandel,Fachgroßhandel,Lagerdienstleister,Produktionsbetrieb', Locked = true;
+    DistributionClientENTok: Label 'Mail Order,Online Retail,Food Retail,Furniture Retail,Beverage Trade,Specialist Wholesale,Warehouse Services,Manufacturing', Locked = true;
+    DistributionVendorDETok: Label 'Kartonagen,Folienwerk,Palettenwerk,Fördertechnik,Etikettenhersteller,Gurtweberei,Stahlregalbau,Kunststoffverarbeitung', Locked = true;
+    DistributionVendorENTok: Label 'Cartons,Film Works,Pallet Works,Conveyor Technology,Label Manufacturing,Strap Weaving,Steel Racking,Plastics Processing', Locked = true;
     ServiceClientDETok: Label 'Gebäudemanagement,Klinikbetrieb,Hotelbetrieb,Rechenzentrum,Lebensmittelproduktion,Wohnungswirtschaft,Schwimmbadbetrieb,Logistikzentrum', Locked = true;
     ServiceClientENTok: Label 'Facility Management,Hospital Operations,Hotel Operations,Data Centre,Food Production,Housing Association,Swimming Pool Operations,Logistics Centre', Locked = true;
     ServiceVendorDETok: Label 'Filtertechnik,Antriebstechnik,Pumpenhandel,Elektrokomponenten,Schmierstoffe,Kältetechnik,Armaturen,Ersatzteilhandel', Locked = true;

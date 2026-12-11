@@ -1,0 +1,12 @@
+{
+  "Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance and distribution and logistics are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.": "Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel), Beratung, Bau, Service und Wartung sowie Distribution und Logistik sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.",
+  "Wholesale,Drugstore,Consulting,Construction,Service,Distribution": "Großhandel,Drogerie,Beratung,Bau,Service,Distribution",
+  "Distribution and logistics": "Distribution und Logistik",
+  "Distribution and logistics company": "Distributions- und Logistikunternehmen",
+  "Distribution requires Sales, Purchasing, Inventory (logistics supplies), Warehouse (locations and transfers) and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.": "Distribution benötigt Verkauf, Einkauf, Lager (Logistikbedarf), Lagerverwaltung (Lagerorte und Umlagerungen) und die gemeinsame Finanzbasis. Wählen Sie weitere optionale Module; sie erzeugen Daten in der Folgeprozessstufe des Unternehmenspakets.",
+  "The distribution supplies catalog contains %1 distinct stock items; item number %2 exceeds it. Select a smaller package size.": "Der Logistikbedarf-Katalog enthält %1 eindeutige Lagerartikel; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.",
+  "Distribution test: master data (small)": "Distribution-Test: Stammdaten (klein)",
+  "Distribution test: unposted documents (small)": "Distribution-Test: ungebuchte Belege (klein)",
+  "Distribution test: posted documents with stock build-up (small)": "Distribution-Test: gebuchte Belege mit Bestandsaufbau (klein)",
+  "Distribution test: payments and application (small)": "Distribution-Test: Zahlungen und Ausgleich (klein)"
+}

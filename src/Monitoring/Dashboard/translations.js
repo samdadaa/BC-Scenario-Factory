@@ -66,6 +66,7 @@ window.BCSFDashboardTranslations = {
     "Dependency preview": "Abh\u00e4ngigkeitsvorschau",
     "Diagnostics": "Diagnose",
     "Diagnostics and expert templates": "Diagnose und Expertenvorlagen",
+    "Distribution and logistics": "Distribution und Logistik",
     "Draft": "Entwurf",
     "Drugstore": "Drogerie",
     "Earliest start": "Fr\u00fchester Start",

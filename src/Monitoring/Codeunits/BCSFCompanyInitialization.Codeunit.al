@@ -112,7 +112,7 @@ codeunit 90361 "BCSF Company Initialization"
             if Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::CRM) then
                 CrmProcessor.PrepareFoundation();
             // The drugstore package requires the warehouse module; required modules are not part of the additional-module list.
-            if (Setup."Industry Code" = 'ECOMMERCE') or Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::Warehouse) then
+            if (Setup."Industry Code" in ['ECOMMERCE', 'DISTRIBUTION']) or Selection.IsCodeSelected(Setup."Industry Additional Modules", "BCSF Module Type"::Warehouse) then
                 WarehouseProcessor.PrepareFoundation();
         end;
         EndingDate := Setup."Industry Ending Date";
@@ -435,7 +435,7 @@ codeunit 90361 "BCSF Company Initialization"
         Header: Record "BCSF Run Header";
         Lookup: Page "BCSF Factory Dashboard";
     begin
-        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE|CONSTRUCTION|SERVICE');
+        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE|CONSTRUCTION|SERVICE|DISTRIBUTION');
         Header.SetFilter("Profile Version", '1|4|5|6');
         if Header.FindSet() then
             repeat

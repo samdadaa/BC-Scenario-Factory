@@ -18,7 +18,7 @@ codeunit 90153 "BCSF Wholesale Profile"
   /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
   procedure UseIndustry(NewIndustryCode: Code[20])
   begin
-    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION', 'SERVICE']) then
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION', 'SERVICE', 'DISTRIBUTION']) then
       Error(IndustryErr);
     IndustryCode := NewIndustryCode;
   end;
@@ -41,7 +41,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit('1');
     // CONSULTING versions 1 to 3 are older technical planning templates; version 4 is the consulting package.
-    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION', 'SERVICE'] then
+    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION', 'SERVICE', 'DISTRIBUTION'] then
       exit('4');
     exit('6');
   end;
@@ -56,6 +56,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ConstructionLbl);
     if IndustryCodeOrDefault() = 'SERVICE' then
       exit(ServiceLbl);
+    if IndustryCodeOrDefault() = 'DISTRIBUTION' then
+      exit(DistributionLbl);
     exit(WholesaleLbl);
   end;
 
@@ -64,7 +66,8 @@ codeunit 90153 "BCSF Wholesale Profile"
     if ModuleType in [ModuleType::Sales, ModuleType::Purchasing, ModuleType::Inventory, ModuleType::Finance] then
       exit(true);
     // The drugstore package always works with a warehouse location.
-    if (IndustryCodeOrDefault() = 'ECOMMERCE') and (ModuleType = ModuleType::Warehouse) then
+    // The distribution package works with several locations and transfers; the warehouse module is part of it.
+    if (IndustryCodeOrDefault() in ['ECOMMERCE', 'DISTRIBUTION']) and (ModuleType = ModuleType::Warehouse) then
       exit(true);
     // Projects are the core process of a consultancy: engagements, resources, hours and billing.
     // Construction sites are projects as well: material, purchasing and invoicing per site.
@@ -177,6 +180,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ConstructionQuantity(Size, Entity));
     if IndustryCodeOrDefault() = 'SERVICE' then
       exit(ServiceQuantity(Size, Entity));
+    if IndustryCodeOrDefault() = 'DISTRIBUTION' then
+      exit(DistributionQuantity(Size, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -255,6 +260,23 @@ codeunit 90153 "BCSF Wholesale Profile"
       Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
       Entity::SalesOrder: exit(ChooseSize(Size, 10, 50, 200));
       Entity::SalesInvoice: exit(ChooseSize(Size, 6, 30, 120));
+    end;
+    Error(SizeErr);
+  end;
+
+  // Distribution and logistics: B2B trade customers, supplier network, 144 logistics supplies, high order volume.
+  local procedure DistributionQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(ChooseSize(Size, 25, 120, 600));
+      // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
+      Entity::Vendor: exit(ChooseSize(Size, 4, 12, 24));
+      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      Entity::PurchaseOrder: exit(ChooseSize(Size, 12, 48, 96));
+      Entity::SalesQuote: exit(ChooseSize(Size, 4, 20, 80));
+      Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
+      Entity::SalesOrder: exit(ChooseSize(Size, 12, 60, 240));
+      Entity::SalesInvoice: exit(ChooseSize(Size, 5, 25, 100));
     end;
     Error(SizeErr);
   end;
@@ -544,6 +566,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     ConsultingLbl: Label 'Consulting company';
     ConstructionLbl: Label 'Construction company';
     ServiceLbl: Label 'Service and maintenance company';
+    DistributionLbl: Label 'Distribution and logistics company';
     ConsultingPaymentsErr: Label 'The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.';
     SizeErr: Label 'Select Small, Medium or Large for the selected industry package.';
     PostingErr: Label 'Select master data, unposted documents, posted documents or approved payments and application for wholesale.';
