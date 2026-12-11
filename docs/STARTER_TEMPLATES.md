@@ -102,3 +102,7 @@ Für den lokalen Teilstand 1.0.10.0 bleiben die geschützten SF-048-Starter für
 ## SF-050 – Testen mit vorhandenen Startern
 
 Vorhandene vier Großhandelsstufen sowie SF-048-Varianten (nur Stammdaten, Einkauf, Verkauf) verwenden. Neue Captures erhalten die Einzelvorgangspolitik; alte Läufe/Quoten/Freigaben unverändert. Für N03 Quelle mit gesperrtem ausgewähltem Stamm nach Capture, für N04 ausreichend Bestand und einen erst in Standardvalidierung wirksamen Kombinationsfehler vorbereiten. Der Existing-Stammdaten-/Komplettstarter prüft nun auch importierte Einrichtungsdaten mit fehlenden technischen Werten; die Meldung zu mehrdeutiger Artikel-Lagerortzuordnung darf im Normalweg nicht wiederkehren. Eigene, entfernte und archivierte Starter schützen. Keine neue Fachentität, daher keine zusätzliche als ausführbar ausgegebene SF-051/052/053-Vorlage. [Native Prüfschritte und genaue Grenzen](review/SF050_PRUEFBERICHT.md).
+
+## SF-067 – Bau-Startvorlagen
+
+Fünf geschützte Vorlagen `{B55C4800-AB51-4048-9C00-00000000000N}` (CONSTRUCTION Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege, 3 gebuchte Belege mit Materialaufbau, 4 Zahlungen und Ausgleich, 5 nur Unternehmensprojekte auf vorhandenen Stammdaten. Eigene, entfernte oder archivierte Vorlagen werden nicht ersetzt; umbenannte Vorlagen behalten ihren Namen; Standardnamen erscheinen übersetzt. Freigaben werden nie gesetzt. Die älteren technischen Bau-Planungsvorlagen (Version 2/3) bleiben unverändert.

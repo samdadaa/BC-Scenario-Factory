@@ -83,6 +83,46 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedWholesaleReference();
         SeedDrugstoreReference();
         SeedConsultingReference();
+        SeedConstructionReference();
+    end;
+
+    // Construction package (CONSTRUCTION 4): building materials, contractor partners, stock-building purchases and construction projects.
+    local procedure SeedConstructionReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('CONSTRUCTION');
+        for VariantNo := 1 to 5 do begin
+            Evaluate(Id, '{B55C4800-AB51-4048-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3: Mode := Mode::PostedMovements;
+                    4: Mode := Mode::FollowUpProcesses;
+                    5: Mode := Mode::PostedMovements;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                if VariantNo = 5 then
+                    Profile.ConfigureTransactionDraft(Id, false, false, 0, 0, 0, 0, 0);
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := ConstructionMasterLbl;
+                    2: Scenario.Description := ConstructionUnpostedLbl;
+                    3: Scenario.Description := ConstructionPostedLbl;
+                    4: Scenario.Description := ConstructionFollowUpLbl;
+                    5: Scenario.Description := ConstructionProjectsLbl;
+                end;
+                // Loading a test template never grants posting or payment approval.
+                Scenario.Modify(true);
+            end;
+        end;
     end;
 
     // Consulting package (CONSULTING 4): service items, B2B clients, unposted service documents and company projects.
@@ -772,6 +812,44 @@ codeunit 90155 "BCSF Starter Catalog"
                     exit;
                 end;
             end;
+        // Construction starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'CONSTRUCTION') and (Scenario."Profile Version" = '4') then
+            for VariantNo := 1 to 5 do begin
+                Evaluate(Id, '{B55C4800-AB51-4048-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1:
+                            begin
+                                Name := ConstructionMasterLbl;
+                                Known := 'Construction test: master data (small)|Bau-Test: Stammdaten (klein)';
+                            end;
+                        2:
+                            begin
+                                Name := ConstructionUnpostedLbl;
+                                Known := 'Construction test: unposted documents and site plans (small)|Bau-Test: ungebuchte Belege und Baustellenplanung (klein)';
+                            end;
+                        3:
+                            begin
+                                Name := ConstructionPostedLbl;
+                                Known := 'Construction test: posted documents with material build-up (small)|Bau-Test: gebuchte Belege mit Materialaufbau (klein)';
+                            end;
+                        4:
+                            begin
+                                Name := ConstructionFollowUpLbl;
+                                Known := 'Construction test: payments and application (small)|Bau-Test: Zahlungen und Ausgleich (klein)';
+                            end;
+                        5:
+                            begin
+                                Name := ConstructionProjectsLbl;
+                                Known := 'Construction: company projects only (existing master data)|Bau: nur Unternehmensprojekte (vorhandene Stammdaten)';
+                            end;
+                    end;
+                    // A renamed starter keeps its own description.
+                    if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
+                        Name := Scenario.Description;
+                    exit;
+                end;
+            end;
         for Industry := 1 to 8 do
             for VariantNo := 1 to 7 do begin
                 Id := GetStarterId(Industry, VariantNo);
@@ -899,6 +977,11 @@ codeunit 90155 "BCSF Starter Catalog"
         DrugstoreProjectsLbl: Label 'Drugstore: company projects only (existing master data)';
         WholesaleReferenceLbl: Label 'Wholesale company';
         PostedWholesaleLbl: Label 'Wholesale - mixed posted documents';
+        ConstructionMasterLbl: Label 'Construction test: master data (small)';
+        ConstructionUnpostedLbl: Label 'Construction test: unposted documents and site plans (small)';
+        ConstructionPostedLbl: Label 'Construction test: posted documents with material build-up (small)';
+        ConstructionFollowUpLbl: Label 'Construction test: payments and application (small)';
+        ConstructionProjectsLbl: Label 'Construction: company projects only (existing master data)';
         ConsultingMasterLbl: Label 'Consulting test: master data (small)';
         ConsultingUnpostedLbl: Label 'Consulting test: unposted offers, orders and project plans (small)';
         ConsultingPostedLbl: Label 'Consulting test: posted project hours and invoices (small)';

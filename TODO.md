@@ -112,7 +112,8 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
 | [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
-| [SF-066](#sf-066) | P1 | Zur Prüfung | Branchenpaket Dienstleistung/Beratung (`CONSULTING` 4): Dienstleistungsartikel, B2B-Partner, Beratungsprojekte, Startvorlagen; kompiliert, nicht nativ geprüft |
+| [SF-067](#sf-067) | P1 | Zur Prüfung | Branchenpaket Bau/Projektgeschäft (`CONSTRUCTION` 4): Baustoffkatalog, Bau-Partner, Baustellenprojekte mit Material, Startvorlagen; kompiliert, nicht nativ geprüft |
+| [SF-066](#sf-066) | P1 | Erledigt | Branchenpaket Dienstleistung/Beratung (`CONSULTING` 4): Dienstleistungsartikel, B2B-Partner, Beratungsprojekte, Startvorlagen; Sandbox-Lauf vom Nutzer als funktionierend gemeldet (10.12.2026) |
 | [SF-065](#sf-065) | P1 | Erledigt | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; vom Nutzer abgenommen (10.12.2026) |
 | [SF-064](#sf-064) | P1 | Erledigt | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; vom Nutzer abgenommen (10.12.2026) |
 
@@ -1237,7 +1238,7 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 ### SF-066 — Branchenpaket Dienstleistung/Beratung (`CONSULTING` Version 4)
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 10.12.2026) · **Priorität:** P1
 **Abhängigkeiten:** SF-045, SF-064, SF-065 (vom Nutzer abgenommen, 10.12.2026) · **Betroffene Module:** IndustryProfiles, Inventory, DataGeneration, ProcessEngine, Sales, Projects, Core (Assistent, Berechtigung), Monitoring, Übersetzungen
 
 **Ausgangslage:** Ausführbar waren Großhandel und Drogerie. `CONSULTING` existierte nur als ältere technische Planungsvorlage (Versionen 1–3) ohne Generator. Der Artikelgenerator, die Verkaufsbelege und die Prüfungen setzten Lagerartikel voraus; der Projektprozess (SF-064/SF-065) war vorhanden.
@@ -1257,6 +1258,27 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 **Grenzen:** Keine gebuchten Verkaufsbelege über Dienstleistungsartikel (Belegnachweise sind lagerbezogen), keine Einkäufe, Zahlungen, Gutschriften, Zeitblätter oder externen Ressourcen; Transaktionsläufe auf vorhandenen Stammdaten erzeugen nur Projekte. [Vertrag](docs/CONSULTING_PACKAGE.md).
 
 - [x] Implementiert; App und Test-App lokal kompiliert (0 Fehler, keine neue Warnung), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-066--prüfstand)).
-- [ ] Native Prüfung MT-150..MT-158 in der Sandbox (SKR03 und SKR04); Regression Großhandel/Drogerie (MT-157).
-- [ ] Menschliche Abnahme; erst danach Erledigt.
+- [x] Nativer Sandbox-Lauf (SKR04, Beratung, gebuchte Stufe): vom Nutzer als funktionierend gemeldet (10.12.2026). Zwei Laufabbrüche (Anteilssumme, Größenmeldung) und das Überspringen aller Belege (Dienstleistungsartikel in der Stammdatenquelle) wurden dabei behoben.
+- [ ] Einzelfälle MT-150..MT-158 und SKR03-Lauf sowie Regression Großhandel/Drogerie (MT-157) nicht einzeln dokumentiert; bei Bedarf nachtragen.
+- [x] Nutzerabnahme: „Lauf funktioniert“ (10.12.2026).
 
+<a name="sf-067"></a>
+
+### SF-067 — Branchenpaket Bau/Projektgeschäft (`CONSTRUCTION` Version 4)
+
+**Status:** Zur Prüfung · **Priorität:** P1
+**Abhängigkeiten:** SF-045, SF-064, SF-065, SF-066 (alle abgenommen) · **Betroffene Module:** IndustryProfiles, Inventory, DataGeneration, ProcessEngine, Sales, Projects, Core (Assistent, Berechtigung), Monitoring, Übersetzungen
+
+**Ausgangslage:** Ausführbar waren Großhandel, Drogerie und Beratung. `CONSTRUCTION` existierte nur als ältere technische Planungsvorlage (Versionen 1–3).
+
+**Ziel:** Bau/Projektgeschäft als vierte Branche im gemeinsamen Ablauf, ohne eigenen Assistenten, neue Seiten, Tabellen oder Dependencies; Beschaffung, Material und Projekte als Kern (Projects, Purchasing, Finance laut [SCENARIOS.md](docs/SCENARIOS.md)).
+
+**Umfang:** Eigener Baustoffkatalog (144 Lagerartikel), Geschäftskunden und Baustofflieferanten, Einkauf/Verkauf nach dem Großhandel-6-Pfad mit Wareneingang vor gebuchtem Verkauf, Verkaufsmengen in Fünferschritten, acht Baustellenprojekte (sieben mit Materialverbrauch), vier Stufen einschließlich Zahlungen, fünf geschützte Startvorlagen, Assistent und Dashboard, Übersetzungen DE/EN, Berechtigungssatz, App 1.0.14.0. [Vertrag](docs/CONSTRUCTION_PACKAGE.md).
+
+**Querschnitt:** Dashboard (Branchenbezeichnung, vorhandene Drilldowns), Workflow (vierte Branche, Pflichtmodul Projekte, Zusammenfassung), Stammdaten (Katalog, Partner, Projekte), Einrichtung (Einheiten, Lagerort, Pflichtmodul), Übersetzungen (1691 Einheiten).
+
+**Grenzen:** Keine Retouren, Subunternehmer-/Dienstleistungspositionen, Meilensteinfakturierung als eigener Prozess oder Montage; Bau-Quelllauf für spätere Bewegungsläufe ist freigeschaltet, aber nicht nativ geprüft.
+
+- [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-067--prüfstand)).
+- [ ] Native Prüfung MT-160..MT-168 in der Sandbox (SKR03 und SKR04) einschließlich Regression.
+- [ ] Menschliche Abnahme; erst danach Erledigt.

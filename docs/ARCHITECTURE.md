@@ -273,3 +273,6 @@ Je Projekt in einer Batch-Transaktion ohne Commit: Kapazität ergänzen → Proj
 
 Kein neuer Generator und kein eigener Assistent: `CONSULTING` 4 konfiguriert die vorhandenen Generatoren (Debitor, Kreditor, Artikel, Verkaufsbelege, Projekte). Der Artikelgenerator erzeugt Artikel vom Typ *Dienstleistung* ohne Lagerdaten; die Verkaufsbelege erlauben Dienstleistungsartikel ohne Lagerort und ohne Lagerprüfung. Belegziele sind immer ungebucht, Einkaufsziele entfallen; die gebuchte Stufe bucht ausschließlich über den Projektgenerator (Standardbuchung). Datenfluss und Grenzen: [CONSULTING_PACKAGE.md](CONSULTING_PACKAGE.md).
 
+## SF-067 – Branchenpaket Bau
+
+Der Paketschlüssel `CONSTRUCTION` Version 4 konfiguriert vorhandene Generatoren (Artikel, Partner, Einkauf, Verkauf, Projekte). Neu ist nur der Katalog (`BCSF Construction Catalog`); Planung und Buchungsquoten nutzen den Großhandel-6-Pfad im Process Coordinator. Die Stammdatenquelle akzeptiert das Paket für spätere Bewegungsläufe auf vorhandenen Stammdaten. Frühere Versionen 1–3 von `CONSTRUCTION` bleiben technische Planungsvorlagen.

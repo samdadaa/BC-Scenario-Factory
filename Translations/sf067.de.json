@@ -1,0 +1,13 @@
+{
+  "Select an implemented company package. Wholesale, drugstore retail, consulting and construction are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.": "Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel), Beratung und Bau sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.",
+  "Wholesale,Drugstore,Consulting,Construction": "Großhandel,Drogerie,Beratung,Bau",
+  "Construction": "Bau",
+  "Construction company": "Bauunternehmen",
+  "Construction requires Sales, Purchasing, Inventory (building materials), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.": "Bau benötigt Verkauf, Einkauf, Lager (Baustoffe), Projekte und die gemeinsame Finanzbasis. Wählen Sie weitere optionale Module; sie erzeugen Daten in der Folgeprozessstufe des Unternehmenspakets.",
+  "The construction material catalog contains %1 distinct stock items; item number %2 exceeds it. Select a smaller package size.": "Der Baustoffkatalog enthält %1 eindeutige Lagerartikel; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.",
+  "Construction test: master data (small)": "Bau-Test: Stammdaten (klein)",
+  "Construction test: unposted documents and site plans (small)": "Bau-Test: ungebuchte Belege und Baustellenplanung (klein)",
+  "Construction test: posted documents with material build-up (small)": "Bau-Test: gebuchte Belege mit Materialaufbau (klein)",
+  "Construction test: payments and application (small)": "Bau-Test: Zahlungen und Ausgleich (klein)",
+  "Construction: company projects only (existing master data)": "Bau: nur Unternehmensprojekte (vorhandene Stammdaten)"
+}

@@ -132,6 +132,8 @@ codeunit 90365 "BCSF Dashboard Data"
           Company.Replace('industry', DrugstoreLbl);
         'CONSULTING':
           Company.Replace('industry', ConsultingLbl);
+        'CONSTRUCTION':
+          Company.Replace('industry', ConstructionLbl);
         else
           Company.Replace('industry', WholesaleLbl);
       end;
@@ -821,6 +823,7 @@ codeunit 90365 "BCSF Dashboard Data"
     WholesaleLbl: Label 'Wholesale';
     DrugstoreLbl: Label 'Drugstore';
     ConsultingLbl: Label 'Consulting';
+    ConstructionLbl: Label 'Construction';
     InitializedLbl: Label 'Company initialized';
     InitializingLbl: Label 'Company setup queued or running';
     FailedLbl: Label 'Phase failed - review setup or the current batch before continuing';

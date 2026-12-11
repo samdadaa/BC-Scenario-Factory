@@ -18,7 +18,7 @@ codeunit 90153 "BCSF Wholesale Profile"
   /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
   procedure UseIndustry(NewIndustryCode: Code[20])
   begin
-    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING']) then
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION']) then
       Error(IndustryErr);
     IndustryCode := NewIndustryCode;
   end;
@@ -41,7 +41,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit('1');
     // CONSULTING versions 1 to 3 are older technical planning templates; version 4 is the consulting package.
-    if IndustryCodeOrDefault() = 'CONSULTING' then
+    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION'] then
       exit('4');
     exit('6');
   end;
@@ -52,6 +52,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(DrugstoreLbl);
     if IndustryCodeOrDefault() = 'CONSULTING' then
       exit(ConsultingLbl);
+    if IndustryCodeOrDefault() = 'CONSTRUCTION' then
+      exit(ConstructionLbl);
     exit(WholesaleLbl);
   end;
 
@@ -63,7 +65,8 @@ codeunit 90153 "BCSF Wholesale Profile"
     if (IndustryCodeOrDefault() = 'ECOMMERCE') and (ModuleType = ModuleType::Warehouse) then
       exit(true);
     // Projects are the core process of a consultancy: engagements, resources, hours and billing.
-    exit((IndustryCodeOrDefault() = 'CONSULTING') and (ModuleType = ModuleType::Projects));
+    // Construction sites are projects as well: material, purchasing and invoicing per site.
+    exit((IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION']) and (ModuleType = ModuleType::Projects));
   end;
 
   procedure LoadModules(AdditionalModules: Text; var TempModules: Record "BCSF Scenario Module" temporary)
@@ -167,6 +170,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(DrugstoreQuantity(Size, Factor, Entity));
     if IndustryCodeOrDefault() = 'CONSULTING' then
       exit(ConsultingQuantity(Size, Entity));
+    if IndustryCodeOrDefault() = 'CONSTRUCTION' then
+      exit(ConstructionQuantity(Size, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -210,6 +215,22 @@ codeunit 90153 "BCSF Wholesale Profile"
       Entity::SalesQuote: exit(ChooseSize(Size, 8, 40, 160));
       Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
       Entity::SalesOrder: exit(ChooseSize(Size, 6, 30, 120));
+      Entity::SalesInvoice: exit(ChooseSize(Size, 4, 20, 80));
+    end;
+    Error(SizeErr);
+  end;
+
+  // Building contractor: B2B clients, material suppliers, 144 building materials and stock-building purchases for site demand.
+  local procedure ConstructionQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(ChooseSize(Size, 15, 80, 400));
+      Entity::Vendor: exit(ChooseSize(Size, 6, 20, 50));
+      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      Entity::PurchaseOrder: exit(ChooseSize(Size, 12, 40, 80));
+      Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
+      Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
+      Entity::SalesOrder: exit(ChooseSize(Size, 10, 50, 200));
       Entity::SalesInvoice: exit(ChooseSize(Size, 4, 20, 80));
     end;
     Error(SizeErr);
@@ -498,6 +519,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     OptionalModulesLbl: Label 'Optional modules: %1.', Comment = '%1 = selected optional module names';
     WholesaleLbl: Label 'Wholesale company';
     ConsultingLbl: Label 'Consulting company';
+    ConstructionLbl: Label 'Construction company';
     ConsultingPaymentsErr: Label 'The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.';
     SizeErr: Label 'Select Small, Medium or Large for the selected industry package.';
     PostingErr: Label 'Select master data, unposted documents, posted documents or approved payments and application for wholesale.';

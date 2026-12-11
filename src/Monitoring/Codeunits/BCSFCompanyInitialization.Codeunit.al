@@ -385,7 +385,7 @@ codeunit 90361 "BCSF Company Initialization"
             not (SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0))) and
             not Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) and
             // Projects are a required module of the consulting package.
-            (Setup."Industry Code" <> 'CONSULTING')) then
+            (Setup."Industry Code" <> 'CONSULTING') and (Setup."Industry Code" <> 'CONSTRUCTION')) then
             Error(RequestErr);
         PurchaseDocuments := PurchaseSelected and (Purchases > 0);
         SalesDocuments := SalesSelected and ((Orders > 0) or (Quotes > 0) or (Invoices > 0) or (Blankets > 0));
@@ -435,8 +435,8 @@ codeunit 90361 "BCSF Company Initialization"
         Header: Record "BCSF Run Header";
         Lookup: Page "BCSF Factory Dashboard";
     begin
-        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE');
-        Header.SetFilter("Profile Version", '1|5|6');
+        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE|CONSTRUCTION');
+        Header.SetFilter("Profile Version", '1|4|5|6');
         if Header.FindSet() then
             repeat
                 if CanUseSource(Header."Run Id") then

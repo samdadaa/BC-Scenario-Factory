@@ -138,7 +138,8 @@ codeunit 90429 "BCSF Sales Setup"
     if (Entity = Entity::Item) and (((Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or
       ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) or
-      ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4'))) then begin
+      ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4')) or
+      ((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'))) then begin
       // V6 includes every generated item; V5 snapshots retain their historical
       // candidate cap, which is part of the immutable selection contract.
       if (Contract.GetText(Context, 'profileVersion') = '5') and

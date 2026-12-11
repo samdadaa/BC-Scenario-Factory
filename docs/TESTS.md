@@ -1068,3 +1068,8 @@ Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.13.0 in einer isolie
 
 **Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte, weil das Ticket sie nicht verlangt; Codeunit 90703 und die übrigen laufen lokal nicht), Sandbox-Lauf, Rechte-/Berechtigungsprüfung, Standardbuchung, Lasttest, Prüfung von Dienstleistungsartikeln in Verkaufs- und Projektbelegen. Besondere native Risiken: Zeilenvalidierung ohne Lagerort bei Dienstleistungsartikeln, Verhalten von `Item` Typ Service ohne Lagerbuchungsgruppe, Katalogeindeutigkeit bei 216 Artikeln, Lauf der Beratungsprojekte ohne Material. Manuelle Fälle: [MT-150 bis MT-158](MANUELLE_TESTS.md#sf-066--branchenpaket-beratung-nicht-ausgeführt).
 
+## SF-067 — Prüfstand
+
+Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.14.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine neue Warnungsart, keine Übersetzungswarnung AL0472. XLIFF-Sync (1691 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py` und `check_posting_setup.py` bestanden.
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Standardbuchung, Projektmaterial, Lasttest, Regression Großhandel/Drogerie/Beratung. Manuelle Fälle: [MT-160 bis MT-168](MANUELLE_TESTS.md#sf-067--branchenpaket-bau-nicht-ausgeführt). Lehre aus SF-066: AL wertet `and`/`or` nicht verlässlich per Kurzschluss aus; Prüfungen mit Fehlerwirkung getrennt formulieren.

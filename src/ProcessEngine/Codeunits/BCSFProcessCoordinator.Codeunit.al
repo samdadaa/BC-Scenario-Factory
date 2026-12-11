@@ -233,7 +233,15 @@ codeunit 90275 "BCSF Process Coordinator"
     // The drugstore package (ECOMMERCE 1) uses the same assortment-wide, demand-based planning as wholesale 6.
     // The consulting package (CONSULTING 4) uses the assortment-wide item selection; it has no purchase planning.
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context));
+      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context));
+  end;
+
+  /// <summary>The construction package (CONSTRUCTION 4) uses the assortment-wide, demand-based planning of wholesale 6 with bulk quantities.</summary>
+  procedure IsConstruction(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
   end;
 
   procedure IsConsulting(Context: JsonObject): Boolean
@@ -255,7 +263,7 @@ codeunit 90275 "BCSF Process Coordinator"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context));
+      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context));
   end;
 
   procedure WholesaleLineCount(Context: JsonObject; EntityCode: Code[30]; LogicalKey: Integer): Integer
@@ -385,6 +393,10 @@ codeunit 90275 "BCSF Process Coordinator"
     if IsConsulting(Context) then
       exit(4 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
         'CONSULTING.LINE.' + Format(LineIndex, 0, 9), 1, 10));
+    // Building materials are ordered in bulk: five to fifty units in steps of five.
+    if IsConstruction(Context) then
+      exit(5 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
+        'CONSTRUCTION.LINE.' + Format(LineIndex, 0, 9), 1, 10));
     exit(2 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
       'WHOLESALE.LINE.' + Format(LineIndex, 0, 9), 1, 6));
   end;

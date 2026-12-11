@@ -24,8 +24,9 @@ codeunit 90477 "BCSF Item Catalog"
   var
     Drugstore: Codeunit "BCSF Drugstore Catalog";
     Consulting: Codeunit "BCSF Consulting Catalog";
+    Construction: Codeunit "BCSF Construction Catalog";
   begin
-    if Drugstore.Supports(Profile, Version) or Consulting.Supports(Profile, Version) then
+    if Drugstore.Supports(Profile, Version) or Consulting.Supports(Profile, Version) or Construction.Supports(Profile, Version) then
       exit(true);
     if Version = '1' then
       exit(Profile in ['TECH-TRADE', 'TECH-BINS']);
@@ -39,7 +40,9 @@ codeunit 90477 "BCSF Item Catalog"
   var
     Contract: Codeunit "BCSF Contract JSON";
   begin
-    exit(Values.Contains('itemType') and (Contract.GetText(Values, 'itemType') = 'service'));
+    if not Values.Contains('itemType') then
+      exit(false);
+    exit(Contract.GetText(Values, 'itemType') = 'service');
   end;
 
   procedure UsesBins(Profile: Text): Boolean
@@ -53,6 +56,7 @@ codeunit 90477 "BCSF Item Catalog"
     Seed: Codeunit "BCSF Seed Engine";
     Drugstore: Codeunit "BCSF Drugstore Catalog";
     Consulting: Codeunit "BCSF Consulting Catalog";
+    Construction: Codeunit "BCSF Construction Catalog";
     Result: JsonObject;
     SampleContext: JsonObject;
     German: Boolean;
@@ -71,6 +75,8 @@ codeunit 90477 "BCSF Item Catalog"
       exit(Drugstore.BuildValues(Context, LogicalKey));
     if Consulting.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
       exit(Consulting.BuildValues(Context, LogicalKey));
+    if Construction.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
+      exit(Construction.BuildValues(Context, LogicalKey));
     if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6']) then
       exit(BuildWholesaleValues(Context, LogicalKey));

@@ -59,6 +59,15 @@ codeunit 90257 "BCSF Partner Catalog"
         Company := SelectStr((Index mod 32) + 1, DrugCompanyNamesENTok) + ' ' +
           Activity(Context, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
     end else
+    if IsConstruction(Context) then begin
+      // Clients are builders and developers, vendors are building material suppliers.
+      if German then
+        Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
+          ConstructionPartnerActivity(Entity, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
+      else
+        Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
+          ConstructionPartnerActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
+    end else
     if IsConsulting(Context) then begin
       // Clients come from many industries, vendors are software, staffing and service suppliers of a consultancy.
       if German then
@@ -81,6 +90,13 @@ codeunit 90257 "BCSF Partner Catalog"
         Values.Replace('itemDescription', 'Duschgel')
       else
         Values.Replace('itemDescription', 'Shower gel');
+      exit;
+    end;
+    if IsConstruction(Context) then begin
+      if German then
+        Values.Replace('itemDescription', 'Baufix Portlandzement CEM II 32 R')
+      else
+        Values.Replace('itemDescription', 'Baufix Portland cement CEM II 32 R');
       exit;
     end;
     if IsConsulting(Context) then begin
@@ -108,6 +124,25 @@ codeunit 90257 "BCSF Partner Catalog"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  procedure IsConstruction(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  local procedure ConstructionPartnerActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
+  begin
+    if Entity = 'VENDOR' then begin
+      if German then
+        exit(SelectStr((Index mod 8) + 1, ConstructionVendorDETok));
+      exit(SelectStr((Index mod 8) + 1, ConstructionVendorENTok));
+    end;
+    if German then
+      exit(SelectStr((Index mod 8) + 1, ConstructionClientDETok));
+    exit(SelectStr((Index mod 8) + 1, ConstructionClientENTok));
   end;
 
   local procedure ConsultingActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
@@ -251,6 +286,10 @@ codeunit 90257 "BCSF Partner Catalog"
     DistributionENTok: Label 'Logistics,Goods Distribution,Warehouse Services,Distribution,Procurement,Specialist Distribution,Trade Logistics,Material Supply', Locked = true;
     EcommerceDETok: Label 'Onlinehandel,Direktvertrieb,Versandhandel,Digitalvertrieb,Einzelhandel,Onlineshop,Warenvertrieb,Handel', Locked = true;
     EcommerceENTok: Label 'Online Retail,Direct Sales,Mail Order,Digital Sales,Retail,Online Store,Distribution,Trading', Locked = true;
+    ConstructionClientDETok: Label 'Bauträger,Wohnungsbau,Gewerbebau,Dachdeckerei,Zimmerei,Trockenbau,Sanierung,Hausverwaltung', Locked = true;
+    ConstructionClientENTok: Label 'Property Development,Residential Construction,Commercial Construction,Roofing,Carpentry,Drywall,Refurbishment,Property Management', Locked = true;
+    ConstructionVendorDETok: Label 'Baustoffhandel,Betonwerk,Holzhandel,Elektrogroßhandel,Sanitärgroßhandel,Dämmstoffe,Fliesenhandel,Farbengroßhandel', Locked = true;
+    ConstructionVendorENTok: Label 'Building Supplies,Concrete Plant,Timber Trade,Electrical Wholesale,Plumbing Wholesale,Insulation Materials,Tile Trade,Paint Wholesale', Locked = true;
     ConsultingClientDETok: Label 'Maschinenbau,Handel,Logistik,Medizintechnik,Energieversorgung,Bauwesen,Lebensmittelindustrie,Automobilzulieferer', Locked = true;
     ConsultingClientENTok: Label 'Machinery,Retail,Logistics,Medical Devices,Energy Supply,Construction,Food Industry,Automotive Supply', Locked = true;
     ConsultingVendorDETok: Label 'Softwarelizenzen,Personaldienstleistungen,Fachberatung,Cloud-Hosting,Schulungszentrum,Bürobedarf,Reisemanagement,Druckservice', Locked = true;

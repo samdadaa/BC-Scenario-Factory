@@ -187,3 +187,18 @@ Je frischer Mandant SKR03 und SKR04, Paketgröße Klein/Mittel/Groß. Vorab: Ini
 | MT-157 | Regression: Großhandel und Drogerie je klein (Stammdaten, ungebucht, gebucht) | Unverändertes Verhalten: Lagerartikel, Wareneingänge, Verkaufsbuchung, Retouren (Drogerie) |
 | MT-158 | Dashboard und Wiederaufnahme | Branche „Beratung“ angezeigt; Artikel/Debitoren/Kreditoren/Projekte als Ergebnisse mit Drilldown; Pause/Wiederaufnahme ohne Duplikate |
 
+## SF-067 — Branchenpaket Bau (nicht ausgeführt)
+
+Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.14.0. Alle Fälle sind lokal nicht ausgeführt.
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-160 | Assistent: Branche „Bau“, klein, Stammdaten | 15 Debitoren, 6 Kreditoren, 24 Baustoffe (Lagerartikel, 19 % MwSt.), 2 Projekte; Projekte als Pflichtmodul; Zusammenfassung nennt Bau |
+| MT-161 | Katalog: Kategorien und Attribute | Wurzelkategorie Baustoffe mit sechs Gruppen; Marke, Ausführung, Gebinde je Artikel; Namen DE/EN; keine doppelten Beschreibungen |
+| MT-162 | Ungebuchte Belege | 12 Bestellungen, 6 Angebote, 3 Rahmenaufträge, 10 Aufträge, 4 Rechnungen; Mengen in Fünferschritten (5–50); Projekte geplant |
+| MT-163 | Gebuchte Stufe nach Freigabe | Wareneingänge vor Verkäufen (60/20/20, 50/25/25, 67/33); Projektmaterial und Projektrechnungen über Standardbuchung; keine Duplikate nach Wiederaufnahme |
+| MT-164 | Zahlungsstufe | Zahlungen und Ausgleich für gebuchte Rechnungen (wie Großhandel); nicht gesperrt |
+| MT-165 | Größen Mittel und Groß | 80/400 Debitoren, 20/50 Kreditoren, 72/144 Artikel; keine Kapazitätsfehler |
+| MT-166 | Startvorlagen laden (DE/EN) und starten | Fünf Vorlagen, Namen übersetzt, eigene Namen bleiben, keine Freigaben |
+| MT-167 | Regression Großhandel, Drogerie, Beratung je klein | Unverändertes Verhalten |
+| MT-168 | Dashboard | Branche „Bau“; Artikel, Debitoren, Kreditoren, Belege, Projekte mit Drilldown |

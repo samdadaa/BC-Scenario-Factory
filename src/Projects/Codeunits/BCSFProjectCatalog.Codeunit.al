@@ -64,6 +64,9 @@ codeunit 90496 "BCSF Project Catalog"
     // A consultancy delivers services only: no material and no project purchase of stock items.
     if ProfileCode = 'CONSULTING' then
       exit(false);
+    // Construction sites consume building materials; only the internal project (8) is without material.
+    if ProfileCode = 'CONSTRUCTION' then
+      exit(Scenario in [1, 2, 3, 4, 5, 6, 7]);
     if ProfileCode = 'ECOMMERCE' then
       exit(Scenario in [2, 4, 5, 7]);
     exit(Scenario in [1, 8]);
@@ -99,6 +102,11 @@ codeunit 90496 "BCSF Project Catalog"
 
   procedure Definition(ProfileCode: Text; Index: Integer; German: Boolean): Text
   begin
+    if ProfileCode = 'CONSTRUCTION' then begin
+      if German then
+        exit(ConstructionGerman(Index));
+      exit(ConstructionEnglish(Index));
+    end;
     if ProfileCode = 'CONSULTING' then begin
       if German then
         exit(ConsultingGerman(Index));
@@ -156,6 +164,53 @@ codeunit 90496 "BCSF Project Catalog"
         exit('ISO 9001 certification|Preparation~1~Run gap analysis~Define quality goals~Appoint owners|Documentation~4~Describe processes~Write work instructions~Train employees|Audit~1~Internal audit~Implement actions~Certification audit');
       8:
         exit('Solar system on warehouse roof|Feasibility~7~Check structural load~Collect consumption profile~Apply for funding|Installation~3~Commission installer~Mount panels~Connect to grid|Operation~7~Run acceptance~Set up monitoring~Evaluate payback');
+    end;
+    exit('');
+  end;
+
+  // Construction projects: engagement 8 is the internal project (scenario 8: no revenue).
+  local procedure ConstructionGerman(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('Neubau Mehrfamilienhaus Gartenstraße|Planung und Genehmigung~1~Entwurfsplanung abstimmen~Statik prüfen~Baugenehmigung einholen|Rohbau~3~Baustoffe disponieren~Fundament und Bodenplatte herstellen~Mauerwerk und Decken errichten|Ausbau~4~Dach eindecken~Installationen verlegen~Innenausbau abnehmen');
+      2:
+        exit('Sanierung Verwaltungsgebäude Innenstadt|Bestandsaufnahme~1~Gebäudezustand aufnehmen~Schadstoffe untersuchen~Sanierungskonzept erstellen|Entkernung und Rohbau~4~Rückbau durchführen~Tragwerk ertüchtigen~Material beschaffen|Ausbau~3~Dämmung und Fassade~Haustechnik erneuern~Abnahme mit Bauherr');
+      3:
+        exit('Dachausbau Wohnanlage Lindenhof|Aufmaß und Planung~1~Dachstuhl aufmessen~Ausbauplanung erstellen~Terminplan abstimmen|Ausführung~4~Dämmung und Plattenwerkstoffe liefern~Trockenbau ausführen~Dachfenster einbauen|Fertigstellung~3~Mängel aufnehmen~Restarbeiten erledigen~Schlussrechnung stellen');
+      4:
+        exit('Gewerbehalle Industriepark Süd|Planung~1~Bedarf mit Mieter klären~Entwurf erstellen~Kosten kalkulieren|Gründung und Stahlbau~3~Bodengutachten auswerten~Fundamente gießen~Stahlkonstruktion montieren|Hülle und Technik~4~Fassade und Dach schließen~Elektro- und Sanitärinstallation~Übergabe vorbereiten');
+      5:
+        exit('Wärmedämmung Reihenhaussiedlung|Energieberatung~5~Gebäude bewerten~Förderung beantragen~Angebot abstimmen|Ausführung~4~Dämmstoffe anliefern~Fassaden dämmen~Putz und Anstrich ausführen|Abnahme~7~Aufmaß erstellen~Schlussrechnung prüfen~Förderabrechnung einreichen');
+      6:
+        exit('Erschließung Neubaugebiet Am Mühlbach|Vorbereitung~1~Vermessung abstimmen~Ausschreibung vorbereiten~Genehmigungen sichern|Tiefbau~4~Kanal und Leitungen verlegen~Straßenunterbau herstellen~Bauabschnitte abnehmen|Abschluss~7~Massen abrechnen~Mängelbeseitigung steuern~Übergabe an Gemeinde');
+      7:
+        exit('Anbau Kindertagesstätte|Angebot und Planung~5~Raumprogramm klären~Kosten ermitteln~Angebot erstellen|Bau~3~Materialbedarf planen~Holzbau errichten~Haustechnik einbauen|Übergabe~1~Abnahmebegehung durchführen~Mängel beseitigen~Betrieb übergeben');
+      8:
+        exit('Einführung digitale Bauakte und Baustellenlogistik|Konzept~1~Anforderungen sammeln~Prozesse festlegen~Verantwortliche benennen|Aufbau~2~Plattform einrichten~Vorlagen bereitstellen~Schnittstellen anbinden|Betrieb~8~Poliere einweisen~Pflegeprozess einführen~Nutzung auswerten');
+    end;
+    exit('');
+  end;
+
+  local procedure ConstructionEnglish(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('New build apartment block Gartenstrasse|Planning and permit~1~Agree design planning~Check structural calculations~Obtain building permit|Shell construction~3~Schedule building materials~Build foundation and base slab~Erect masonry and floors|Finishing~4~Cover the roof~Lay installations~Accept interior finishing');
+      2:
+        exit('Refurbishment of city centre office building|Survey~1~Record building condition~Test for hazardous substances~Draw up refurbishment concept|Strip-out and shell~4~Carry out demolition~Reinforce load-bearing structure~Procure materials|Finishing~3~Insulation and facade~Renew building services~Handover to client');
+      3:
+        exit('Loft conversion Lindenhof housing estate|Survey and planning~1~Measure the roof structure~Prepare conversion plan~Agree schedule|Execution~4~Deliver insulation and boards~Carry out drywall work~Install roof windows|Completion~3~Record defects~Complete remaining work~Issue final invoice');
+      4:
+        exit('Commercial hall Industriepark Sued|Planning~1~Clarify needs with tenant~Prepare design~Calculate costs|Foundation and steel frame~3~Evaluate soil report~Pour foundations~Erect steel structure|Envelope and services~4~Close facade and roof~Electrical and plumbing installation~Prepare handover');
+      5:
+        exit('Thermal insulation of terraced housing estate|Energy consulting~5~Assess buildings~Apply for subsidy~Agree offer|Execution~4~Deliver insulation materials~Insulate facades~Apply render and paint|Acceptance~7~Take quantities~Check final invoice~Submit subsidy claim');
+      6:
+        exit('Development of new housing area Am Muehlbach|Preparation~1~Coordinate surveying~Prepare tender~Secure permits|Civil engineering~4~Lay sewers and utility lines~Build road foundation~Accept construction sections|Completion~7~Settle quantities~Manage defect rectification~Hand over to municipality');
+      7:
+        exit('Extension of a day care centre|Offer and planning~5~Clarify space programme~Determine costs~Prepare offer|Construction~3~Plan material requirements~Erect timber structure~Install building services|Handover~1~Carry out acceptance inspection~Rectify defects~Hand over operation');
+      8:
+        exit('Introduction of a digital site file and site logistics|Concept~1~Collect requirements~Define processes~Appoint owners|Set-up~2~Set up platform~Provide templates~Connect interfaces|Operation~8~Instruct foremen~Introduce maintenance process~Evaluate usage');
     end;
     exit('');
   end;

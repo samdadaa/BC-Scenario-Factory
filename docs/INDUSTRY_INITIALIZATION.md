@@ -198,3 +198,6 @@ Mit dem Modul Projekte erzeugen beide Branchenpakete 2/5/8 Unternehmensprojekte 
 
 Als dritte Branche ist **Beratung** (`CONSULTING` Version 4) wählbar: Geschäftskunden, Beratungslieferanten, 216 Dienstleistungsartikel, Pflichtmodul Projekte mit acht Beratungsprojekten, ungebuchte Angebote/Rahmenaufträge/Aufträge/Rechnungen. Gebuchte Erlöse entstehen nur über Projektstunden und Projektrechnungen; Einkaufsbestellungen, Zahlungen und Ausgleich gibt es nicht (Stufe 4 gesperrt). [Vertrag und Grenzen](CONSULTING_PACKAGE.md). **Zur Prüfung**, native Abnahme offen.
 
+## SF-067 – Paket Bau (CONSTRUCTION 4)
+
+Vierte ausführbare Branche im gemeinsamen Ablauf (Kontenplan → Branche → Größe → Stufe → Start). Eigener Baustoffkatalog (144 Lagerartikel: 12 Familien × 4 Ausführungen × 3 Marken), Auftraggeber als Geschäftskunden, Baustofflieferanten, Einkaufsplanung und Buchungsquoten wie Großhandel 6 (Wareneingang vor gebuchtem Verkauf), Mengen in Fünferschritten, Projekte als Pflichtmodul mit Materialverbrauch (sieben Baustellen, ein internes Projekt). Zahlungsstufe verfügbar. Details: [CONSTRUCTION_PACKAGE.md](CONSTRUCTION_PACKAGE.md). Native Prüfung offen.

@@ -46,6 +46,7 @@ window.BCSFDashboardTranslations = {
     "Configure sandbox, company, limits and languages.": "Sandbox, Firma, Grenzwerte und Sprachen konfigurieren.",
     "Confirmed batches": "Best\u00e4tigte Pakete",
     "Confirmed units": "Best\u00e4tigte Einheiten",
+    "Construction": "Bau",
     "Consulting": "Beratung",
     "Created": "Erzeugt",
     "Credit memo results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain posting.": "Die Gutschriftsergebnisse fehlen, wurden ge\u00e4ndert oder sind nicht pr\u00fcfbar. Lassen Sie das Paket zur Pr\u00fcfung gesperrt und wiederholen Sie keine unsichere Buchung.",

@@ -829,7 +829,8 @@ codeunit 90259 "BCSF Master Data Source"
     Header.TestField("Profile Code", ProfileCode);
     Header.TestField("Profile Version", ProfileVersion);
     if not ((ProfileCode = 'TRADE') and (ProfileVersion in ['5', '6'])) and
-      not ((ProfileCode = 'ECOMMERCE') and (ProfileVersion = '1')) then
+      not ((ProfileCode = 'ECOMMERCE') and (ProfileVersion = '1')) and
+      not ((ProfileCode = 'CONSTRUCTION') and (ProfileVersion = '4')) then
       Error(SourceErr);
     Manager.ReadSnapshot(SourceId, Context);
     Contract.CheckContext(Context);

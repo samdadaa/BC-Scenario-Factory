@@ -444,3 +444,10 @@ Zusätzlich Enum-Wert 11 `Project` in `BCSF Entity Type` und Wert 90495 in `BCSF
 
 Berechtigungssatz `BCSFADMIN` um das Codeunit ergänzt. Geändert: Item Catalog/Setup/Masters/Relations, Inventory Generator, Wholesale Profile, Starter Catalog, Process Coordinator, Sales Setup/Documents, Partner Catalog, Project Catalog, Assistent (Setup Card), Company Initialization, Dashboard Data. Keine neuen Tabellen, Seiten oder Dependencies.
 
+## SF-067 – reale Ergänzungen
+
+| Modul | ID | Typ | Objekt | Pfad |
+| --- | --- | --- | --- | --- |
+| Inventory | 90497 | Codeunit | BCSF Construction Catalog | `src/Inventory/Codeunits/BCSFConstructionCatalog.Codeunit.al` |
+
+Berechtigungssatz `BCSFADMIN` um das Codeunit ergänzt. Geändert: Item Catalog/Masters/Setup, Wholesale Profile, Starter Catalog, Process Coordinator, Sales Setup, Master Data Source, Partner Catalog, Project Catalog, Company Initialization, Dashboard Data, Assistent (Setup Card), Übersetzungen, App 1.0.14.0. Keine neuen Tabellen, Seiten oder Abhängigkeiten.
