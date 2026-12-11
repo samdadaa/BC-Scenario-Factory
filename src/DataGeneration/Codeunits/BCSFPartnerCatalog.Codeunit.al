@@ -68,6 +68,15 @@ codeunit 90257 "BCSF Partner Catalog"
         Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
           ConstructionPartnerActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
     end else
+    if IsServicePackage(Context) then begin
+      // Clients are operators of technical plants and buildings, vendors are spare-part and component suppliers.
+      if German then
+        Company := SelectStr((Index mod 32) + 1, GermanCompanyNamesTok) + ' ' +
+          ServicePartnerActivity(Entity, (Index div 32) mod ActivityCount, true) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German)
+      else
+        Company := SelectStr((Index mod 32) + 1, EnglishCompanyNamesTok) + ' ' +
+          ServicePartnerActivity(Entity, (Index div 32) mod ActivityCount, false) + ' ' + LegalForm(Context, (Index div (32 * ActivityCount)) + 1, German);
+    end else
     if IsConsulting(Context) then begin
       // Clients come from many industries, vendors are software, staffing and service suppliers of a consultancy.
       if German then
@@ -97,6 +106,13 @@ codeunit 90257 "BCSF Partner Catalog"
         Values.Replace('itemDescription', 'Baufix Portlandzement CEM II 32 R')
       else
         Values.Replace('itemDescription', 'Baufix Portland cement CEM II 32 R');
+      exit;
+    end;
+    if IsServicePackage(Context) then begin
+      if German then
+        Values.Replace('itemDescription', 'Servix Luftfilter G4')
+      else
+        Values.Replace('itemDescription', 'Servix Air filter G4');
       exit;
     end;
     if IsConsulting(Context) then begin
@@ -131,6 +147,25 @@ codeunit 90257 "BCSF Partner Catalog"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  procedure IsServicePackage(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') = '4'));
+  end;
+
+  local procedure ServicePartnerActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
+  begin
+    if Entity = 'VENDOR' then begin
+      if German then
+        exit(SelectStr((Index mod 8) + 1, ServiceVendorDETok));
+      exit(SelectStr((Index mod 8) + 1, ServiceVendorENTok));
+    end;
+    if German then
+      exit(SelectStr((Index mod 8) + 1, ServiceClientDETok));
+    exit(SelectStr((Index mod 8) + 1, ServiceClientENTok));
   end;
 
   local procedure ConstructionPartnerActivity(Entity: Code[30]; Index: Integer; German: Boolean): Text
@@ -286,6 +321,10 @@ codeunit 90257 "BCSF Partner Catalog"
     DistributionENTok: Label 'Logistics,Goods Distribution,Warehouse Services,Distribution,Procurement,Specialist Distribution,Trade Logistics,Material Supply', Locked = true;
     EcommerceDETok: Label 'Onlinehandel,Direktvertrieb,Versandhandel,Digitalvertrieb,Einzelhandel,Onlineshop,Warenvertrieb,Handel', Locked = true;
     EcommerceENTok: Label 'Online Retail,Direct Sales,Mail Order,Digital Sales,Retail,Online Store,Distribution,Trading', Locked = true;
+    ServiceClientDETok: Label 'Gebäudemanagement,Klinikbetrieb,Hotelbetrieb,Rechenzentrum,Lebensmittelproduktion,Wohnungswirtschaft,Schwimmbadbetrieb,Logistikzentrum', Locked = true;
+    ServiceClientENTok: Label 'Facility Management,Hospital Operations,Hotel Operations,Data Centre,Food Production,Housing Association,Swimming Pool Operations,Logistics Centre', Locked = true;
+    ServiceVendorDETok: Label 'Filtertechnik,Antriebstechnik,Pumpenhandel,Elektrokomponenten,Schmierstoffe,Kältetechnik,Armaturen,Ersatzteilhandel', Locked = true;
+    ServiceVendorENTok: Label 'Filter Technology,Drive Technology,Pump Trade,Electrical Components,Lubricants,Refrigeration Supplies,Valves and Fittings,Spare Parts Trade', Locked = true;
     ConstructionClientDETok: Label 'Bauträger,Wohnungsbau,Gewerbebau,Dachdeckerei,Zimmerei,Trockenbau,Sanierung,Hausverwaltung', Locked = true;
     ConstructionClientENTok: Label 'Property Development,Residential Construction,Commercial Construction,Roofing,Carpentry,Drywall,Refurbishment,Property Management', Locked = true;
     ConstructionVendorDETok: Label 'Baustoffhandel,Betonwerk,Holzhandel,Elektrogroßhandel,Sanitärgroßhandel,Dämmstoffe,Fliesenhandel,Farbengroßhandel', Locked = true;

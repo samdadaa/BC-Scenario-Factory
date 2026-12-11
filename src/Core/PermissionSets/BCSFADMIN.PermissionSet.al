@@ -175,6 +175,7 @@ permissionset 90105 "BCSF ADMIN"
     codeunit "BCSF Drugstore Catalog" = X,
     codeunit "BCSF Consulting Catalog" = X,
     codeunit "BCSF Construction Catalog" = X,
+    codeunit "BCSF Service Catalog" = X,
     codeunit "BCSF Warehouse Commit Guard" = X,
     codeunit "BCSF Item Setup" = X,
     codeunit "BCSF Item Masters" = X,

@@ -201,3 +201,7 @@ Als dritte Branche ist **Beratung** (`CONSULTING` Version 4) wählbar: Geschäft
 ## SF-067 – Paket Bau (CONSTRUCTION 4)
 
 Vierte ausführbare Branche im gemeinsamen Ablauf (Kontenplan → Branche → Größe → Stufe → Start). Eigener Baustoffkatalog (144 Lagerartikel: 12 Familien × 4 Ausführungen × 3 Marken), Auftraggeber als Geschäftskunden, Baustofflieferanten, Einkaufsplanung und Buchungsquoten wie Großhandel 6 (Wareneingang vor gebuchtem Verkauf), Mengen in Fünferschritten, Projekte als Pflichtmodul mit Materialverbrauch (sieben Baustellen, ein internes Projekt). Zahlungsstufe verfügbar. Details: [CONSTRUCTION_PACKAGE.md](CONSTRUCTION_PACKAGE.md). Native Prüfung offen.
+
+## SF-068 – Paket Service und Wartung (SERVICE 4)
+
+Fünfte Branche im gemeinsamen Ablauf (Kontenplan → Branche → Größe → Stufe → Start). Eigener Ersatzteilkatalog (144 Lagerartikel), Betreiber als Kunden, Komponentenlieferanten, Serviceeinsätze als Projekte mit Ersatzteilverbrauch, alle vier Stufen. Vertrag: [SERVICE_PACKAGE.md](SERVICE_PACKAGE.md). Nicht nativ abgenommen.

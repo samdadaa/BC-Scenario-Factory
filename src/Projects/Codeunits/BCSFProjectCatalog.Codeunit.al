@@ -67,6 +67,9 @@ codeunit 90496 "BCSF Project Catalog"
     // Construction sites consume building materials; only the internal project (8) is without material.
     if ProfileCode = 'CONSTRUCTION' then
       exit(Scenario in [1, 2, 3, 4, 5, 6, 7]);
+    // Service and maintenance calls consume spare parts; only the internal project (8) is without material.
+    if ProfileCode = 'SERVICE' then
+      exit(Scenario in [1, 2, 3, 4, 5, 6, 7]);
     if ProfileCode = 'ECOMMERCE' then
       exit(Scenario in [2, 4, 5, 7]);
     exit(Scenario in [1, 8]);
@@ -102,6 +105,11 @@ codeunit 90496 "BCSF Project Catalog"
 
   procedure Definition(ProfileCode: Text; Index: Integer; German: Boolean): Text
   begin
+    if ProfileCode = 'SERVICE' then begin
+      if German then
+        exit(ServiceGerman(Index));
+      exit(ServiceEnglish(Index));
+    end;
     if ProfileCode = 'CONSTRUCTION' then begin
       if German then
         exit(ConstructionGerman(Index));
@@ -164,6 +172,53 @@ codeunit 90496 "BCSF Project Catalog"
         exit('ISO 9001 certification|Preparation~1~Run gap analysis~Define quality goals~Appoint owners|Documentation~4~Describe processes~Write work instructions~Train employees|Audit~1~Internal audit~Implement actions~Certification audit');
       8:
         exit('Solar system on warehouse roof|Feasibility~7~Check structural load~Collect consumption profile~Apply for funding|Installation~3~Commission installer~Mount panels~Connect to grid|Operation~7~Run acceptance~Set up monitoring~Evaluate payback');
+    end;
+    exit('');
+  end;
+
+  // Service and maintenance calls; engagement 8 is the internal project (scenario 8: no revenue).
+  local procedure ServiceGerman(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('Wartungsvertrag Klimaanlagen Bürokomplex|Bestandsaufnahme~1~Anlagen erfassen~Wartungsintervalle festlegen~Angebot abstimmen|Wartung~4~Filter und Riemen tauschen~Kältemittel prüfen~Wartungsprotokolle erstellen|Abrechnung~7~Leistungen abrechnen~Ersatzteile verbuchen~Folgetermin planen');
+      2:
+        exit('Störungsbehebung Produktionslinie Lebensmittelwerk|Störungsannahme~5~Störung aufnehmen~Dringlichkeit bewerten~Techniker einplanen|Instandsetzung~4~Fehlerursache eingrenzen~Lager und Pumpe tauschen~Anlage testen|Nachbereitung~1~Servicebericht erstellen~Abnahme einholen~Rechnung stellen');
+      3:
+        exit('Modernisierung Heizungsanlage Wohnanlage|Analyse~1~Anlage begehen~Verbrauchsdaten auswerten~Konzept erstellen|Umbau~3~Ersatzteile disponieren~Umwälzpumpen tauschen~Regelung anpassen|Inbetriebnahme~4~Anlage einregeln~Betreiber einweisen~Dokumentation übergeben');
+      4:
+        exit('Jahreswartung Aufzugs- und Lüftungsanlagen|Planung~1~Termine mit Betreiber abstimmen~Prüfpläne bereitstellen~Teams einteilen|Durchführung~4~Anlagen prüfen~Verschleißteile tauschen~Mängel dokumentieren|Abschluss~7~Prüfberichte übergeben~Leistungen abrechnen~Folgeaufträge anbieten');
+      5:
+        exit('Notdienst Kälteanlage Hotelbetrieb|Alarmierung~5~Notruf entgegennehmen~Techniker entsenden~Ersatzteile bereitstellen|Reparatur~4~Leckage orten~Magnetventil und Sensor tauschen~Kältemittel auffüllen|Dokumentation~7~Einsatz abrechnen~Bericht übergeben~Wartungsplan anpassen');
+      6:
+        exit('Instandhaltung Hydraulikpressen Metallbetrieb|Zustandsprüfung~2~Anlagen vermessen~Ölanalyse auswerten~Maßnahmen festlegen|Instandsetzung~4~Hydrauliköl wechseln~Dichtungssätze erneuern~Schütze prüfen|Abnahme~1~Probelauf durchführen~Freigabe einholen~Abrechnung vorbereiten');
+      7:
+        exit('Elektroprüfung und Reparatur Logistikzentrum|Prüfplanung~1~Prüfumfang festlegen~Termine vereinbaren~Techniker einteilen|Prüfung und Reparatur~3~Sicherungsautomaten tauschen~Sensoren ersetzen~Messprotokolle erstellen|Abschluss~7~Mängelliste übergeben~Leistungen abrechnen~Wiederholungsprüfung planen');
+      8:
+        exit('Einführung mobiler Serviceberichte und Ersatzteillogistik|Konzept~1~Anforderungen sammeln~Prozesse festlegen~Verantwortliche benennen|Aufbau~2~Apps einrichten~Ersatzteillager anbinden~Vorlagen bereitstellen|Betrieb~8~Techniker schulen~Berichtswesen einführen~Nutzung auswerten');
+    end;
+    exit('');
+  end;
+
+  local procedure ServiceEnglish(Index: Integer): Text
+  begin
+    case Index of
+      1:
+        exit('Maintenance contract for office complex air conditioning|Survey~1~Record installations~Define maintenance intervals~Agree offer|Maintenance~4~Replace filters and belts~Check refrigerant~Create maintenance logs|Billing~7~Invoice services~Post spare parts~Plan follow-up visit');
+      2:
+        exit('Fault repair at a food plant production line|Fault intake~5~Record the fault~Assess urgency~Schedule technician|Repair~4~Isolate the root cause~Replace bearing and pump~Test the plant|Follow-up~1~Create service report~Obtain acceptance~Issue invoice');
+      3:
+        exit('Heating system modernisation for housing estate|Analysis~1~Inspect the system~Evaluate consumption data~Draw up concept|Conversion~3~Schedule spare parts~Replace circulation pumps~Adjust controls|Commissioning~4~Balance the system~Instruct the operator~Hand over documentation');
+      4:
+        exit('Annual maintenance of lift and ventilation systems|Planning~1~Agree dates with operator~Provide inspection plans~Assign teams|Execution~4~Inspect systems~Replace wear parts~Document defects|Completion~7~Hand over inspection reports~Invoice services~Offer follow-up orders');
+      5:
+        exit('Emergency call-out for hotel refrigeration plant|Alarm~5~Take the emergency call~Dispatch technician~Prepare spare parts|Repair~4~Locate the leak~Replace solenoid valve and sensor~Refill refrigerant|Documentation~7~Invoice the call-out~Hand over report~Adjust maintenance plan');
+      6:
+        exit('Maintenance of hydraulic presses at a metalworking plant|Condition check~2~Measure the machines~Evaluate oil analysis~Define measures|Repair~4~Change hydraulic oil~Renew seal kits~Check contactors|Acceptance~1~Carry out test run~Obtain release~Prepare invoicing');
+      7:
+        exit('Electrical testing and repair at a logistics centre|Test planning~1~Define test scope~Agree dates~Assign technicians|Testing and repair~3~Replace circuit breakers~Replace sensors~Create measurement logs|Completion~7~Hand over defect list~Invoice services~Plan retest');
+      8:
+        exit('Introduction of mobile service reports and spare-part logistics|Concept~1~Collect requirements~Define processes~Appoint owners|Set-up~2~Set up apps~Connect spare-part warehouse~Provide templates|Operation~8~Train technicians~Introduce reporting~Evaluate usage');
     end;
     exit('');
   end;

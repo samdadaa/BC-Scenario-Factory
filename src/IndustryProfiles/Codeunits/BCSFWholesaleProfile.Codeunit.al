@@ -18,7 +18,7 @@ codeunit 90153 "BCSF Wholesale Profile"
   /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
   procedure UseIndustry(NewIndustryCode: Code[20])
   begin
-    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION']) then
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION', 'SERVICE']) then
       Error(IndustryErr);
     IndustryCode := NewIndustryCode;
   end;
@@ -41,7 +41,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit('1');
     // CONSULTING versions 1 to 3 are older technical planning templates; version 4 is the consulting package.
-    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION'] then
+    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION', 'SERVICE'] then
       exit('4');
     exit('6');
   end;
@@ -54,6 +54,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ConsultingLbl);
     if IndustryCodeOrDefault() = 'CONSTRUCTION' then
       exit(ConstructionLbl);
+    if IndustryCodeOrDefault() = 'SERVICE' then
+      exit(ServiceLbl);
     exit(WholesaleLbl);
   end;
 
@@ -66,7 +68,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(true);
     // Projects are the core process of a consultancy: engagements, resources, hours and billing.
     // Construction sites are projects as well: material, purchasing and invoicing per site.
-    exit((IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION']) and (ModuleType = ModuleType::Projects));
+    // Service and maintenance calls are projects too: technician hours and spare parts per call.
+    exit((IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION', 'SERVICE']) and (ModuleType = ModuleType::Projects));
   end;
 
   procedure LoadModules(AdditionalModules: Text; var TempModules: Record "BCSF Scenario Module" temporary)
@@ -172,6 +175,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ConsultingQuantity(Size, Entity));
     if IndustryCodeOrDefault() = 'CONSTRUCTION' then
       exit(ConstructionQuantity(Size, Entity));
+    if IndustryCodeOrDefault() = 'SERVICE' then
+      exit(ServiceQuantity(Size, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -225,13 +230,31 @@ codeunit 90153 "BCSF Wholesale Profile"
   begin
     case Entity of
       Entity::Customer: exit(ChooseSize(Size, 15, 80, 400));
-      Entity::Vendor: exit(ChooseSize(Size, 6, 20, 50));
+      // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
+      Entity::Vendor: exit(ChooseSize(Size, 6, 24, 48));
       Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
       Entity::PurchaseOrder: exit(ChooseSize(Size, 12, 40, 80));
       Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
       Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
       Entity::SalesOrder: exit(ChooseSize(Size, 10, 50, 200));
       Entity::SalesInvoice: exit(ChooseSize(Size, 4, 20, 80));
+    end;
+    Error(SizeErr);
+  end;
+
+  // Service and maintenance company: B2B maintenance customers, spare-part suppliers, 144 spare parts and stock-building purchases.
+  local procedure ServiceQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(ChooseSize(Size, 20, 100, 500));
+      // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
+      Entity::Vendor: exit(ChooseSize(Size, 4, 12, 24));
+      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      Entity::PurchaseOrder: exit(ChooseSize(Size, 10, 36, 72));
+      Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
+      Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
+      Entity::SalesOrder: exit(ChooseSize(Size, 10, 50, 200));
+      Entity::SalesInvoice: exit(ChooseSize(Size, 6, 30, 120));
     end;
     Error(SizeErr);
   end;
@@ -520,6 +543,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     WholesaleLbl: Label 'Wholesale company';
     ConsultingLbl: Label 'Consulting company';
     ConstructionLbl: Label 'Construction company';
+    ServiceLbl: Label 'Service and maintenance company';
     ConsultingPaymentsErr: Label 'The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.';
     SizeErr: Label 'Select Small, Medium or Large for the selected industry package.';
     PostingErr: Label 'Select master data, unposted documents, posted documents or approved payments and application for wholesale.';

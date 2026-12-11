@@ -1073,3 +1073,9 @@ Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.13.0 in einer isolie
 Lokal ausgeführt (10.12.2026): AL-Kompilierung der App 1.0.14.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine neue Warnungsart, keine Übersetzungswarnung AL0472. XLIFF-Sync (1691 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py` und `check_posting_setup.py` bestanden.
 
 **Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Standardbuchung, Projektmaterial, Lasttest, Regression Großhandel/Drogerie/Beratung. Manuelle Fälle: [MT-160 bis MT-168](MANUELLE_TESTS.md#sf-067--branchenpaket-bau-nicht-ausgeführt). Lehre aus SF-066: AL wertet `and`/`or` nicht verlässlich per Kurzschluss aus; Prüfungen mit Fehlerwirkung getrennt formulieren.
+
+## SF-068 — Prüfstand
+
+Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.15.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1701 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und `check_dashboard.mjs` bestanden (statische Prüfungen).
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Standardbuchung, Projektmaterial, Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-170 bis MT-178](MANUELLE_TESTS.md#sf-068--branchenpaket-service-und-wartung-nicht-ausgeführt).

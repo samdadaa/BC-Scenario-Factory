@@ -41,8 +41,8 @@ page 90101 "BCSF Factory Setup Card"
         field(Industry; IndustryChoice)
         {
           Caption = 'Industry';
-          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction';
-          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting and construction are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
+          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction,Service';
+          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting, construction and service and maintenance are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
           trigger OnValidate()
           begin
             ApplyIndustry();
@@ -444,6 +444,8 @@ page 90101 "BCSF Factory Setup Card"
       exit('CONSULTING');
     if IndustryChoice = IndustryChoice::Construction then
       exit('CONSTRUCTION');
+    if IndustryChoice = IndustryChoice::Service then
+      exit('SERVICE');
     exit('');
   end;
 
@@ -456,6 +458,8 @@ page 90101 "BCSF Factory Setup Card"
         IndustryName := ConsultingLbl;
       IndustryChoice::Construction:
         IndustryName := ConstructionLbl;
+      IndustryChoice::Service:
+        IndustryName := ServiceLbl;
       else
         IndustryName := WholesaleLbl;
     end;
@@ -485,6 +489,8 @@ page 90101 "BCSF Factory Setup Card"
       ModulesHint := ConsultingModulesHintLbl;
     if IndustryChoice = IndustryChoice::Construction then
       ModulesHint := ConstructionModulesHintLbl;
+    if IndustryChoice = IndustryChoice::Service then
+      ModulesHint := ServiceModulesHintLbl;
     CurrPage.CompanyModules.Page.ShowOptionalOnly(GenerationKind = GenerationKind::Transactions);
   end;
 
@@ -554,7 +560,7 @@ page 90101 "BCSF Factory Setup Card"
       ReviewText += ' ' + Profile.DescribeModules(AdditionalModules);
     end;
     // Projects are a required module of the consulting package and therefore not part of the additional-module list.
-    if Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) or (IndustryChoice in [IndustryChoice::Consulting, IndustryChoice::Construction]) then begin
+    if Selection.IsCodeSelected(AdditionalModules, "BCSF Module Type"::Projects) or (IndustryChoice in [IndustryChoice::Consulting, IndustryChoice::Construction, IndustryChoice::Service]) then begin
       ReviewText += StrSubstNo(ProjectsReviewLbl, Profile.Quantity(SizeChoice, "BCSF Entity Type"::Project));
       if ProcessChoice >= ProcessChoice::Posted then
         ReviewText += ProjectsPostedLbl
@@ -627,7 +633,7 @@ page 90101 "BCSF Factory Setup Card"
     ProcessChoice: Option Master,Documents,Posted,Payments;
     PostingApproved: Boolean;
     IndustryName: Text;
-    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction;
+    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction,Service;
     ReviewText: Text;
     ExistingFoundationLbl: Label ' Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.';
     NewDatasetLbl: Label 'A new run creates the displayed synthetic records in this company. ';
@@ -640,6 +646,8 @@ page 90101 "BCSF Factory Setup Card"
     DrugstoreLbl: Label 'Drugstore';
     ConsultingLbl: Label 'Consulting';
     ConstructionLbl: Label 'Construction';
+    ServiceLbl: Label 'Service and maintenance';
+    ServiceModulesHintLbl: Label 'Service and maintenance requires Sales, Purchasing, Inventory (spare parts), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConstructionModulesHintLbl: Label 'Construction requires Sales, Purchasing, Inventory (building materials), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConsultingModulesHintLbl: Label 'Consulting requires Sales, Purchasing, Inventory (services), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConsultingDocumentsLbl: Label ' Planned sales quotes: %1; blanket orders: %2; sales orders: %3; sales invoices: %4. Services are never posted; there are no purchase orders. Revenue is posted through the company projects.', Comment = '%1 = quotes, %2 = blanket orders, %3 = orders, %4 = invoices';

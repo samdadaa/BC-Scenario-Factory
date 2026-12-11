@@ -1,0 +1,13 @@
+{
+  "Select an implemented company package. Wholesale, drugstore retail, consulting, construction and service and maintenance are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.": "Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel), Beratung, Bau sowie Service und Wartung sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.",
+  "Wholesale,Drugstore,Consulting,Construction,Service": "Großhandel,Drogerie,Beratung,Bau,Service",
+  "Service and maintenance": "Service und Wartung",
+  "Service and maintenance company": "Service- und Wartungsunternehmen",
+  "Service and maintenance requires Sales, Purchasing, Inventory (spare parts), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.": "Service und Wartung benötigt Verkauf, Einkauf, Lager (Ersatzteile), Projekte und die gemeinsame Finanzbasis. Wählen Sie weitere optionale Module; sie erzeugen Daten in der Folgeprozessstufe des Unternehmenspakets.",
+  "The service spare-part catalog contains %1 distinct stock items; item number %2 exceeds it. Select a smaller package size.": "Der Ersatzteilkatalog enthält %1 eindeutige Lagerartikel; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.",
+  "Service test: master data (small)": "Service-Test: Stammdaten (klein)",
+  "Service test: unposted documents and service-call plans (small)": "Service-Test: ungebuchte Belege und Serviceeinsatzplanung (klein)",
+  "Service test: posted documents with spare-part build-up (small)": "Service-Test: gebuchte Belege mit Ersatzteilaufbau (klein)",
+  "Service test: payments and application (small)": "Service-Test: Zahlungen und Ausgleich (klein)",
+  "Service: company projects only (existing master data)": "Service: nur Unternehmensprojekte (vorhandene Stammdaten)"
+}

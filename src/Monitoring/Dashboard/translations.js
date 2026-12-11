@@ -266,6 +266,7 @@ window.BCSFDashboardTranslations = {
     "Selected run": "Ausgew\u00e4hlter Lauf",
     "Service": "Service",
     "Service Management": "Service",
+    "Service and maintenance": "Service und Wartung",
     "Service orders": "Serviceauftr\u00e4ge",
     "Service results are missing, changed or not verifiable. Keep the batch blocked for review; do not repeat an uncertain step.": "Die Serviceergebnisse fehlen, wurden ge\u00e4ndert oder sind nicht pr\u00fcfbar. Lassen Sie das Paket zur Pr\u00fcfung gesperrt und wiederholen Sie keinen unsicheren Schritt.",
     "Set up company": "Unternehmen einrichten",

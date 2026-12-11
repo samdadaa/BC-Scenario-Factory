@@ -276,3 +276,7 @@ Kein neuer Generator und kein eigener Assistent: `CONSULTING` 4 konfiguriert die
 ## SF-067 – Branchenpaket Bau
 
 Der Paketschlüssel `CONSTRUCTION` Version 4 konfiguriert vorhandene Generatoren (Artikel, Partner, Einkauf, Verkauf, Projekte). Neu ist nur der Katalog (`BCSF Construction Catalog`); Planung und Buchungsquoten nutzen den Großhandel-6-Pfad im Process Coordinator. Die Stammdatenquelle akzeptiert das Paket für spätere Bewegungsläufe auf vorhandenen Stammdaten. Frühere Versionen 1–3 von `CONSTRUCTION` bleiben technische Planungsvorlagen.
+
+## SF-068 – Branchenpaket Service und Wartung
+
+`SERVICE` Version 4 nutzt wie Bau den Großhandel-6-Pfad (`IsWholesaleV6`, `IsWholesaleQualityProfile`) und die Wareneingangs-Voraussetzung für gebuchte Verkäufe. Eigene Bausteine: Katalog 90500, Partnerpools, Projektdefinitionen, Mengen, Startvorlagen. Versionen 1–3 von `SERVICE` bleiben ältere technische Planungsvorlagen. Dienstleistungsartikel (SF-066) werden in diesem Paket nicht verwendet; siehe Entwurfsentscheidung in [SERVICE_PACKAGE.md](SERVICE_PACKAGE.md).

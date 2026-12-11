@@ -198,7 +198,25 @@ Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.14.0. Alle Fälle s
 | MT-162 | Ungebuchte Belege | 12 Bestellungen, 6 Angebote, 3 Rahmenaufträge, 10 Aufträge, 4 Rechnungen; Mengen in Fünferschritten (5–50); Projekte geplant |
 | MT-163 | Gebuchte Stufe nach Freigabe | Wareneingänge vor Verkäufen (60/20/20, 50/25/25, 67/33); Projektmaterial und Projektrechnungen über Standardbuchung; keine Duplikate nach Wiederaufnahme |
 | MT-164 | Zahlungsstufe | Zahlungen und Ausgleich für gebuchte Rechnungen (wie Großhandel); nicht gesperrt |
-| MT-165 | Größen Mittel und Groß | 80/400 Debitoren, 20/50 Kreditoren, 72/144 Artikel; keine Kapazitätsfehler |
+| MT-165 | Größen Mittel und Groß | 80/400 Debitoren, 24/48 Kreditoren, 72/144 Artikel; keine Kapazitätsfehler |
 | MT-166 | Startvorlagen laden (DE/EN) und starten | Fünf Vorlagen, Namen übersetzt, eigene Namen bleiben, keine Freigaben |
 | MT-167 | Regression Großhandel, Drogerie, Beratung je klein | Unverändertes Verhalten |
 | MT-168 | Dashboard | Branche „Bau“; Artikel, Debitoren, Kreditoren, Belege, Projekte mit Drilldown |
+
+## SF-068 — Branchenpaket Service und Wartung (nicht ausgeführt)
+
+Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.15.0. Alle Fälle sind lokal nicht ausgeführt.
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-170 | Assistent: Branche „Service“, klein, Stammdaten | 20 Debitoren, 4 Kreditoren, 24 Ersatzteile (Lagerartikel, 19 % MwSt.), 2 Projekte; Projekte als Pflichtmodul; Zusammenfassung nennt Service und Wartung |
+| MT-171 | Katalog: Kategorien und Attribute | Wurzelkategorie Ersatzteile mit vier Gruppen; Marke, Ausführung, Gebinde; Namen DE/EN; keine doppelten Beschreibungen |
+| MT-172 | Ungebuchte Belege | 10 Bestellungen, 6 Angebote, 3 Rahmenaufträge, 10 Aufträge, 6 Rechnungen; Mengen 1–8; Projekte geplant |
+| MT-173 | Gebuchte Stufe nach Freigabe | Wareneingänge vor Verkäufen; Projektmaterial und -rechnungen über Standardbuchung; keine Duplikate nach Wiederaufnahme |
+| MT-174 | Zahlungsstufe | Zahlungen und Ausgleich für gebuchte Rechnungen |
+| MT-175 | Größen Mittel und Groß | 100/500 Debitoren, 12/24 Kreditoren, 72/144 Artikel; keine Kapazitätsfehler |
+| MT-176 | Startvorlagen laden (DE/EN) und starten | Fünf Vorlagen, Namen übersetzt, eigene Namen bleiben, keine Freigaben |
+| MT-177 | Regression Großhandel, Drogerie, Beratung, Bau je klein | Unverändertes Verhalten |
+| MT-178 | Dashboard | Branche „Service und Wartung“; Artikel, Debitoren, Kreditoren, Belege, Projekte mit Drilldown |
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Lasttest.

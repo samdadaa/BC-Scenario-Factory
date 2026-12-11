@@ -25,8 +25,9 @@ codeunit 90477 "BCSF Item Catalog"
     Drugstore: Codeunit "BCSF Drugstore Catalog";
     Consulting: Codeunit "BCSF Consulting Catalog";
     Construction: Codeunit "BCSF Construction Catalog";
+    ServicePackage: Codeunit "BCSF Service Catalog";
   begin
-    if Drugstore.Supports(Profile, Version) or Consulting.Supports(Profile, Version) or Construction.Supports(Profile, Version) then
+    if Drugstore.Supports(Profile, Version) or Consulting.Supports(Profile, Version) or Construction.Supports(Profile, Version) or ServicePackage.Supports(Profile, Version) then
       exit(true);
     if Version = '1' then
       exit(Profile in ['TECH-TRADE', 'TECH-BINS']);
@@ -57,6 +58,7 @@ codeunit 90477 "BCSF Item Catalog"
     Drugstore: Codeunit "BCSF Drugstore Catalog";
     Consulting: Codeunit "BCSF Consulting Catalog";
     Construction: Codeunit "BCSF Construction Catalog";
+    ServicePackage: Codeunit "BCSF Service Catalog";
     Result: JsonObject;
     SampleContext: JsonObject;
     German: Boolean;
@@ -77,6 +79,8 @@ codeunit 90477 "BCSF Item Catalog"
       exit(Consulting.BuildValues(Context, LogicalKey));
     if Construction.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
       exit(Construction.BuildValues(Context, LogicalKey));
+    if ServicePackage.Supports(Contract.GetText(Context, 'profileCode'), Contract.GetText(Context, 'profileVersion')) then
+      exit(ServicePackage.BuildValues(Context, LogicalKey));
     if (Contract.GetText(Context, 'profileCode') = 'TRADE') and
       (Contract.GetText(Context, 'profileVersion') in ['5', '6']) then
       exit(BuildWholesaleValues(Context, LogicalKey));

@@ -84,6 +84,7 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedDrugstoreReference();
         SeedConsultingReference();
         SeedConstructionReference();
+        SeedServiceReference();
     end;
 
     // Construction package (CONSTRUCTION 4): building materials, contractor partners, stock-building purchases and construction projects.
@@ -118,6 +119,45 @@ codeunit 90155 "BCSF Starter Catalog"
                     3: Scenario.Description := ConstructionPostedLbl;
                     4: Scenario.Description := ConstructionFollowUpLbl;
                     5: Scenario.Description := ConstructionProjectsLbl;
+                end;
+                // Loading a test template never grants posting or payment approval.
+                Scenario.Modify(true);
+            end;
+        end;
+    end;
+
+    // Service package (SERVICE 4): spare parts, maintenance customers, stock-building purchases and service-call projects.
+    local procedure SeedServiceReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('SERVICE');
+        for VariantNo := 1 to 5 do begin
+            Evaluate(Id, '{B55C4900-AB51-4049-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3: Mode := Mode::PostedMovements;
+                    4: Mode := Mode::FollowUpProcesses;
+                    5: Mode := Mode::PostedMovements;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                if VariantNo = 5 then
+                    Profile.ConfigureTransactionDraft(Id, false, false, 0, 0, 0, 0, 0);
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := ServicePackageMasterLbl;
+                    2: Scenario.Description := ServicePackageUnpostedLbl;
+                    3: Scenario.Description := ServicePackagePostedLbl;
+                    4: Scenario.Description := ServicePackageFollowUpLbl;
+                    5: Scenario.Description := ServicePackageProjectsLbl;
                 end;
                 // Loading a test template never grants posting or payment approval.
                 Scenario.Modify(true);
@@ -850,6 +890,44 @@ codeunit 90155 "BCSF Starter Catalog"
                     exit;
                 end;
             end;
+        // Service starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'SERVICE') and (Scenario."Profile Version" = '4') then
+            for VariantNo := 1 to 5 do begin
+                Evaluate(Id, '{B55C4900-AB51-4049-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1:
+                            begin
+                                Name := ServicePackageMasterLbl;
+                                Known := 'Service test: master data (small)|Service-Test: Stammdaten (klein)';
+                            end;
+                        2:
+                            begin
+                                Name := ServicePackageUnpostedLbl;
+                                Known := 'Service test: unposted documents and service-call plans (small)|Service-Test: ungebuchte Belege und Serviceeinsatzplanung (klein)';
+                            end;
+                        3:
+                            begin
+                                Name := ServicePackagePostedLbl;
+                                Known := 'Service test: posted documents with spare-part build-up (small)|Service-Test: gebuchte Belege mit Ersatzteilaufbau (klein)';
+                            end;
+                        4:
+                            begin
+                                Name := ServicePackageFollowUpLbl;
+                                Known := 'Service test: payments and application (small)|Service-Test: Zahlungen und Ausgleich (klein)';
+                            end;
+                        5:
+                            begin
+                                Name := ServicePackageProjectsLbl;
+                                Known := 'Service: company projects only (existing master data)|Service: nur Unternehmensprojekte (vorhandene Stammdaten)';
+                            end;
+                    end;
+                    // A renamed starter keeps its own description.
+                    if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
+                        Name := Scenario.Description;
+                    exit;
+                end;
+            end;
         for Industry := 1 to 8 do
             for VariantNo := 1 to 7 do begin
                 Id := GetStarterId(Industry, VariantNo);
@@ -982,6 +1060,11 @@ codeunit 90155 "BCSF Starter Catalog"
         ConstructionPostedLbl: Label 'Construction test: posted documents with material build-up (small)';
         ConstructionFollowUpLbl: Label 'Construction test: payments and application (small)';
         ConstructionProjectsLbl: Label 'Construction: company projects only (existing master data)';
+        ServicePackageMasterLbl: Label 'Service test: master data (small)';
+        ServicePackageUnpostedLbl: Label 'Service test: unposted documents and service-call plans (small)';
+        ServicePackagePostedLbl: Label 'Service test: posted documents with spare-part build-up (small)';
+        ServicePackageFollowUpLbl: Label 'Service test: payments and application (small)';
+        ServicePackageProjectsLbl: Label 'Service: company projects only (existing master data)';
         ConsultingMasterLbl: Label 'Consulting test: master data (small)';
         ConsultingUnpostedLbl: Label 'Consulting test: unposted offers, orders and project plans (small)';
         ConsultingPostedLbl: Label 'Consulting test: posted project hours and invoices (small)';

@@ -7,7 +7,7 @@ Status: Zur Prüfung; lokal kompiliert, nicht nativ geprüft.
 | Entität | Klein | Mittel | Groß |
 | --- | --- | --- | --- |
 | Debitoren (Geschäftskunden) | 15 | 80 | 400 |
-| Kreditoren (Baustofflieferanten) | 6 | 20 | 50 |
+| Kreditoren (Baustofflieferanten) | 6 | 24 | 48 |
 | Artikel (Baustoffe, Lagerartikel) | 24 | 72 | 144 |
 | Einkaufsbestellungen | 12 | 40 | 80 |
 | Verkaufsangebote | 6 | 30 | 120 |
@@ -32,6 +32,10 @@ Dashboard (Branchenbezeichnung, vorhandene Drilldowns), Workflow (Assistent mit 
 ## Grenzen
 
 Keine Retouren, Montage, Lagerverwaltung oder Planung als Pflichtbestandteil; optionale Module wie im Großhandel. Keine Dienstleistungs- oder Subunternehmerpositionen (Folgeticket). Native Prüfung offen: MT-160 bis MT-168.
+
+## Korrektur Lieferantenzahl (SF-068)
+
+Mittel und Groß hatten 20 bzw. 50 Lieferanten bei 72 bzw. 144 Artikeln; die Artikelzahl muss durch die Lieferantenzahl teilbar sein, sonst weicht die Einkaufsposition vom Primärlieferanten ab und Belege werden übersprungen. Jetzt 24 bzw. 48. Klein (6/24) war nicht betroffen.
 
 ## Korrektur nach erstem Sandbox-Lauf
 

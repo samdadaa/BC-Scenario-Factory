@@ -106,3 +106,7 @@ Vorhandene vier Großhandelsstufen sowie SF-048-Varianten (nur Stammdaten, Einka
 ## SF-067 – Bau-Startvorlagen
 
 Fünf geschützte Vorlagen `{B55C4800-AB51-4048-9C00-00000000000N}` (CONSTRUCTION Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege, 3 gebuchte Belege mit Materialaufbau, 4 Zahlungen und Ausgleich, 5 nur Unternehmensprojekte auf vorhandenen Stammdaten. Eigene, entfernte oder archivierte Vorlagen werden nicht ersetzt; umbenannte Vorlagen behalten ihren Namen; Standardnamen erscheinen übersetzt. Freigaben werden nie gesetzt. Die älteren technischen Bau-Planungsvorlagen (Version 2/3) bleiben unverändert.
+
+## SF-068 – Service-Startvorlagen
+
+Fünf geschützte Vorlagen `{B55C4900-AB51-4049-9C00-00000000000N}` (SERVICE Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege und Serviceeinsatzplanung, 3 gebuchte Belege mit Ersatzteilaufbau, 4 Zahlungen und Ausgleich, 5 nur Unternehmensprojekte auf vorhandenen Stammdaten. Eigene Namen/Werte, entfernte oder archivierte Starter und gespeicherte Läufe bleiben geschützt; Quoten wie Großhandel 6; keine Freigabe durch das Laden.
