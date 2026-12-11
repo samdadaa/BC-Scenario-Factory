@@ -467,3 +467,19 @@ Geänderte Bestandsobjekte: Wholesale Profile, Starter Catalog, Item Catalog/Mas
 | Inventory | 90501 | Codeunit | BCSF Distribution Catalog | `src/Inventory/Codeunits/BCSFDistributionCatalog.Codeunit.al` |
 
 Geänderte Bestandsobjekte wie SF-068, zusätzlich Company Initialization (Lagerverwaltung als Pflichtmodul). Keine neuen Tabellen oder Seiten.
+
+## SF-069A — Gemischte Verkaufsbelege
+
+| Modul | ID | Typ | Name | Datei |
+| --- | --- | --- | --- | --- |
+| Inventory | 90502 | Codeunit | BCSF Service Lines Catalog | `src/Inventory/Codeunits/BCSFServiceLinesCatalog.Codeunit.al` |
+
+Geänderte Bestandsobjekte: Service Catalog, Construction Catalog, Process Coordinator, Sales Documents, Sales Setup, Wholesale Profile, Starter Catalog, Item Setup, Partner Catalog, Berechtigungssatz. Keine neuen Tabellen oder Seiten. Vertrag: [MIXED_DOCUMENTS.md](MIXED_DOCUMENTS.md).
+
+## SF-070 — Branchenpaket Fertigung
+
+| Modul | ID | Typ | Name | Datei |
+| --- | --- | --- | --- | --- |
+| Inventory | 90503 | Codeunit | BCSF Manufacturing Catalog | `src/Inventory/Codeunits/BCSFManufacturingCatalog.Codeunit.al` |
+
+Geänderte Bestandsobjekte wie SF-069, zusätzlich Production Processor (Fertigungsanteil je Paket). Keine neuen Tabellen oder Seiten. Vertrag: [MANUFACTURING_PACKAGE.md](MANUFACTURING_PACKAGE.md).

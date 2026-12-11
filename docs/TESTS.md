@@ -1085,3 +1085,19 @@ Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.15.0 mit `alc` (Code
 Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.16.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1710 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_partner_catalog.py`, `check_sales_contracts.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und `check_dashboard.mjs` bestanden (statische Prüfungen). Zuordnung Bestellposition ↔ Primärlieferant rechnerisch für alle Größen ohne Abweichung.
 
 **Nicht ausgeführt:** AL-Tests, Sandbox-Läufe aller Stufen, Standardbuchung, Lagerverwaltung/Umlagerung, Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-180 bis MT-188](MANUELLE_TESTS.md#sf-069--branchenpaket-distribution-und-logistik-nicht-ausgeführt).
+
+## SF-069A — Prüfstand
+
+Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.17.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1712 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_sales_contracts.py`, `check_partner_catalog.py`, `check_config_export_contracts.py`, `check_posting_setup.py` und `check_dashboard.mjs`: bestanden. Schlüsselsimulation für Bau und Service in allen drei Größen: alle Einkaufsartikelschlüssel liegen im Lagerbereich und passen zum Primärlieferanten, alle Dienstleistungsschlüssel im Bereich Lagerzahl + 1 bis Artikelzahl (0 Abweichungen).
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Standardbuchung mit Leistungszeilen (Lieferung, Teilbuchung, Zahlungen), Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-190 bis MT-197](MANUELLE_TESTS.md#sf-069a--gemischte-verkaufsbelege-bau-und-service-nicht-ausgeführt).
+
+## SF-070 — Prüfstand
+
+Lokal ausgeführt (11.12.2026): AL-Kompilierung der App 1.0.18.0 mit `alc` (CodeCop, UICop): 0 Fehler, keine Übersetzungswarnung AL0472. XLIFF-Sync (1721 Einheiten), `check_translations.py`, `build_dashboard_translations.py --check`, `check_template_contracts.py`, `check_sales_contracts.py`, `check_partner_catalog.py`, `check_config_export_contracts.py` und `check_dashboard.mjs`: bestanden. Schlüsselsimulation in allen drei Größen: Kreditorenzahl teilt die Artikelzahl, jeder Einkaufsartikel passt zum Primärlieferanten (0 Abweichungen).
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Läufe aller Stufen, Fertigungsauftrag-Buchung und -Statuswechsel im Paket, Premium-Lizenzprüfung, Lasttest, Regression der anderen Pakete. Manuelle Fälle: [MT-200 bis MT-208](MANUELLE_TESTS.md#sf-070--branchenpaket-fertigung-nicht-ausgeführt).
+
+## SF-071 — Prüfstand
+
+Lokal ausgeführt (11.12.2026): AL-Kompilierung 0 Fehler, keine Übersetzungswarnung; `check_dashboard.mjs` und `build_dashboard_translations.py --check` bestanden. `check_dashboard_stock.mjs` bricht in der Skriptumgebung ab (`document.addEventListener is not a function`), nicht verglichen mit dem Stand davor. **Nicht ausgeführt:** native Prüfung des Dashboards, AL-Tests. Fälle: MT-210 bis MT-212.

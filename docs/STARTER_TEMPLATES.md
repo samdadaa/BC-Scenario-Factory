@@ -114,3 +114,11 @@ Fünf geschützte Vorlagen `{B55C4900-AB51-4049-9C00-00000000000N}` (SERVICE Ver
 ## SF-069 – Distribution-Startvorlagen
 
 Vier geschützte Vorlagen `{B55C5000-AB51-4050-9C00-00000000000N}` (DISTRIBUTION Version 4, klein): 1 Stammdaten, 2 ungebuchte Belege, 3 gebuchte Belege mit Bestandsaufbau, 4 Zahlungen und Ausgleich. Keine Projekte-Vorlage, da Projekte nicht Teil des Pakets sind. Eigene Namen/Werte, entfernte oder archivierte Starter und gespeicherte Läufe bleiben geschützt; keine Freigabe durch das Laden.
+
+## SF-069A — Gemischte Belege
+
+Der Assistent erzeugt für Bau und Service Paketversion 5 (vier Dienstleistungsartikel, eine Leistungsposition je Verkaufsbeleg). Neue Installationen erhalten alle Startvorlagen als Version 5. Bestehende Startvorlagen (Version 4, geschützt) bleiben unverändert; zusätzlich wird einmalig die Vorlage Nr. 6 „gemischte Belege, gebucht (klein)“ angelegt (`…0006`), sofern Nr. 3 noch Version 4 hat und Nr. 6 weder vorhanden noch entfernt ist. Keine Freigabe wird gesetzt.
+
+## SF-070 — Fertigung
+
+Vier geschützte Startvorlagen des Pakets `MANUFACTURING` 4 (`{B55C5100-AB51-4051-9C00-00000000000N}`): Stammdaten, ungebuchte Belege, gebuchte Belege mit Materialaufbau, Zahlungen/Ausgleich/Fertigungsaufträge (klein). Fertigung als Pflichtmodul. Nie ersetzt, wenn eigene, archivierte oder entfernte Vorlage; keine Freigaben.

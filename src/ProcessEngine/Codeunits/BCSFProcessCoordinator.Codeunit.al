@@ -233,7 +233,15 @@ codeunit 90275 "BCSF Process Coordinator"
     // The drugstore package (ECOMMERCE 1) uses the same assortment-wide, demand-based planning as wholesale 6.
     // The consulting package (CONSULTING 4) uses the assortment-wide item selection; it has no purchase planning.
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context));
+      (Contract.GetText(Context, 'profileVersion') = '6')) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context) or IsManufacturing(Context));
+  end;
+
+  /// <summary>The manufacturing package (MANUFACTURING 4) uses the demand-based planning of wholesale 6 for raw materials and bought-in parts.</summary>
+  procedure IsManufacturing(Context: JsonObject): Boolean
+  var
+    Contract: Codeunit "BCSF Contract JSON";
+  begin
+    exit((Contract.GetText(Context, 'profileCode') = 'MANUFACTURING') and (Contract.GetText(Context, 'profileVersion') = '4'));
   end;
 
   /// <summary>The distribution and logistics package (DISTRIBUTION 4) uses the demand-based planning of wholesale 6 with trade quantities.</summary>
@@ -249,7 +257,7 @@ codeunit 90275 "BCSF Process Coordinator"
   var
     Contract: Codeunit "BCSF Contract JSON";
   begin
-    exit((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') = '4'));
+    exit((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') in ['4', '5']));
   end;
 
   /// <summary>The construction package (CONSTRUCTION 4) uses the assortment-wide, demand-based planning of wholesale 6 with bulk quantities.</summary>
@@ -257,7 +265,7 @@ codeunit 90275 "BCSF Process Coordinator"
   var
     Contract: Codeunit "BCSF Contract JSON";
   begin
-    exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4'));
+    exit((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') in ['4', '5']));
   end;
 
   procedure IsConsulting(Context: JsonObject): Boolean
@@ -279,7 +287,25 @@ codeunit 90275 "BCSF Process Coordinator"
     Contract: Codeunit "BCSF Contract JSON";
   begin
     exit(((Contract.GetText(Context, 'profileCode') = 'TRADE') and
-      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context));
+      (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or IsDrugstore(Context) or IsConsulting(Context) or IsConstruction(Context) or IsServicePackage(Context) or IsDistribution(Context) or IsManufacturing(Context));
+  end;
+
+  /// <summary>One additional service position per sales document in the mixed-document packages (SERVICE and CONSTRUCTION version 5), otherwise 0.</summary>
+  procedure MixedServiceLines(Context: JsonObject): Integer
+  var
+    ServiceLines: Codeunit "BCSF Service Lines Catalog";
+  begin
+    if ServiceLines.ActiveFor(Context) then
+      exit(1);
+    exit(0);
+  end;
+
+  /// <summary>Stock items of the run; purchases, stock checks and project material stay in this range.</summary>
+  procedure StockItemCount(Context: JsonObject): Integer
+  var
+    ServiceLines: Codeunit "BCSF Service Lines Catalog";
+  begin
+    exit(ServiceLines.StockItemCount(Context));
   end;
 
   procedure WholesaleLineCount(Context: JsonObject; EntityCode: Code[30]; LogicalKey: Integer): Integer
@@ -305,8 +331,8 @@ codeunit 90275 "BCSF Process Coordinator"
       exit(2 + ((LogicalKey - 1) mod 3));
     // Blanket orders always carry at least three lines (three to five).
     if EntityCode = 'SALES.BLANKET' then
-      exit(3 + ((LogicalKey - 1) mod 3));
-    exit(2 + ((LogicalKey - 1) mod 4));
+      exit(3 + ((LogicalKey - 1) mod 3) + MixedServiceLines(Context));
+    exit(2 + ((LogicalKey - 1) mod 4) + MixedServiceLines(Context));
   end;
 
   local procedure WholesaleTargetQuantity(Context: JsonObject; Entity: Enum "BCSF Entity Type"): Integer
@@ -344,7 +370,8 @@ codeunit 90275 "BCSF Process Coordinator"
   begin
     if Source.UsesSelectedPool(Context) then
       exit(Source.PurchaseItemKey(Context, PurchaseKey, LineIndex));
-    ItemCount := WholesaleTargetQuantity(Context, "BCSF Entity Type"::Item);
+    // Purchases only use the stock range; service items of mixed-document packages are never bought.
+    ItemCount := StockItemCount(Context);
     VendorCount := WholesaleTargetQuantity(Context, "BCSF Entity Type"::Vendor);
     if (ItemCount < 1) or (VendorCount < 1) or (PurchaseKey < 1) or (LineIndex < 1) then
       Error(ContractErr);
@@ -358,12 +385,16 @@ codeunit 90275 "BCSF Process Coordinator"
 
   procedure WholesaleSalesItemKey(Context: JsonObject; EntityCode: Code[30]; SalesKey: Integer; LineIndex: Integer): Integer
   var
+    ServiceLines: Codeunit "BCSF Service Lines Catalog";
     PurchaseKey: Integer;
     PurchaseLineIndex: Integer;
     PostedPurchases: Integer;
     ItemCount: Integer;
   begin
-    ItemCount := WholesaleTargetQuantity(Context, "BCSF Entity Type"::Item);
+    // The last position of a mixed document is one of the package's service items.
+    if (MixedServiceLines(Context) > 0) and (LineIndex = WholesaleLineCount(Context, EntityCode, SalesKey)) then
+      exit(ServiceLines.ServiceItemKey(Context, SalesKey, LineIndex));
+    ItemCount := StockItemCount(Context);
     if ItemCount < 1 then
       Error(ContractErr);
     // Unposted offers/orders may sample any article; only posted sales must
@@ -405,6 +436,9 @@ codeunit 90275 "BCSF Process Coordinator"
   var
     Seed: Codeunit "BCSF Seed Engine";
   begin
+    // Service positions of mixed documents are visits: two, four or six (an even number keeps partial postings whole).
+    if (MixedServiceLines(Context) > 0) and (LineIndex = WholesaleLineCount(Context, EntityCode, LogicalKey)) then
+      exit(2 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9), 'MIXED.SERVICE.' + Format(LineIndex, 0, 9), 1, 3));
     // Consulting positions are hours: four to forty in steps of four.
     if IsConsulting(Context) then
       exit(4 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
@@ -417,6 +451,10 @@ codeunit 90275 "BCSF Process Coordinator"
     if IsDistribution(Context) then
       exit(10 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
         'DISTRIBUTION.LINE.' + Format(LineIndex, 0, 9), 1, 10));
+    // Raw materials and bought-in parts are sold and bought in lots: five to fifty pieces in steps of five.
+    if IsManufacturing(Context) then
+      exit(5 * Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),
+        'MANUFACTURING.LINE.' + Format(LineIndex, 0, 9), 1, 10));
     // Spare parts are picked in small quantities: one to eight pieces.
     if IsServicePackage(Context) then
       exit(Seed.SampleInteger(Context, EntityCode, Format(LogicalKey, 0, 9),

@@ -238,3 +238,46 @@ Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.16.0. Alle Fälle s
 | MT-188 | Dashboard und Lagerverwaltung | Branche „Distribution und Logistik“; Lagerorte und Umlagerungsposten vorhanden, Drilldowns |
 
 **Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Lasttest.
+
+## SF-069A — Gemischte Verkaufsbelege Bau und Service (nicht ausgeführt)
+
+Voraussetzung: Sandbox, SKR03 oder SKR04 angewendet, App 1.0.17.0. Alle Fälle sind lokal nicht ausgeführt.
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-190 | Assistent: Service, klein, bis ungebuchte Belege | 28 Artikel (24 Ersatzteile + 4 Leistungen vom Typ Dienstleistung); jeder Verkaufsbeleg hat als letzte Zeile eine Leistungsposition (Menge 2/4/6); keine übersprungenen Einheiten |
+| MT-191 | Assistent: Bau, klein, bis ungebuchte Belege | 28 Artikel (24 Baustoffe + 4 Leistungen); Belege mit Material und einer Leistung |
+| MT-192 | Gebuchte Stufe Service nach Freigabe | Wareneingänge vor Verkäufen; gebuchte Rechnungen und Lieferungen mit Leistungszeile; Artikelposten nur für Lagerzeilen; keine Duplikate nach Wiederaufnahme |
+| MT-193 | Gebuchte Stufe Bau nach Freigabe | wie MT-192 mit Baumaterial |
+| MT-194 | Teilgebuchter Auftrag | halbe Menge je Zeile geliefert und fakturiert, auch für die Leistungszeile |
+| MT-195 | Zahlungsstufe Service und Bau | Zahlungen und Ausgleich für Rechnungen mit Leistungszeile |
+| MT-196 | Größen Mittel und Groß | 76/148 Artikel, Lieferantenzahl teilt die Lagerzahl, keine übersprungenen Bestellungen, keine Kapazitätsfehler |
+| MT-197 | Startvorlagen und Regression | Bei Version-4-Startvorlagen erscheint die Vorlage „gemischte Belege, gebucht“; Namen DE/EN; Beratung, Großhandel, Drogerie, Distribution unverändert; gespeicherte Version-4-Läufe unverändert |
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Lasttest.
+
+## SF-070 — Branchenpaket Fertigung (nicht ausgeführt)
+
+Voraussetzung: Sandbox mit Premium-Fertigungsobjekten, SKR03 oder SKR04 angewendet, App 1.0.18.0. Alle Fälle sind lokal nicht ausgeführt.
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-200 | Assistent: Branche „Fertigung“, klein, Stammdaten | 20 Debitoren, 6 Kreditoren, 24 Rohstoffe/Zukaufteile (Lagerartikel, 19 % MwSt.); Fertigung als Pflichtmodul; Zusammenfassung nennt Fertigung |
+| MT-201 | Katalog: Kategorien und Attribute | Wurzelkategorie Rohstoffe und Zukaufteile mit vier Gruppen; Marke, Ausführung, Gebinde; Namen DE/EN |
+| MT-202 | Ungebuchte Belege | 12 Bestellungen, 6 Angebote, 3 Rahmenaufträge, 10 Aufträge, 5 Rechnungen; Mengen 5–50; keine übersprungenen Einheiten |
+| MT-203 | Gebuchte Stufe nach Freigabe | Wareneingänge vor Verkäufen; Standardbuchung; keine Duplikate nach Wiederaufnahme |
+| MT-204 | Zahlungsstufe mit Fertigung | Zahlungen und Ausgleich; zusätzlich Fertigungsstücklisten, Fertigungsartikel und Fertigungsaufträge für etwa ein Drittel der gebuchten Einkaufsrechnungen (freigegeben oder beendet mit Verbrauch und Output) |
+| MT-205 | Größen Mittel und Groß | 100/500 Debitoren, 24/48 Kreditoren, 72/144 Artikel; keine übersprungenen Bestellungen |
+| MT-206 | Startvorlagen laden (DE/EN) und starten | Vier Vorlagen, Namen übersetzt, eigene Namen bleiben, keine Freigaben |
+| MT-207 | Regression Großhandel, Drogerie, Beratung, Bau, Service, Distribution je klein; optionales Modul Fertigung im Großhandel | Unverändertes Verhalten, 12 % Fertigungsanteil im Großhandel |
+| MT-208 | Dashboard und Lizenz | Branche „Fertigung“; Modul Fertigung mit Ergebnissen und Drilldown; ohne Premium-Berechtigung klare Abbruchmeldung vor dem Schreiben |
+
+**Nicht ausgeführt:** AL-Tests (keine neuen Testobjekte verlangt), Sandbox-Lauf, Berechtigungsprüfung, Standardbuchung, Fertigungsstatuswechsel, Lasttest.
+
+## SF-071 — Dashboard: Module sichtbar (nicht ausgeführt)
+
+| ID | Fall | Erwartung |
+| --- | --- | --- |
+| MT-210 | Distribution klein bis Stufe 3 | Kachel Lagerverwaltung mit Entitäten (registrierte Einlagerungen) und 0 Datensätzen, Status „Wartet“; Lagerorte/Umlagerungen in der Lagerkachel mit Drilldown |
+| MT-211 | Fertigung klein bis Stufe 4 | Kachel Fertigung mit Stücklisten, Fertigungsaufträgen, Fertigungsartikeln, Verbrauch, Output; Drilldown öffnet die Standardseiten |
+| MT-212 | Service/Bau/Beratung und Großhandel mit optionalem CRM/Service | Kacheln Projekte bzw. gewählte optionale Module mit ihren Entitäten; Module ohne Auswahl erscheinen nicht |

@@ -209,3 +209,11 @@ Fünfte Branche im gemeinsamen Ablauf (Kontenplan → Branche → Größe → St
 ## SF-069 – Paket Distribution und Logistik (DISTRIBUTION 4)
 
 Sechste Branche im gemeinsamen Ablauf. Eigener Logistikbedarf-Katalog (144 Lagerartikel), Handels- und Versandkunden, Hersteller als Lieferanten, Lagerverwaltung als Pflichtmodul, alle vier Stufen. Vertrag: [DISTRIBUTION_PACKAGE.md](DISTRIBUTION_PACKAGE.md). Nicht nativ abgenommen.
+
+## SF-069A — Gemischte Verkaufsbelege (Bau, Service)
+
+Bau und Service erzeugen ab Paketversion 5 Verkaufsbelege aus Lagerpositionen und einer Dienstleistungsposition. Gebuchte Belege laufen weiterhin erst nach Wareneingängen desselben Laufs; die Dienstleistungsposition hat keinen Bestand. Version 4 bleibt gültig. Vertrag und Grenzen: [MIXED_DOCUMENTS.md](MIXED_DOCUMENTS.md). Nicht nativ geprüft.
+
+## SF-070 — Branchenpaket Fertigung
+
+Siebte Branche im gemeinsamen Ablauf: Rohstoff- und Zukaufteilkatalog, Industriekunden, Material- und Komponentenlieferanten. Fertigung (Premium) ist Pflichtmodul; Fertigungsstücklisten und -aufträge entstehen in Stufe 4 für etwa 35 % der gebuchten Einkäufe. Vertrag und Grenzen: [MANUFACTURING_PACKAGE.md](MANUFACTURING_PACKAGE.md). Nicht nativ geprüft.

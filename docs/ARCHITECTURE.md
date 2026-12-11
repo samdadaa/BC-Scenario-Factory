@@ -284,3 +284,11 @@ Der Paketschlüssel `CONSTRUCTION` Version 4 konfiguriert vorhandene Generatoren
 ## SF-069 – Branchenpaket Distribution und Logistik
 
 `DISTRIBUTION` Version 4 nutzt den Großhandel-6-Pfad (`IsWholesaleV6`, `IsWholesaleQualityProfile`) und macht das Lagerverwaltungsmodul zum Pflichtmodul (Grundlage in `BCSF Company Initialization` wie bei der Drogerie). Eigene Bausteine: Katalog 90501, Partnerpools, Mengen, Startvorlagen. Versionen 1–3 bleiben ältere Planungsvorlagen. Invariante: Lieferantenanzahl teilt Artikelanzahl.
+
+## SF-069A — Dienstleistungspositionen in Lagerbelegen
+
+Die Artikelentität der Pakete Bau und Service (Version 5) enthält am Ende vier Dienstleistungsartikel. Der Process Coordinator rechnet für Einkauf und Verkaufsartikelwahl mit der Lagerzahl (`StockItemCount`), die letzte Verkaufsposition wählt den Dienstleistungsartikel (`ServiceItemKey`). Lager-, Bestands- und Restbedarfsprüfungen gelten nur für Lagerartikel. Die Bindung an die Paketversion schützt gespeicherte Version-4-Läufe.
+
+## SF-070 — Fertigung als Branchenpaket
+
+Das Paket `MANUFACTURING` 4 konfiguriert vorhandene Generatoren; die Fertigung selbst bleibt der Folgeprozess `BCSF Production Processor` (SF-029). Das Paket erhöht nur den Fertigungsanteil (`PlanKind`, 35 % statt 12 %) und macht das Modul zum Pflichtmodul.

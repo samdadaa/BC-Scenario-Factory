@@ -144,6 +144,8 @@ def sync():
     DE.update(json.loads((ROOT / "sf067.de.json").read_text(encoding="utf-8")))
     DE.update(json.loads((ROOT / "sf068.de.json").read_text(encoding="utf-8")))
     DE.update(json.loads((ROOT / "sf069.de.json").read_text(encoding="utf-8")))
+    DE.update(json.loads((ROOT / "sf069a.de.json").read_text(encoding="utf-8")))
+    DE.update(json.loads((ROOT / "sf070.de.json").read_text(encoding="utf-8")))
     DE.update(json.loads((ROOT / "sf028.de.json").read_text(encoding="utf-8")))
     DE.update(json.loads((ROOT / "gaps.de.json").read_text(encoding="utf-8")))
     generated = ET.parse(ROOT / f"{NAME}.g.xlf")

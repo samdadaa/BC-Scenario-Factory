@@ -435,7 +435,7 @@ codeunit 90361 "BCSF Company Initialization"
         Header: Record "BCSF Run Header";
         Lookup: Page "BCSF Factory Dashboard";
     begin
-        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE|CONSTRUCTION|SERVICE|DISTRIBUTION');
+        Header.SetFilter("Profile Code", 'TRADE|ECOMMERCE|CONSTRUCTION|SERVICE|DISTRIBUTION|MANUFACTURING');
         Header.SetFilter("Profile Version", '1|4|5|6');
         if Header.FindSet() then
             repeat

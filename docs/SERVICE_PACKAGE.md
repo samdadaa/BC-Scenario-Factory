@@ -40,3 +40,7 @@ Dashboard (Branchenbezeichnung, vorhandene Drilldowns), Workflow (Assistent mit 
 ## Grenzen
 
 Keine Retouren, Wartungsverträge als eigener Beleg, Serviceaufträge (Service Management), Gewährleistung oder gemischte Dienstleistungs-/Lagerbelege. Native Prüfung offen: MT-170 bis MT-178.
+
+## Nachtrag SF-069A (Version 5)
+
+Ab Paketversion 5 enthalten Verkaufsbelege zusätzlich eine Dienstleistungsposition (Wartungs-, Anfahrtspauschale, Inbetriebnahme, Störungsbehebung); Artikelzahl 28/76/148. Details: [MIXED_DOCUMENTS.md](MIXED_DOCUMENTS.md). Version 4 bleibt unverändert.

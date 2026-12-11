@@ -14,7 +14,7 @@ codeunit 90500 "BCSF Service Catalog"
 
   procedure Supports(Profile: Text; Version: Text): Boolean
   begin
-    exit((Profile = 'SERVICE') and (Version = '4'));
+    exit((Profile = 'SERVICE') and (Version in ['4', '5']));
   end;
 
   procedure Capacity(): Integer
@@ -48,6 +48,7 @@ codeunit 90500 "BCSF Service Catalog"
   procedure BuildValues(Context: JsonObject; LogicalKey: Integer): JsonObject
   var
     Contract: Codeunit "BCSF Contract JSON";
+    Lines: Codeunit "BCSF Service Lines Catalog";
     Result: JsonObject;
     Attributes: JsonArray;
     German: Boolean;
@@ -64,6 +65,9 @@ codeunit 90500 "BCSF Service Catalog"
     Cost: Decimal;
     PackQuantity: Integer;
   begin
+    // Version 5 appends four service items behind the stock assortment (mixed sales documents).
+    if Lines.IsServiceKey(Context, LogicalKey) then
+      exit(Lines.BuildValues(Context, LogicalKey));
     if (LogicalKey < 1) or (LogicalKey > Capacity()) then
       Error(CapacityErr, Capacity(), LogicalKey);
     German := Contract.GetInteger(Context, 'dataLanguage') = 1;

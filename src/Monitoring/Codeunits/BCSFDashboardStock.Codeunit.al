@@ -192,21 +192,66 @@ codeunit 90369 "BCSF Dashboard Stock"
     Metric: JsonObject;
     MetricKey: Text;
     ShowZero: Boolean;
+    Selected: Boolean;
   begin
     Header.Get(RunId);
     Stock := Build(GroupKey, false, RunId);
     Stock.Get('metrics', Values);
+    Selected := ModuleSelected(Header, GroupKey);
     foreach Value in Values.AsArray() do begin
       Metric := Value.AsObject();
       MetricKey := TextProperty(Metric, 'key');
       ShowZero := (Header."Process Mode" = "BCSF Process Mode"::FollowUpProcesses) and
         (GroupKey = 'entries') and (MetricKey in ['customerPayment', 'vendorPayment', 'bankEntry']);
+      // A module the run's scenario selected always shows its generated entities, also with zero records
+      // (for example production orders before the follow-up stage), so the card tells what the module creates.
+      if Selected and HasOrigin(GroupKey, MetricKey) then
+        ShowZero := true;
       if (GroupKey in ['entries', 'inventory', 'assembly', 'projects', 'planning', 'warehouse', 'manufacturing', 'service', 'assets', 'contacts']) or (MetricKey in ['quote', 'blanket', 'order', 'invoice', 'postedShipment', 'postedReceipt', 'postedInvoice', 'credit', 'postedCredit', 'return', 'postedReturn']) then
         if IncludeRunMetric(Metric, ShowZero) then begin
           Metric.Replace('key', GroupKey + '/' + MetricKey);
           Metrics.Add(Metric);
         end;
     end;
+  end;
+
+  /// <summary>True when the scenario of the run has the module of this dashboard group enabled (required or optional).</summary>
+  local procedure ModuleSelected(Header: Record "BCSF Run Header"; GroupKey: Text): Boolean
+  var
+    Selection: Record "BCSF Scenario Module";
+    ModuleType: Enum "BCSF Module Type";
+  begin
+    case GroupKey of
+      'assembly': ModuleType := ModuleType::Assembly;
+      'projects': ModuleType := ModuleType::Projects;
+      'planning': ModuleType := ModuleType::Planning;
+      'warehouse': ModuleType := ModuleType::Warehouse;
+      'manufacturing': ModuleType := ModuleType::Manufacturing;
+      'service': ModuleType := ModuleType::ServiceManagement;
+      'assets': ModuleType := ModuleType::FixedAssets;
+      'contacts': ModuleType := ModuleType::CRM;
+      else
+        exit(false);
+    end;
+    if not Selection.Get(Header."Scenario Id", ModuleType) then
+      exit(false);
+    exit(Selection.Enabled);
+  end;
+
+  /// <summary>Catalog entries without an origin cannot be attributed to a run and are never shown as zero rows.</summary>
+  local procedure HasOrigin(GroupKey: Text; MetricKey: Text): Boolean
+  var
+    Catalog: JsonArray;
+    Entry: JsonToken;
+    Flag: JsonToken;
+  begin
+    LoadCatalog(GroupKey, Catalog);
+    foreach Entry in Catalog do
+      if TextProperty(Entry.AsObject(), 'key') = MetricKey then begin
+        Entry.AsObject().Get('origin', Flag);
+        exit(Flag.AsValue().AsBoolean());
+      end;
+    exit(false);
   end;
 
   local procedure IncludeRunMetric(Metric: JsonObject; ShowZero: Boolean): Boolean

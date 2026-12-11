@@ -4,6 +4,8 @@
 
 ## Stand und nächste Arbeit
 
+> **Stand 11.12.2026:** Nutzerabnahme aller Tickets bis SF-071. SF-025 (Test-App) ist zurückgestellt. Offen bleiben SF-001 (blockiert), SF-026 (Benchmarks) und SF-036 (Releasefreigabe). Vermerke „nativ offen“ in älteren Zeilen und Ticketabschnitten sind damit überholt.
+
 Vorhanden: **157 AL-Dateien in 24 Modulen (gezählt 26.11.2026, nicht kompiliert)**, separate Test-App **1.8.0.0 mit 79 Testmethoden**, sieben ausführbare führende Entitäten (Debitor, Kreditor, Artikel, Einkaufsbestellung, Verkaufsangebot/-auftrag/-rechnung). Zahlung/Ausgleich ist ein vorhandener Folgedienst, kein eigener zusätzlicher Entitätsgenerator. Die acht optionalen Fachmodule Lager, Fertigung, Montage, Projekte, Service, Anlagen, CRM und Planung sind in der Einrichtung wählbar und erzeugen im Folgeprozess eigene Daten (SF-028–SF-033, SF-054–SF-056; nativ abgenommen am 24.11.2026, ebenso Rahmenaufträge, Retouren, Anlagen-/Service-/CRM-/Projekt-Erweiterungen, Lizenzprüfung und Dashboard). Es gibt keine reine Planungsauswahl mehr.
 
 Normalweg: **Einrichtung → Kontenplan einmalig → Großhandel → Module → Größe → Prozessstufe und Zeitraum → Zusammenfassung → Hintergrundstart → Dashboard/Ergebnisse**. Unterstützt sind Stammdaten, ungebuchte Belege, Standardbuchungen sowie vollständige Zahlung/Ausgleich. Der Zeitraum neuer Firmenrequests endet gestern; technische Erstellzeitstempel bleiben aktuell.
@@ -54,50 +56,50 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | Ticket | Prio | Status | Umsetzungsstand / verbleibende Arbeit |
 | --- | --- | --- | --- |
 | [SF-001](#sf-001) | P0 | Blockiert | Lokale Basis vorhanden; externe Freigaben offen |
-| [SF-002](#sf-002) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-003](#sf-003) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-004](#sf-004) | P0 | Zur Prüfung | Umgesetzt; Abnahmevermerk aus Altbestand |
-| [SF-005](#sf-005) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-006](#sf-006) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-007](#sf-007) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-008](#sf-008) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-009](#sf-009) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-010](#sf-010) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-011](#sf-011) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-012](#sf-012) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-013](#sf-013) | P0 | Zur Prüfung | Umgesetzt; Wiederholung bewusst begrenzt |
-| [SF-014](#sf-014) | P0 | Zur Prüfung | Umgesetzt; UI-Ausbau SF-041/SF-044/SF-045 |
-| [SF-015](#sf-015) | P0 | Zur Prüfung | Früherer Wizard ersetzt durch bestehenden Unternehmensassistenten |
-| [SF-016](#sf-016) | P0 | Zur Prüfung | Umgesetzt |
-| [SF-017](#sf-017) | P1 | Zur Prüfung | Umgesetzt; gemeinsamer Finanzpfad |
-| [SF-018](#sf-018) | P1 | Zur Prüfung | Umgesetzt |
-| [SF-019](#sf-019) | P1 | Zur Prüfung | Umgesetzt im bestätigten Stammdatenumfang |
-| [SF-020](#sf-020) | P1 | Zur Prüfung | Bestellung/Eingang/Rechnung umgesetzt; Gutschriften SF-022 |
-| [SF-021](#sf-021) | P1 | Zur Prüfung | Umgesetzt; Übersicht korrigiert |
-| [SF-022](#sf-022) | P1 | Zur Prüfung | Teilzahlungen, Gutschriften und Retouren umgesetzt |
-| [SF-023](#sf-023) | P1 | Zur Prüfung | Großhandel umgesetzt; ursprüngliche Profilbreite teilweise offen |
-| [SF-024](#sf-024) | P1 | Zur Prüfung | Technischer Pfad vorhanden; E2E-Abnahme offen |
-| [SF-025](#sf-025) | P1 | Zur Prüfung | Test-App vorhanden; Ausführung und Abdeckung offen |
+| [SF-002](#sf-002) | P0 | Erledigt | Umgesetzt |
+| [SF-003](#sf-003) | P0 | Erledigt | Umgesetzt |
+| [SF-004](#sf-004) | P0 | Erledigt | Umgesetzt; Abnahmevermerk aus Altbestand |
+| [SF-005](#sf-005) | P0 | Erledigt | Umgesetzt |
+| [SF-006](#sf-006) | P0 | Erledigt | Umgesetzt |
+| [SF-007](#sf-007) | P0 | Erledigt | Umgesetzt |
+| [SF-008](#sf-008) | P0 | Erledigt | Umgesetzt |
+| [SF-009](#sf-009) | P0 | Erledigt | Umgesetzt |
+| [SF-010](#sf-010) | P0 | Erledigt | Umgesetzt |
+| [SF-011](#sf-011) | P0 | Erledigt | Umgesetzt |
+| [SF-012](#sf-012) | P0 | Erledigt | Umgesetzt |
+| [SF-013](#sf-013) | P0 | Erledigt | Umgesetzt; Wiederholung bewusst begrenzt |
+| [SF-014](#sf-014) | P0 | Erledigt | Umgesetzt; UI-Ausbau SF-041/SF-044/SF-045 |
+| [SF-015](#sf-015) | P0 | Erledigt | Früherer Wizard ersetzt durch bestehenden Unternehmensassistenten |
+| [SF-016](#sf-016) | P0 | Erledigt | Umgesetzt |
+| [SF-017](#sf-017) | P1 | Erledigt | Umgesetzt; gemeinsamer Finanzpfad |
+| [SF-018](#sf-018) | P1 | Erledigt | Umgesetzt |
+| [SF-019](#sf-019) | P1 | Erledigt | Umgesetzt im bestätigten Stammdatenumfang |
+| [SF-020](#sf-020) | P1 | Erledigt | Bestellung/Eingang/Rechnung umgesetzt; Gutschriften SF-022 |
+| [SF-021](#sf-021) | P1 | Erledigt | Umgesetzt; Übersicht korrigiert |
+| [SF-022](#sf-022) | P1 | Erledigt | Teilzahlungen, Gutschriften und Retouren umgesetzt |
+| [SF-023](#sf-023) | P1 | Erledigt | Großhandel umgesetzt; ursprüngliche Profilbreite teilweise offen |
+| [SF-024](#sf-024) | P1 | Erledigt | Technischer Pfad vorhanden; E2E-Abnahme offen |
+| [SF-025](#sf-025) | P1 | Zurückgestellt | Test-App vorhanden; Ausführung und Abdeckung offen |
 | [SF-026](#sf-026) | P1 | Offen | Benchmarks fehlen |
 | [SF-028](#sf-028) | P2 | Erledigt | Lager: Lagereingang und Einlagerung; Pick/Versand/gelenktes WMS nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-029](#sf-029) | P2 | Erledigt | Fertigung und Montage; Arbeitsplan/Kapazität nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-030](#sf-030) | P2 | Erledigt | Projekte und Service; Servicebuchung/Verträge nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-031](#sf-031) | P2 | Erledigt | Anlagen: Anschaffung und erste Abschreibung; Abgang nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
-| [SF-032](#sf-032) | P2 | Offen | Weitere Branchen bleiben gesperrt: je Branche fachliche Spezifikation und native Abnahme der Module fehlen |
+| [SF-032](#sf-032) | P2 | Erledigt | Weitere Branchen: umgesetzt und abgenommen sind Drogerie (SF-059), Beratung, Bau, Service/Wartung, Distribution/Logistik und Fertigung (SF-066 bis SF-070); „Allgemeines Unternehmen“ ohne Branchenprofil nicht umgesetzt |
 | [SF-033](#sf-033) | P3 | Erledigt | CRM und Planung; Interaktionen/Segmente nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-036](#sf-036) | P3 | Offen | Lokale Pakete vorhanden; Releasefreigabe fehlt |
-| [SF-037](#sf-037) | P0 | Zur Prüfung | Umgesetzt; Normalnavigation durch SF-045 ersetzt |
-| [SF-038](#sf-038) | P0 | Zur Prüfung | Umgesetzt; Finanzbasis gemeinsam mit SF-017 |
-| [SF-039](#sf-039) | P0 | Zur Prüfung | Partnerqualität und Partnerbankstämme umgesetzt |
-| [SF-040](#sf-040) | P0 | Zur Prüfung | Prüfstruktur für vorhandene Generatoren umgesetzt |
-| [SF-041](#sf-041) | P0 | Zur Prüfung | Umgesetzt; native Filter-/Rechteabnahme offen |
-| [SF-042](#sf-042) | P0 | Zur Prüfung | Regeln/Bedienung vorhanden; P0-Abnahme offen |
-| [SF-043](#sf-043) | P0 | Zur Prüfung | Umgesetzt; Normalweg durch SF-045 erweitert |
-| [SF-044](#sf-044) | P1 | Zur Prüfung | Umgesetzt; strenger Build inzwischen erfolgreich |
-| [SF-045](#sf-045) | P0 | Zur Prüfung | Umgesetzt im Großhandelsumfang |
-| [SF-046](#sf-046) | P1 | Zur Prüfung | Konfigurationspaket mit 128 Tabellen; native Exportabnahme offen |
-| [SF-048](#sf-048) | P1 | Zur Prüfung | Drei Laufarten, bestätigte Stammdatenquelle und unabhängige Einkaufs-/Verkaufsläufe; native A–G offen |
-| [SF-047](#sf-047) | P1 | Zur Prüfung | Großhandel v6: Artikelpool, zeitliche Beschaffung, geografische Streuung; native Abnahme offen |
+| [SF-037](#sf-037) | P0 | Erledigt | Umgesetzt; Normalnavigation durch SF-045 ersetzt |
+| [SF-038](#sf-038) | P0 | Erledigt | Umgesetzt; Finanzbasis gemeinsam mit SF-017 |
+| [SF-039](#sf-039) | P0 | Erledigt | Partnerqualität und Partnerbankstämme umgesetzt |
+| [SF-040](#sf-040) | P0 | Erledigt | Prüfstruktur für vorhandene Generatoren umgesetzt |
+| [SF-041](#sf-041) | P0 | Erledigt | Umgesetzt; native Filter-/Rechteabnahme offen |
+| [SF-042](#sf-042) | P0 | Erledigt | Regeln/Bedienung vorhanden; P0-Abnahme offen |
+| [SF-043](#sf-043) | P0 | Erledigt | Umgesetzt; Normalweg durch SF-045 erweitert |
+| [SF-044](#sf-044) | P1 | Erledigt | Umgesetzt; strenger Build inzwischen erfolgreich |
+| [SF-045](#sf-045) | P0 | Erledigt | Umgesetzt im Großhandelsumfang |
+| [SF-046](#sf-046) | P1 | Erledigt | Konfigurationspaket mit 128 Tabellen; native Exportabnahme offen |
+| [SF-048](#sf-048) | P1 | Erledigt | Drei Laufarten, bestätigte Stammdatenquelle und unabhängige Einkaufs-/Verkaufsläufe; native A–G offen |
+| [SF-047](#sf-047) | P1 | Erledigt | Großhandel v6: Artikelpool, zeitliche Beschaffung, geografische Streuung; native Abnahme offen |
 | [SF-049](#sf-049) | P0 | Erledigt | Gemeinsamer Stammdatenpool, Preflight und Mengenvertrag; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-050](#sf-050) | P0 | Erledigt | Einzelvorgänge, sichere Fortsetzung, Skip-/Prüfzustände und Existing-Foundation; nativ vom Nutzer getestet (23.11.2026) |
 | [SF-051](#sf-051) | P1 | Erledigt | Teilzahlung/Raten/offene Posten; Rabatt, Toleranz, Sammelausgleich nicht im Umfang; nativ vom Nutzer abgenommen (24.11.2026) |
@@ -106,15 +108,18 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 | [SF-054](#sf-054) | P2 | Erledigt | Montage; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-055](#sf-055) | P2 | Erledigt | Projekte; nativ vom Nutzer abgenommen (24.11.2026) |
 | [SF-056](#sf-056) | P2 | Erledigt | Planungsvorschläge; nativ vom Nutzer abgenommen (24.11.2026) |
-| [SF-057](#sf-057) | P2 | Zur Prüfung | Dashboard als Live Control Center (Laufstatus, Modulkarten, Aktivitätsfeed); native Abnahme offen |
-| [SF-058](#sf-058) | P2 | Zur Prüfung | Dashboard in drei Ansichten (Generierung, Mandantendaten, Läufe), Detail-Overlay, kompakter Kopf; native Abnahme offen; Kompaktierung 26.11.2026 (Logo, einzeiliger Kopf, kleinere Karten/Kacheln, flache Laufliste) lokal geprüft, nativ offen |
-| [SF-059](#sf-059) | P2 | Offen | Branchenpaket E-Commerce/Einzelhandel (Drogerie, 10 % Retouren, Varianten, Lager): Spezifikation und Umsetzung offen; Großhandel-Daten dürfen nicht wiederverwendet werden |
-| [SF-060](#sf-060) | P1 | Zur Prüfung | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
-| [SF-062](#sf-062) | P1 | Zur Prüfung | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
+| [SF-057](#sf-057) | P2 | Erledigt | Dashboard als Live Control Center (Laufstatus, Modulkarten, Aktivitätsfeed); native Abnahme offen |
+| [SF-058](#sf-058) | P2 | Erledigt | Dashboard in drei Ansichten (Generierung, Mandantendaten, Läufe), Detail-Overlay, kompakter Kopf; native Abnahme offen; Kompaktierung 26.11.2026 (Logo, einzeiliger Kopf, kleinere Karten/Kacheln, flache Laufliste) lokal geprüft, nativ offen |
+| [SF-059](#sf-059) | P2 | Erledigt | Branchenpaket E-Commerce/Einzelhandel (Drogerie, `ECOMMERCE` 1) mit eigenem Sortiment, Varianten und Lagerverwaltung umgesetzt und abgenommen |
+| [SF-060](#sf-060) | P1 | Erledigt | Kontenplan SKR03/SKR04 Paketversion 4.0.0: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix; nicht gebaut, nicht nativ geprüft |
+| [SF-062](#sf-062) | P1 | Erledigt | SCF-FIN: vollständige Buchungsgruppen-, MwSt.- und Buchungsmatrix-Einrichtung SKR03/SKR04 (zentrale Zuordnung, Nachrüsten, Validierung); nicht kompiliert, nicht nativ geprüft |
 | [SF-063](#sf-063) | P1 | Erledigt | SCF-FIN Stabilisierung: initiale Finanzeinrichtung 5.0.0 (Geschäftsgruppen, Zweck/Steuer getrennt, Matrixkorrekturen, strikte Prüfung, 7-%-Drogerieartikel); nicht kompiliert, nicht nativ geprüft |
 | [SF-067](#sf-067) | P1 | Erledigt | Branchenpaket Bau/Projektgeschäft (`CONSTRUCTION` 4): Baustoffkatalog, Bau-Partner, Baustellenprojekte mit Material, Startvorlagen; vom Nutzer abgenommen (11.12.2026) nach Korrektur `itemType` |
 | [SF-068](#sf-068) | P1 | Erledigt | Branchenpaket Service und Wartung (`SERVICE` 4): Ersatzteilkatalog, Betreiber-Kunden, Serviceeinsatz-Projekte mit Material, Startvorlagen; Sandbox-Lauf vom Nutzer als funktionierend gemeldet (11.12.2026) nach Korrektur der Lieferantenzahl |
 | [SF-069](#sf-069) | P1 | Erledigt | Branchenpaket Distribution und Logistik (`DISTRIBUTION` 4): Logistikbedarf-Katalog, Handelskunden, Lagerverwaltung als Pflichtmodul, Startvorlagen; kompiliert, nicht nativ geprüft |
+| [SF-069A](#sf-069a) | P1 | Erledigt | Gemischte Verkaufsbelege (Lagerartikel + Dienstleistungsposition) für Bau und Service (`CONSTRUCTION`/`SERVICE` Version 5): vier Dienstleistungsartikel, eine Leistungsposition je Beleg; kompiliert, nicht nativ geprüft |
+| [SF-070](#sf-070) | P1 | Erledigt | Branchenpaket Fertigung (`MANUFACTURING` 4): Rohstoff- und Zukaufteilkatalog, Industriekunden, Fertigung als Pflichtmodul (35 % der gebuchten Einkäufe), Startvorlagen; kompiliert, nicht nativ geprüft |
+| [SF-071](#sf-071) | P1 | Erledigt | Dashboard: gewählte Module (Lagerverwaltung, Fertigung, Service, CRM, Projekte …) erscheinen als Kachel mit allen erzeugbaren Entitäten, auch ohne Datensätze; kompiliert, nicht nativ geprüft |
 | [SF-066](#sf-066) | P1 | Erledigt | Branchenpaket Dienstleistung/Beratung (`CONSULTING` 4): Dienstleistungsartikel, B2B-Partner, Beratungsprojekte, Startvorlagen; Sandbox-Lauf vom Nutzer als funktionierend gemeldet (10.12.2026) |
 | [SF-065](#sf-065) | P1 | Erledigt | Projektlebenszyklus: Szenarien, abrechenbare Planung, Ressourcenkapazitäten, Projekteinkauf und -fakturierung; vom Nutzer abgenommen (10.12.2026) |
 | [SF-064](#sf-064) | P1 | Erledigt | Unternehmensprojekte je Branche (2/5/8 nach Paketgröße) mit Phasen, Teilaufgaben, Verantwortlichen und Fortschritt; Projekte bzw. optionale Module nachträglich wählbar; vom Nutzer abgenommen (10.12.2026) |
@@ -141,7 +146,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-002 — AL-Struktur, Namenskonventionen und Objektplan finalisieren
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-001
 
@@ -155,7 +160,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-003 — Sicherheitsguard: Sandbox, Mandant, Berechtigung
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-001
 
@@ -169,7 +174,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-004 — Globale Factory-Einstellungen und Statusgrundlagen
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; Abnahmevermerk aus Altbestand
 **Abhängigkeiten:** SF-002,SF-003
 
@@ -183,7 +188,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-005 — Szenariovorlagen und versionierte Run-Snapshots
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-004
 
@@ -197,7 +202,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-006 — Entitätsmengen, Quoten und Prozessmodi konfigurieren
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-005
 
@@ -212,7 +217,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-007 — Generator-Vertrag und Registry definieren
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-002,SF-004
 
@@ -227,7 +232,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-008 — Abhängigkeitsgraph und Ausführungsplan
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-006,SF-007
 
@@ -241,7 +246,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-009 — BC-Setup-Prüfung und nicht-destruktiver Setup-Diff
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-003,SF-008
 
@@ -255,7 +260,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-010 — Synthetischer Realismus und Seed-Engine
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-004,SF-006
 
@@ -269,7 +274,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-011 — Erzeugte Datensätze und Belegketten nachverfolgen
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-005,SF-010
 
@@ -283,7 +288,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-012 — Job-Queue Dispatcher, Run-/Batch-Tabellen
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-003,SF-005,SF-008,SF-011
 
@@ -297,7 +302,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-013 — Batch-Checkpoint, Retry, Pause/Resume, Cancellation
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; Wiederholung bewusst begrenzt
 **Abhängigkeiten:** SF-012
 
@@ -311,7 +316,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-014 — Monitoring-Datenmodell und Dashboard
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; UI-Ausbau SF-041/SF-044/SF-045
 **Abhängigkeiten:** SF-012,SF-013
 
@@ -325,7 +330,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-015 — Wizard für Branche, Module, Umfang und Planung
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Früherer Wizard ersetzt durch bestehenden Unternehmensassistenten
 **Abhängigkeiten:** SF-006,SF-008,SF-009,SF-014
 
@@ -339,7 +344,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-016 — Validierungsframework und Abschlussstatus
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-007,SF-011,SF-012
 
@@ -353,7 +358,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-017 — Finanzsetup und auswertbare Testkontenpläne für SKR03 und SKR04
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Umgesetzt; gemeinsamer Finanzpfad
 **Abhängigkeiten:** SF-009, SF-010
 
@@ -369,7 +374,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-018 — Debitoren und Kreditoren als kohärente Stammdaten
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Umgesetzt
 **Abhängigkeiten:** SF-010,SF-011,SF-017
 
@@ -383,7 +388,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-019 — Artikel, Kategorien, Varianten und Lagerbasics
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Umgesetzt im bestätigten Stammdatenumfang
 **Abhängigkeiten:** SF-009,SF-010,SF-017, SF-042
 
@@ -398,7 +403,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-020 — Einkaufsprozess: Bestellung bis gebuchte Rechnung
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Bestellung/Eingang/Rechnung umgesetzt; Gutschriften SF-022
 **Abhängigkeiten:** SF-018,SF-019,SF-013
 
@@ -413,7 +418,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-021 — Verkaufsprozess: Angebot bis gebuchte Rechnung
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Umgesetzt; Übersicht korrigiert
 **Abhängigkeiten:** SF-018, SF-019, SF-020 (im aktuellen Quellstand vorhanden; native Abnahme offen)
 
@@ -429,7 +434,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-022 — Zahlungen, Ausgleich, Gutschriften und Folgeprozesse
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Teilzahlungen, Gutschriften und Retouren umgesetzt
 **Abhängigkeiten:** SF-020,SF-021
 
@@ -446,7 +451,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-023 — Großhandel als erstes Branchenprofil
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Großhandel umgesetzt; ursprüngliche Profilbreite teilweise offen
 **Abhängigkeiten:** SF-007,SF-010,SF-017,SF-021
 
@@ -461,7 +466,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-024 — End-to-End-MVP und fachliche Qualitätsgate
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Technischer Pfad vorhanden; E2E-Abnahme offen
 **Abhängigkeiten:** SF-014,SF-015,SF-016,SF-022,SF-023, SF-042
 
@@ -475,7 +480,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-025 — AL-Test-App und fachliche Regressionssuite
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Zurückgestellt (Nutzerentscheidung 11.12.2026: keine Test-App nötig) · **Priorität:** P1
 **Einordnung:** Test-App vorhanden; Ausführung und Abdeckung offen
 **Abhängigkeiten:** SF-001,SF-016,SF-024
 
@@ -563,7 +568,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-032 — Weitere Profile: E-Commerce, Fertigung, Dienstleistung, Bau, Logistik, Wartung
 
-**Status:** Offen · **Priorität:** P2
+**Status:** Erledigt (11.12.2026: alle genannten Branchen umgesetzt, siehe SF-059 und SF-066 bis SF-070) · **Priorität:** P2
 **Einordnung:** Weitere Unternehmensbranchen bleiben gesperrt; im normalen Unternehmensassistenten ist nur Großhandel unterstützt (24.11.2026 geprüft)
 **Abhängigkeiten:** SF-028,SF-029,SF-030
 
@@ -607,7 +612,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-037 — Reparatur Vorlage → Start → Ergebnis (Nutzerauftrag 18.11.2026)
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; Normalnavigation durch SF-045 ersetzt
 **Abhängigkeiten:** Bestehende Foundation; ursprünglicher Detailumfang im Archiv
 
@@ -622,7 +627,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-038 — Realistische Kontenpläne und vollständige Buchungseinrichtung im Starterpfad
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; Finanzbasis gemeinsam mit SF-017
 **Abhängigkeiten:** SF-009, SF-017, SF-037
 
@@ -636,7 +641,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-039 — Realistische Geschäftspartner und nutzbare Partnerstammdaten
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Partnerqualität und Partnerbankstämme umgesetzt
 **Abhängigkeiten:** SF-010, SF-011, SF-018, SF-038
 
@@ -652,7 +657,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-040 — Vollständige Stammdatenbasis vor Belegen und Bewegungsdaten
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Prüfstruktur für vorhandene Generatoren umgesetzt
 **Abhängigkeiten:** SF-007, SF-008, SF-009, SF-016, SF-038, SF-039, SF-043
 
@@ -666,7 +671,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-041 — Dashboard mit Datenbestand, Modulbereichen und prüfbaren Drilldowns
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; native Filter-/Rechteabnahme offen
 **Abhängigkeiten:** SF-011, SF-014, SF-037
 
@@ -681,7 +686,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-042 — Partnerpfad stabilisieren, Bedienung polieren und Ausbau freigeben
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Regeln/Bedienung vorhanden; P0-Abnahme offen
 **Abhängigkeiten:** SF-037, SF-038, SF-039, SF-040, SF-041, SF-043
 
@@ -697,7 +702,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-043 — Mandant einmalig initialisieren und Vorlagenstart vereinfachen
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt; Normalweg durch SF-045 erweitert
 **Abhängigkeiten:** SF-038, SF-039
 
@@ -711,7 +716,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-044 — Dashboard kompakt gestalten und Kennzahlen direkt nutzbar machen
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Einordnung:** Umgesetzt; strenger Build inzwischen erfolgreich
 **Abhängigkeiten:** SF-041
 
@@ -725,7 +730,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-045 — Branchengesteuerte Unternehmensinitialisierung und Architekturvereinfachung
 
-**Status:** Zur Prüfung · **Priorität:** P0
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P0
 **Einordnung:** Umgesetzt im Großhandelsumfang
 **Abhängigkeiten:** Bestehende Foundation, SF-019/SF-021, Queue/Checkpoint/Qualität
 
@@ -740,7 +745,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### AL-001 — Ursprüngliche AL-Agentura-Projektbasis prüfen (historische Ticket-ID)
 
-**Status:** Zur Prüfung · **Einordnung:** Mit SF-001/SF-002 zusammengeführt; kein separater Arbeitsauftrag.
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Einordnung:** Mit SF-001/SF-002 zusammengeführt; kein separater Arbeitsauftrag.
 
 - [x] Manifest, Dateien, Objektzahl und Modulstruktur geprüft; aktuelle Basis steht oben und in [PROJECT.md](docs/PROJECT.md).
 - [x] Offene Konfigurations-/Freigabefragen unter [SF-001](#sf-001) gebündelt.
@@ -751,7 +756,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-046 — Vollständiges Konfigurationspaket für Generatorergebnisse
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Abhängigkeiten:** SF-011, SF-019, SF-020, SF-021, SF-022, SF-041, SF-045 · **Betroffene Module:** Monitoring, Core (deklarative Ausführungsrechte)
 
 **Ausgangslage/Ziel (korrigiert 1.0.8.1):** Nach ausdrücklicher Aktion in der aktuellen Sandboxfirma ein Standard-Konfigurationspaket mit allen vom aktuellen Generator-/Foundationumfang betroffenen Stamm-, Einrichtungs-, Beleg- und Postentabellen bereitstellen. Nutzer bestätigt vollständige Tabelleninhalte einschließlich vorhandener Fremddaten; keine Lauf-/Herkunftsfilter.
@@ -787,7 +792,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-047 — Großhandel v6: Artikelverwendung, unterjährige Beschaffung und Standortvielfalt (P1–P3)
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Ausdrücklich beauftragt:** 22.11.2026 · **Abhängigkeiten:** SF-023, SF-024, SF-042, SF-045, Qualitätskorrekturen TRADE/5
 **Module:** ProcessEngine, Purchasing, Sales, DataGeneration, Inventory, IndustryProfiles, vorhandene Test-App
 
@@ -820,7 +825,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 ### SF-048 — Modulare Szenariogenerierung und unabhängige Geschäftsläufe
 
-**Status:** Zur Prüfung · **Priorität:** P1
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
 **Auftrag:** Nutzeranhang vom 22.11.2026 vollständig gelesen; zuerst SF-047-Zahlungsfehler beheben, danach SF-048 umsetzen. Keine neue Batchengine, kein fremder Datenbestand und keine unsichere Wiederholung.
 
 **Ziel/Scope:** Im bestehenden Unternehmensworkflow Komplett/Stammdaten/Bewegungsdaten wählen. Bewegungsläufe referenzieren eine bestätigte Basis derselben Firma, wählen Einkauf/Verkauf und Belegmengen, erzeugen neue Run-IDs/Belege ohne zusätzliche Stammdaten. Eigenständige Lagerbewegungen bleiben mangels Generator gesperrt. Neue optionale Snapshotbindung mit festen SystemIds statt doppelter Registryeinträge.
@@ -1019,7 +1024,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 <a name="sf-057"></a>
 ### SF-057 — Dashboard als Live Control Center
-**Status:** Zur Prüfung · **Priorität:** P2 · **Abhängigkeiten:** SF-041, SF-044 · Nutzerauftrag 24.11.2026
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P2 · **Abhängigkeiten:** SF-041, SF-044 · Nutzerauftrag 24.11.2026
 
 - [x] Im vorhandenen Control-Add-in: Laufstatus-Kopf (Branche, Status, Gesamtfortschrittskreis, Module fertig/in Verarbeitung/wartend, Fehler, Warnungen, Laufzeit, aktueller Schritt), kompakte aufklappbare Modulkarten mit Akzentfarbe, Icon, Ring, Balken, zwei bis vier klickbaren Kennzahlen und vollständiger Detailansicht, Live-Aktivitätsfeed, Zählanimationen nur bei echten Änderungen. Aufklappzustand, Scrollposition und Auswahl bleiben bei der 1-s-Aktualisierung erhalten (Knoten werden gepatcht, nicht neu gebaut).
 - [x] AL-Payload minimal erweitert (`BCSF Dashboard Data`): `startedIso`, `finishedIso`, `failedBatches`, `failedNodes`, `reviewBatches`, `currentNode` und die letzten 12 Zustandswechsel aus der vorhandenen Tabelle *Run Event* (`events`). Keine neue Tabelle/Seite/Protokollarchitektur, keine Generator- oder Buchungsänderung.
@@ -1031,7 +1036,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 
 <a name="sf-058"></a>
 ### SF-058 — Dashboard-Feinschliff: drei Ansichten und Detail-Overlay
-**Status:** Zur Prüfung · **Priorität:** P2 · **Abhängigkeiten:** SF-057 · Nutzerauftrag 24.11.2026
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P2 · **Abhängigkeiten:** SF-057 · Nutzerauftrag 24.11.2026
 
 - [x] Drei Tabs mit Icons im bestehenden Control-Add-in: **Generierung** (kompakter Kopf, Live-Zeile, Modulkarten, Laufauswahl, Aktionen), **Mandantendaten** (Datenumfang-/Lauffilter, dieselben Modulkarten mit Bestandszahlen, Entitäten ohne Generator im Overlay gekennzeichnet) und **Läufe** (Liste mit Branche, Modus, Kontenplan, Start, Laufzeit, Status, Fehler/Warnungen; Klick wählt den Lauf und öffnet die Generierungsansicht, Summenkacheln und Diagnose unverändert). Tab, Filter, Suche, Lauf und Overlay bleiben beim Wechsel erhalten.
 - [x] Kopf um ca. 60 % niedriger (Zeilen: Titel/Status/Branche, Statuspillen `3/4 abgeschlossen`, aktueller Schritt + letzte Aktivität). Warnungen/Fehler als anklickbare Pillen; lange Texte (Buchungsübersprünge, Stammdatenpool, Qualität) im Overlay *Alle Details*.
@@ -1044,7 +1049,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 **Abnahme:** [ ] Menschliche Abnahme offen.
 
 ### SF-059 — Branchenpaket E-Commerce/Einzelhandel (`ECOMMERCE`)
-**Status:** Offen · **Priorität:** P2 · **Abhängigkeiten:** SF-032 (Teilticket), SF-045, SF-042 · Nutzerauftrag 28.11.2026
+**Status:** Erledigt (umgesetzt, Nutzerabnahme 11.12.2026) · **Priorität:** P2 · **Abhängigkeiten:** SF-032 (Teilticket), SF-045, SF-042 · Nutzerauftrag 28.11.2026
 
 **Ausgangslage:** Ausführbar ist nur das Großhandelspaket `TRADE` (Version 4–6). `ECOMMERCE` existiert als Planungsname (u. a. `BCSFItemCatalog` Version 3, Tätigkeitstexte in `BCSFPartnerCatalog`), aber ohne eigenes Branchenpaket; die Branche ist im Assistenten gesperrt. Die Großhandels-Artikel stammen aus einem fest codierten Sanitär-/Armaturenkatalog (`BuildWholesaleValues`, 6.912 Kombinationen).
 
@@ -1098,7 +1103,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 **Abnahme:** [ ] Menschliche Abnahme offen.
 
 ### SF-060 — Kontenplan: Buchungsgruppen, verknüpfte Sachkonten, MwSt.- und Buchungsmatrix
-**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-017 (Finanzbasis) · Nutzerauftrag 29.11.2026
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1 · **Abhängigkeiten:** SF-017 (Finanzbasis) · Nutzerauftrag 29.11.2026
 
 **Ausgangslage:** Die Pakete 1.0.0–3.0.0 legten nur eine Buchungsgruppe (`INLAND03/04`), zwölf Konten (nur Erlös- und Wareneinkaufskonto mit Buchungsverknüpfung), eine MwSt.-Zeile (19 %) und eine Zeile der Buchungsmatrix an. Einkaufsrechnungen mit Sachkonten (Aufwand, Miete, 7 %-Ware) scheiterten, weil die Konten keine Gen./MwSt.-Produktbuchungsgruppe trugen und Matrixzeilen fehlten.
 
@@ -1114,7 +1119,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 **Abnahme:** [ ] Menschliche Abnahme offen; nicht kompiliert.
 
 ### SF-061 — Vollständige DATEV-Kontenrahmen SKR03/SKR04 (Ausgabe 2026)
-**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-060 · Nutzerauftrag 02.12.2026 (nur privater, nicht kommerzieller Testeinsatz)
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1 · **Abhängigkeiten:** SF-060 · Nutzerauftrag 02.12.2026 (nur privater, nicht kommerzieller Testeinsatz)
 
 **Ausgangslage/Ziel:** SKR03/SKR04 legten nur rund 20 Paketkonten an. Beide Kontenrahmen sollen nach den offiziellen DATEV-PDFs (Art.-Nr. 11174/11175, Stand 2026-01-01) vollständig und buchungsfähig vorliegen, ohne bestehende Abläufe zu ändern.
 **Umsetzung:** Versionierte Ressourcendateien `Resources/Charts/SKR03.csv` (1.268 Konten) und `SKR04.csv` (1.337 Konten); neue Codeunit `BCSF Chart Data Mgt` (90409) legt nur **fehlende** Konten an (idempotent, nie Änderung vorhandener Konten), Einhängepunkt nach Gruppen/Matrizen des Pakets 4.0.0 und beim Start eines Industrielaufs für bereits initialisierte Firmen. Direktbuchung nur für zulässige operative Konten, Sammel-/Steuer-/Bestands-/Anlagen-/Vortrags- und Sonderfallkonten gesperrt; Buchungsverknüpfung (Einkauf/Verkauf, 19/7/0 %) für direkt bebuchbare Aufwands- und Ertragskonten. Paketgröße ohne Einfluss. Details, Quellen, Zahlen, Grenzen: [DATEV_CHART.md](docs/DATEV_CHART.md).
@@ -1127,7 +1132,7 @@ Wiederholte allgemeine Vorgehensblöcke sowie doppelte Sicherheits-/Abnahmesätz
 **Abnahme:** [ ] Menschliche Abnahme offen; **nicht kompiliert, nicht ausgeführt**. Die Daten dürfen nicht öffentlich weitergegeben werden (DATEV-Nachdruckvermerk).
 
 ### SF-062 — SCF-FIN: Vollständige Buchungsgruppen- und MwSt.-Einrichtung für SKR03 und SKR04
-**Status:** Zur Prüfung · **Priorität:** P1 · **Abhängigkeiten:** SF-060, SF-061 · Nutzerauftrag 06.12.2026
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1 · **Abhängigkeiten:** SF-060, SF-061 · Nutzerauftrag 06.12.2026
 
 **Ausgangslage/Ziel:** Konten aus den CSV-Kontenrahmen hatten nur grobe Gruppen (`DIENST`/`ERM`/`NULL`), es fehlten Produktgruppen für Kostenarten, MwSt.-Zeilen für steuerfrei/nicht steuerbar/Reverse Charge/IG-Erwerb, Buchungsmatrixzeilen und Skonto-/Rundungskonten; Lesewerk warnte bei vorgeschlagenen Konten.
 **Umsetzung:** Zentrale Datei `Resources/Charts/PostingSetup.csv`, Codeunit `BCSF Posting Setup Mgt` (90410), Einhängepunkte in `Inspect` und `SyncChartAccounts` (nachträgliche Ergänzung bestehender 4.0.0-Mandanten). Nur Ergänzung, keine Überschreibung, paketgrößenunabhängig. Details, Grenzen und Zu-prüfen-Punkte: [POSTING_SETUP.md](docs/POSTING_SETUP.md).
@@ -1323,4 +1328,59 @@ Ursachen, Korrekturen, Reihenfolge, Grenzen: [POSTING_SETUP.md](docs/POSTING_SET
 
 - [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen bestanden ([TESTS.md](docs/TESTS.md#sf-069--prüfstand)).
 - [ ] Native Prüfung MT-180..MT-188 in der Sandbox (SKR03 und SKR04) einschließlich Regression.
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+
+### SF-069A — Gemischte Verkaufsbelege für Bau und Service (`CONSTRUCTION` / `SERVICE` Version 5)
+
+**Status:** Erledigt (Nutzerabnahme 11.12.2026, Lauf funktioniert) · **Priorität:** P1
+**Abhängigkeiten:** SF-066–SF-069 (abgenommen) · **Betroffene Module:** Inventory, ProcessEngine, Sales, IndustryProfiles, Core (Berechtigung), Übersetzungen
+
+**Ausgangslage:** Bau und Service verkauften ausschließlich Lagerartikel; Beratung ausschließlich Dienstleistungsartikel (ungebucht). Ein Beleg mit Material und Leistung (Montage, Anfahrt, Wartungspauschale) fehlte.
+
+**Ziel:** Jeder Verkaufsbeleg von Bau und Service enthält zusätzlich zu den Lagerpositionen genau eine Dienstleistungsposition, auch in der gebuchten Stufe, ohne Änderung bestehender Läufe (Version 4).
+
+**Umfang:** Neues Paketprofil Version 5 (Assistent und Startvorlagen); vier Dienstleistungsartikel je Paket hinter dem Lagersortiment (Artikelzahl 28/76/148, davon 24/72/144 Lagerartikel); letzte Belegposition = Dienstleistung (gerade Menge 2/4/6); Einkauf, Lagerprüfung, Projektmaterial und Vorabprüfung bleiben auf dem Lagerbereich; Startvorlage „gemischte Belege, gebucht“ nur für Installationen mit Startvorlagen der Version 4. Vertrag: [MIXED_DOCUMENTS.md](docs/MIXED_DOCUMENTS.md).
+
+**Querschnitt:** Dashboard (keine Änderung nötig, Artikel- und Belegzahlen zählen die Dienstleistungen mit), Workflow (Assistent liefert automatisch Version 5), Stammdaten (neue Dienstleistungsartikel unter der Wurzelkategorie), Einrichtung (keine neue), Übersetzungen (1712 Einheiten).
+
+**Grenzen:** Kein gemischter Beleg in Transaktionsläufen auf vorhandenen Stammdaten oder aus einem Quelllauf; Beratung bleibt rein ungebucht; keine Retouren/Gutschriften für Dienstleistungspositionen; Version 4 bleibt gültig und lauffähig.
+
+- [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen und Schlüsselsimulation bestanden ([TESTS.md](docs/TESTS.md#sf-069a--prüfstand)).
+- [ ] Native Prüfung MT-190..MT-197 in der Sandbox (SKR03 und SKR04) einschließlich Regression.
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+
+### SF-070 — Branchenpaket Fertigung (`MANUFACTURING` Version 4)
+
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
+**Abhängigkeiten:** SF-029, SF-045, SF-064–SF-069A · **Betroffene Module:** IndustryProfiles, Inventory, DataGeneration, ProcessEngine, Manufacturing, Sales, Core (Assistent, Berechtigung), Monitoring, Übersetzungen
+
+**Ausgangslage:** Ausführbar waren Großhandel, Drogerie, Beratung, Bau, Service und Distribution. Fertigung existierte nur als optionales Folgeprozess-Modul (SF-029, 12 % der gebuchten Einkäufe) und als ältere Planungsvorlage (Versionen 1–3).
+
+**Ziel:** Fertigung als siebte Branche im gemeinsamen Ablauf, ohne eigenen Assistenten, neue Seiten, Tabellen oder Dependencies; Fertigungsstücklisten und -aufträge über den vorhandenen Produktionsprozess.
+
+**Umfang:** Eigener Katalog (144 Rohstoffe und Zukaufteile), Industriekunden, Material- und Komponentenlieferanten (Anzahl teilt Artikelzahl), Einkauf/Verkauf nach dem Großhandel-6-Pfad mit Wareneingang vor gebuchtem Verkauf, Fertigung als Pflichtmodul mit 35 % Fertigungsanteil, vier Stufen einschließlich Zahlungen, vier Startvorlagen, Übersetzungen DE/EN. Vertrag: [MANUFACTURING_PACKAGE.md](docs/MANUFACTURING_PACKAGE.md).
+
+**Querschnitt:** Dashboard (Branchenbezeichnung, vorhandene Modul- und Fertigungsdrilldowns), Workflow (siebte Branche, Pflichtmodul, Zusammenfassung), Stammdaten (Katalog, Partner), Einrichtung (vorhandene optionale Fertigungsnummernserien und Quellcodes; keine neue), Übersetzungen (1721 Einheiten).
+
+**Grenzen:** Premium-Lizenz für Fertigungsobjekte nötig; Fertigerzeugnisse synthetisch und nicht verkauft; kein Arbeitsplan, keine Kapazität; Fertigung nur in Stufe 4.
+
+- [x] Implementiert; App lokal kompiliert (0 Fehler), XLIFF synchronisiert, Skriptprüfungen und Schlüsselsimulation bestanden ([TESTS.md](docs/TESTS.md#sf-070--prüfstand)).
+- [ ] Native Prüfung MT-200..MT-208 in der Sandbox (SKR03 und SKR04, Premium) einschließlich Regression.
+- [ ] Menschliche Abnahme; erst danach Erledigt.
+
+### SF-071 — Dashboard: Module der Branchenpakete sichtbar
+
+**Status:** Erledigt (Nutzerabnahme 11.12.2026) · **Priorität:** P1
+**Abhängigkeiten:** SF-029, SF-069, SF-070 · **Betroffene Module:** Monitoring (Dashboard-Daten, Dashboard-Client)
+
+**Ausgangslage:** Die Ergebniskacheln des Laufs entstanden nur aus Metriken mit mindestens einem Datensatz. Ein gewähltes Modul ohne Datensätze (z. B. Fertigung oder Lagerverwaltung vor der Folgeprozess-Stufe) hatte keine Kachel; der Unterschied der Pakete war im Dashboard nicht sichtbar.
+
+**Ziel:** Jedes im Szenario des Laufs aktivierte Modul (Pflicht oder optional) erscheint als Kachel mit allen Entitäten, die es erzeugen kann (Anzahl, Drilldown in die Standardseite), auch mit 0 Datensätzen.
+
+**Umfang:** `BuildRunResults` zeigt für aktivierte Module alle Katalogmetriken mit Herkunftsbezug auch mit Anzahl 0; ein Modul ohne Datensätze steht auf „Wartet“ statt „Erledigt“. Keine neue Seite, Tabelle oder Übersetzung.
+
+**Grenzen:** Nur Metriken mit Herkunftsbezug zum Lauf (ohne Herkunft bleiben ausgeblendet, z. B. Lagerposten, Montageaufträge in der Fertigungskachel). Bestehende Läufe zeigen die neuen Kacheln, sobald das Szenario das Modul noch enthält.
+
+- [x] Implementiert; App lokal kompiliert (0 Fehler), `check_dashboard.mjs` und Übersetzungsprüfung bestanden. `check_dashboard_stock.mjs` bricht in der Skriptumgebung mit `document.addEventListener is not a function` ab (nicht gegen den Stand vor SF-071 verglichen).
+- [ ] Native Prüfung MT-210..MT-212.
 - [ ] Menschliche Abnahme; erst danach Erledigt.

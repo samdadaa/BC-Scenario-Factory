@@ -40,3 +40,7 @@ Mittel und Groß hatten 20 bzw. 50 Lieferanten bei 72 bzw. 144 Artikeln; die Art
 ## Korrektur nach erstem Sandbox-Lauf
 
 - Fehler „Artikel: Im Generatorvertrag fehlt das Feld itemType“: `BCSF Item Catalog.IsService` prüfte `Contains('itemType') and GetText(...)` in einem Ausdruck. AL kürzt `and` nicht zuverlässig ab, daher wurde `GetText` auch für Lagerartikel ohne Feld ausgewertet. Jetzt getrennte Prüfung mit frühem `exit(false)`. Betraf alle Nicht-Dienstleistungspakete mit SF-066-Stand (Bau, Großhandel, Drogerie). Native Prüfung offen.
+
+## Nachtrag SF-069A (Version 5)
+
+Ab Paketversion 5 enthalten Verkaufsbelege zusätzlich eine Dienstleistungsposition (Montage, Anlieferung, Aufmaß, Entsorgung); Artikelzahl 28/76/148. Details: [MIXED_DOCUMENTS.md](MIXED_DOCUMENTS.md). Version 4 bleibt unverändert.

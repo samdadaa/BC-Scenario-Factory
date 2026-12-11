@@ -90,7 +90,8 @@ codeunit 90430 "BCSF Sales Documents"
             RequiredStock += StockQuantities[CheckIndex];
         StockItems[LineIndex] := Item."No.";
         StockQuantities[LineIndex] := Quantity;
-        if not Setup.HasStock(Context, Item, RequiredStock, Date) then
+        // Service positions of mixed documents have no stock.
+        if (Item.Type = Item.Type::Inventory) and not Setup.HasStock(Context, Item, RequiredStock, Date) then
           SkipReason := 'STOCK';
       end;
     if SkipReason <> '' then
@@ -131,7 +132,7 @@ codeunit 90430 "BCSF Sales Documents"
       if Mode = 2 then
         PostingQuantity := Quantity / 2;
       Setup.CheckItem(Item);
-      if Mode > 0 then
+      if (Mode > 0) and (Item.Type = Item.Type::Inventory) then
         Setup.CheckStock(Context, Item, PostingQuantity, Date);
       Line.Init();
       Line.SetHideValidationDialog(true);

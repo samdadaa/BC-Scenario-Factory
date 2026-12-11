@@ -41,8 +41,8 @@ page 90101 "BCSF Factory Setup Card"
         field(Industry; IndustryChoice)
         {
           Caption = 'Industry';
-          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction,Service,Distribution';
-          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance and distribution and logistics are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.';
+          OptionCaption = 'Wholesale,Drugstore,Consulting,Construction,Service,Distribution,Manufacturing';
+          ToolTip = 'Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance, distribution and logistics and manufacturing are executable. Each package generates its own assortment, partners and process mix.';
           trigger OnValidate()
           begin
             ApplyIndustry();
@@ -448,6 +448,8 @@ page 90101 "BCSF Factory Setup Card"
       exit('SERVICE');
     if IndustryChoice = IndustryChoice::Distribution then
       exit('DISTRIBUTION');
+    if IndustryChoice = IndustryChoice::Manufacturing then
+      exit('MANUFACTURING');
     exit('');
   end;
 
@@ -464,6 +466,8 @@ page 90101 "BCSF Factory Setup Card"
         IndustryName := ServiceLbl;
       IndustryChoice::Distribution:
         IndustryName := DistributionLbl;
+      IndustryChoice::Manufacturing:
+        IndustryName := ManufacturingLbl;
       else
         IndustryName := WholesaleLbl;
     end;
@@ -497,6 +501,8 @@ page 90101 "BCSF Factory Setup Card"
       ModulesHint := ServiceModulesHintLbl;
     if IndustryChoice = IndustryChoice::Distribution then
       ModulesHint := DistributionModulesHintLbl;
+    if IndustryChoice = IndustryChoice::Manufacturing then
+      ModulesHint := ManufacturingModulesHintLbl;
     CurrPage.CompanyModules.Page.ShowOptionalOnly(GenerationKind = GenerationKind::Transactions);
   end;
 
@@ -639,7 +645,7 @@ page 90101 "BCSF Factory Setup Card"
     ProcessChoice: Option Master,Documents,Posted,Payments;
     PostingApproved: Boolean;
     IndustryName: Text;
-    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction,Service,Distribution;
+    IndustryChoice: Option Wholesale,Drugstore,Consulting,Construction,Service,Distribution,Manufacturing;
     ReviewText: Text;
     ExistingFoundationLbl: Label ' Existing financial accounts and mappings are retained. Missing required technical setup is added before generation; financial roles without a usable mapping remain blocked.';
     NewDatasetLbl: Label 'A new run creates the displayed synthetic records in this company. ';
@@ -654,6 +660,8 @@ page 90101 "BCSF Factory Setup Card"
     ConstructionLbl: Label 'Construction';
     ServiceLbl: Label 'Service and maintenance';
     DistributionLbl: Label 'Distribution and logistics';
+    ManufacturingLbl: Label 'Manufacturing';
+    ManufacturingModulesHintLbl: Label 'Manufacturing requires Sales, Purchasing, Inventory (raw materials and bought-in parts), Manufacturing (Business Central Premium) and the shared Finance foundation. Production BOMs, production orders and posted output arise in the follow-up stage of the company package. Select further optional modules.';
     DistributionModulesHintLbl: Label 'Distribution requires Sales, Purchasing, Inventory (logistics supplies), Warehouse (locations and transfers) and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ServiceModulesHintLbl: Label 'Service and maintenance requires Sales, Purchasing, Inventory (spare parts), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';
     ConstructionModulesHintLbl: Label 'Construction requires Sales, Purchasing, Inventory (building materials), Projects and the shared Finance foundation. Select further optional modules; they generate data in the follow-up stage of the company package.';

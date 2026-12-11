@@ -5,6 +5,7 @@ using BCScenarioFactory.Core;
 using BCScenarioFactory.DataGeneration;
 using BCScenarioFactory.Inventory;
 using BCScenarioFactory.Lifecycle;
+using BCScenarioFactory.ProcessEngine;
 using BCScenarioFactory.ScenarioManagement;
 using Microsoft.Finance.GeneralLedger.Account;
 using Microsoft.Finance.GeneralLedger.Setup;
@@ -64,8 +65,14 @@ codeunit 90490 "BCSF Production Processor"
   procedure PlanKind(Context: JsonObject; NodeCode: Code[30]; LogicalKey: Integer): Integer
   var
     Seed: Codeunit "BCSF Seed Engine";
+    Coordinator: Codeunit "BCSF Process Coordinator";
+    Share: Integer;
   begin
-    if Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'PRODUCTION-PLAN', 1, 100) > 12 then
+    // The manufacturing package produces for about a third of its posted purchase invoices; other runs keep 12 %.
+    Share := 12;
+    if Coordinator.IsManufacturing(Context) then
+      Share := 35;
+    if Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'PRODUCTION-PLAN', 1, 100) > Share then
       exit(0);
     exit(Seed.SampleInteger(Context, NodeCode, Format(LogicalKey, 0, 9), 'PRODUCTION-MODE', 1, 2));
   end;

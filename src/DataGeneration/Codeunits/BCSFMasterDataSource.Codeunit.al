@@ -832,7 +832,8 @@ codeunit 90259 "BCSF Master Data Source"
       not ((ProfileCode = 'ECOMMERCE') and (ProfileVersion = '1')) and
       not ((ProfileCode = 'CONSTRUCTION') and (ProfileVersion = '4')) and
       not ((ProfileCode = 'SERVICE') and (ProfileVersion = '4')) and
-      not ((ProfileCode = 'DISTRIBUTION') and (ProfileVersion = '4')) then
+      not ((ProfileCode = 'DISTRIBUTION') and (ProfileVersion = '4')) and
+      not ((ProfileCode = 'MANUFACTURING') and (ProfileVersion = '4')) then
       Error(SourceErr);
     Manager.ReadSnapshot(SourceId, Context);
     Contract.CheckContext(Context);

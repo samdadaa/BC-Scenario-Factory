@@ -7642,8 +7642,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control IndustryStep - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance and distribution and logistics are executable; other industries are not yet available. Each package generates its own assortment, partners and process mix.</source>
-          <target state="translated">Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel), Beratung, Bau, Service und Wartung sowie Distribution und Logistik sind ausführbar; weitere Branchen sind noch nicht verfügbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.</target>
+          <source>Select an implemented company package. Wholesale, drugstore retail, consulting, construction, service and maintenance, distribution and logistics and manufacturing are executable. Each package generates its own assortment, partners and process mix.</source>
+          <target state="translated">Wählen Sie ein umgesetztes Unternehmenspaket. Großhandel, Drogerie (Einzelhandel), Beratung, Bau, Service und Wartung, Distribution und Logistik sowie Fertigung sind ausführbar. Jedes Paket erzeugt ein eigenes Sortiment, eigene Partner und einen eigenen Prozessmix.</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property ToolTip</note>
         </trans-unit>
@@ -9562,8 +9562,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType PostingMixDrugstoreLbl</note>
         </trans-unit>
         <trans-unit id="Page 1896398021 - Control 3331965390 - Property 62802879" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wholesale,Drugstore,Consulting,Construction,Service,Distribution</source>
-          <target state="translated">Großhandel,Drogerie,Beratung,Bau,Service,Distribution</target>
+          <source>Wholesale,Drugstore,Consulting,Construction,Service,Distribution,Manufacturing</source>
+          <target state="translated">Großhandel,Drogerie,Beratung,Bau,Service,Distribution,Fertigung</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - Control Industry - Property OptionCaption</note>
         </trans-unit>
@@ -10262,6 +10262,72 @@
           <target state="translated">Distribution und Logistik</target>
           <note from="Developer" annotates="general" priority="2" />
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType DistributionLbl</note>
+        </trans-unit>
+      <trans-unit id="Codeunit 3043848220 - NamedType 345077382" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Construction test: mixed documents with material and services, posted (small)</source>
+          <target state="translated">Bau-Test: gemischte Belege mit Material und Leistungen, gebucht (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ConstructionMixedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 4148490340" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service test: mixed documents with spare parts and services, posted (small)</source>
+          <target state="translated">Service-Test: gemischte Belege mit Ersatzteilen und Leistungen, gebucht (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ServicePackageMixedLbl</note>
+        </trans-unit>
+      <trans-unit id="Page 1896398021 - NamedType 1221404638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing</source>
+          <target state="translated">Fertigung</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ManufacturingLbl</note>
+        </trans-unit>
+        <trans-unit id="Page 1896398021 - NamedType 1128935228" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing requires Sales, Purchasing, Inventory (raw materials and bought-in parts), Manufacturing (Business Central Premium) and the shared Finance foundation. Production BOMs, production orders and posted output arise in the follow-up stage of the company package. Select further optional modules.</source>
+          <target state="translated">Fertigung benötigt Verkauf, Einkauf, Lager (Rohstoffe und Zukaufteile), Fertigung (Business Central Premium) und die gemeinsame Finanzbasis. Fertigungsstücklisten, Fertigungsaufträge und gebuchter Output entstehen in der Folgeprozess-Stufe des Unternehmenspakets. Wählen Sie weitere optionale Module.</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Page BCSF Factory Setup Card - NamedType ManufacturingModulesHintLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 4116153024" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing test: payments, application and production orders (small)</source>
+          <target state="translated">Fertigung-Test: Zahlungen, Ausgleich und Fertigungsaufträge (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ManufacturingPackageFollowUpLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 484944608" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing test: master data (small)</source>
+          <target state="translated">Fertigung-Test: Stammdaten (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ManufacturingPackageMasterLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 1641520603" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing test: posted documents with material build-up (small)</source>
+          <target state="translated">Fertigung-Test: gebuchte Belege mit Materialaufbau (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ManufacturingPackagePostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3043848220 - NamedType 2104537374" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing test: unposted documents (small)</source>
+          <target state="translated">Fertigung-Test: ungebuchte Belege (klein)</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Starter Catalog - NamedType ManufacturingPackageUnpostedLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3298024591 - NamedType 1221404638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing company</source>
+          <target state="translated">Fertigungsunternehmen</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Wholesale Profile - NamedType ManufacturingLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2926718465 - NamedType 2650056099" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The manufacturing materials catalog contains %1 distinct stock items; item number %2 exceeds it. Select a smaller package size.</source>
+          <target state="translated">Der Fertigungsmaterial-Katalog enthält %1 eindeutige Lagerartikel; Artikelnummer %2 liegt darüber. Wählen Sie eine kleinere Paketgröße.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = capacity, %2 = requested item number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Manufacturing Catalog - NamedType CapacityErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3898954772 - NamedType 1221404638" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing</source>
+          <target state="translated">Fertigung</target>
+          <note from="Developer" annotates="general" priority="2" />
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BCSF Dashboard Data - NamedType ManufacturingLbl</note>
         </trans-unit>
       </group>
     </body>

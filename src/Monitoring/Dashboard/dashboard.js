@@ -543,7 +543,9 @@
       const target = steps.reduce((sum, step) => sum + (step.target || 0), 0);
       const confirmed = steps.reduce((sum, step) => sum + Math.min(step.confirmed || 0, step.target || 0), 0);
       const current = Boolean(run.currentNode) && steps.some(step => step.node === run.currentNode);
-      const state = moduleState(steps, entries, allStepsDone, finished, runActive, failedNodes, current);
+      let state = moduleState(steps, entries, allStepsDone, finished, runActive, failedNodes, current);
+      // A selected module without any record yet (e.g. production before the follow-up stage) is waiting, not done.
+      if (!steps.length && state === "done" && definition.id !== "finance" && !entries.some(entry => entry.count > 0)) state = "waiting";
       let percent = null;
       if (steps.length && target > 0) percent = Math.round(100 * confirmed / target);
       else if (state === "done") percent = 100;

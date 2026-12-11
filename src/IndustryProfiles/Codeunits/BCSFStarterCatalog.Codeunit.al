@@ -86,6 +86,7 @@ codeunit 90155 "BCSF Starter Catalog"
         SeedConstructionReference();
         SeedServiceReference();
         SeedDistributionReference();
+        SeedManufacturingReference();
     end;
 
     // Construction package (CONSTRUCTION 4): building materials, contractor partners, stock-building purchases and construction projects.
@@ -125,6 +126,34 @@ codeunit 90155 "BCSF Starter Catalog"
                 Scenario.Modify(true);
             end;
         end;
+        SeedMixedVariant('CONSTRUCTION', 'B55C4800-AB51-4048-9C00-00000000000', ConstructionMixedLbl);
+    end;
+
+    // Mixed-document starter (SF-069A) for installations whose starters are still stock-only version 4. Fresh installations
+    // already get version 5 in every starter. Never replaces a custom, archived or intentionally removed template.
+    local procedure SeedMixedVariant(IndustryCode: Code[20]; IdPrefix: Text; Description: Text[100])
+    var
+        Reference: Record "BCSF Scenario";
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        ReferenceId: Guid;
+        Id: Guid;
+    begin
+        Evaluate(ReferenceId, '{' + IdPrefix + '3}');
+        if not Reference.Get(ReferenceId) then
+            exit;
+        if Reference."Profile Version" <> '4' then
+            exit;
+        Evaluate(Id, '{' + IdPrefix + '6}');
+        if Scenario.Get(Id) or Removed.Get(Id) then
+            exit;
+        Profile.UseIndustry(IndustryCode);
+        Profile.CreateTemplateForId(Id, 0, "BCSF Process Mode"::PostedMovements, CalcDate('<-1Y>', Today()), Today() - 1, '');
+        Scenario.Get(Id);
+        Scenario.Description := Description;
+        // Loading a test template never grants posting or payment approval.
+        Scenario.Modify(true);
     end;
 
     // Service package (SERVICE 4): spare parts, maintenance customers, stock-building purchases and service-call projects.
@@ -164,6 +193,7 @@ codeunit 90155 "BCSF Starter Catalog"
                 Scenario.Modify(true);
             end;
         end;
+        SeedMixedVariant('SERVICE', 'B55C4900-AB51-4049-9C00-00000000000', ServicePackageMixedLbl);
     end;
 
     // Distribution package (DISTRIBUTION 4): logistics supplies, trade customers, stock-building purchases and transfers between locations.
@@ -194,6 +224,42 @@ codeunit 90155 "BCSF Starter Catalog"
                     2: Scenario.Description := DistributionPackageUnpostedLbl;
                     3: Scenario.Description := DistributionPackagePostedLbl;
                     4: Scenario.Description := DistributionPackageFollowUpLbl;
+                end;
+                // Loading a test template never grants posting or payment approval.
+                Scenario.Modify(true);
+            end;
+        end;
+    end;
+
+    // Manufacturing package (MANUFACTURING 4): raw materials and bought-in parts, industrial customers, stock-building purchases and
+    // production orders in the follow-up stage (Business Central Premium).
+    local procedure SeedManufacturingReference()
+    var
+        Scenario: Record "BCSF Scenario";
+        Removed: Record "BCSF Removed Template";
+        Profile: Codeunit "BCSF Wholesale Profile";
+        Id: Guid;
+        VariantNo: Integer;
+        Mode: Enum "BCSF Process Mode";
+    begin
+        Profile.UseIndustry('MANUFACTURING');
+        for VariantNo := 1 to 4 do begin
+            Evaluate(Id, '{B55C5100-AB51-4051-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+            // Never replace a custom, archived or intentionally removed template.
+            if not Scenario.Get(Id) and not Removed.Get(Id) then begin
+                case VariantNo of
+                    1: Mode := Mode::SetupAndMasterData;
+                    2: Mode := Mode::UnpostedDocuments;
+                    3: Mode := Mode::PostedMovements;
+                    4: Mode := Mode::FollowUpProcesses;
+                end;
+                Profile.CreateTemplateForId(Id, 0, Mode, CalcDate('<-1Y>', Today()), Today() - 1, '');
+                Scenario.Get(Id);
+                case VariantNo of
+                    1: Scenario.Description := ManufacturingPackageMasterLbl;
+                    2: Scenario.Description := ManufacturingPackageUnpostedLbl;
+                    3: Scenario.Description := ManufacturingPackagePostedLbl;
+                    4: Scenario.Description := ManufacturingPackageFollowUpLbl;
                 end;
                 // Loading a test template never grants posting or payment approval.
                 Scenario.Modify(true);
@@ -889,8 +955,8 @@ codeunit 90155 "BCSF Starter Catalog"
                 end;
             end;
         // Construction starters keep a custom or renamed description; only an untouched default is shown translated.
-        if (Scenario."Profile Code" = 'CONSTRUCTION') and (Scenario."Profile Version" = '4') then
-            for VariantNo := 1 to 5 do begin
+        if (Scenario."Profile Code" = 'CONSTRUCTION') and (Scenario."Profile Version" in ['4', '5']) then
+            for VariantNo := 1 to 6 do begin
                 Evaluate(Id, '{B55C4800-AB51-4048-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
                 if Scenario."Scenario Id" = Id then begin
                     case VariantNo of
@@ -919,6 +985,11 @@ codeunit 90155 "BCSF Starter Catalog"
                                 Name := ConstructionProjectsLbl;
                                 Known := 'Construction: company projects only (existing master data)|Bau: nur Unternehmensprojekte (vorhandene Stammdaten)';
                             end;
+                        6:
+                            begin
+                                Name := ConstructionMixedLbl;
+                                Known := 'Construction test: mixed documents with material and services, posted (small)|Bau-Test: gemischte Belege mit Material und Leistungen, gebucht (klein)';
+                            end;
                     end;
                     // A renamed starter keeps its own description.
                     if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
@@ -927,8 +998,8 @@ codeunit 90155 "BCSF Starter Catalog"
                 end;
             end;
         // Service starters keep a custom or renamed description; only an untouched default is shown translated.
-        if (Scenario."Profile Code" = 'SERVICE') and (Scenario."Profile Version" = '4') then
-            for VariantNo := 1 to 5 do begin
+        if (Scenario."Profile Code" = 'SERVICE') and (Scenario."Profile Version" in ['4', '5']) then
+            for VariantNo := 1 to 6 do begin
                 Evaluate(Id, '{B55C4900-AB51-4049-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
                 if Scenario."Scenario Id" = Id then begin
                     case VariantNo of
@@ -956,6 +1027,44 @@ codeunit 90155 "BCSF Starter Catalog"
                             begin
                                 Name := ServicePackageProjectsLbl;
                                 Known := 'Service: company projects only (existing master data)|Service: nur Unternehmensprojekte (vorhandene Stammdaten)';
+                            end;
+                        6:
+                            begin
+                                Name := ServicePackageMixedLbl;
+                                Known := 'Service test: mixed documents with spare parts and services, posted (small)|Service-Test: gemischte Belege mit Ersatzteilen und Leistungen, gebucht (klein)';
+                            end;
+                    end;
+                    // A renamed starter keeps its own description.
+                    if (Scenario.Description <> Name) and (StrPos('|' + Known + '|', '|' + Scenario.Description + '|') = 0) then
+                        Name := Scenario.Description;
+                    exit;
+                end;
+            end;
+        // Manufacturing starters keep a custom or renamed description; only an untouched default is shown translated.
+        if (Scenario."Profile Code" = 'MANUFACTURING') and (Scenario."Profile Version" = '4') then
+            for VariantNo := 1 to 4 do begin
+                Evaluate(Id, '{B55C5100-AB51-4051-9C00-00000000000' + Format(VariantNo, 0, 9) + '}');
+                if Scenario."Scenario Id" = Id then begin
+                    case VariantNo of
+                        1:
+                            begin
+                                Name := ManufacturingPackageMasterLbl;
+                                Known := 'Manufacturing test: master data (small)|Fertigung-Test: Stammdaten (klein)';
+                            end;
+                        2:
+                            begin
+                                Name := ManufacturingPackageUnpostedLbl;
+                                Known := 'Manufacturing test: unposted documents (small)|Fertigung-Test: ungebuchte Belege (klein)';
+                            end;
+                        3:
+                            begin
+                                Name := ManufacturingPackagePostedLbl;
+                                Known := 'Manufacturing test: posted documents with material build-up (small)|Fertigung-Test: gebuchte Belege mit Materialaufbau (klein)';
+                            end;
+                        4:
+                            begin
+                                Name := ManufacturingPackageFollowUpLbl;
+                                Known := 'Manufacturing test: payments, application and production orders (small)|Fertigung-Test: Zahlungen, Ausgleich und Fertigungsaufträge (klein)';
                             end;
                     end;
                     // A renamed starter keeps its own description.
@@ -1129,11 +1238,17 @@ codeunit 90155 "BCSF Starter Catalog"
         ConstructionPostedLbl: Label 'Construction test: posted documents with material build-up (small)';
         ConstructionFollowUpLbl: Label 'Construction test: payments and application (small)';
         ConstructionProjectsLbl: Label 'Construction: company projects only (existing master data)';
+        ConstructionMixedLbl: Label 'Construction test: mixed documents with material and services, posted (small)';
+        ServicePackageMixedLbl: Label 'Service test: mixed documents with spare parts and services, posted (small)';
         ServicePackageMasterLbl: Label 'Service test: master data (small)';
         ServicePackageUnpostedLbl: Label 'Service test: unposted documents and service-call plans (small)';
         ServicePackagePostedLbl: Label 'Service test: posted documents with spare-part build-up (small)';
         ServicePackageFollowUpLbl: Label 'Service test: payments and application (small)';
         ServicePackageProjectsLbl: Label 'Service: company projects only (existing master data)';
+        ManufacturingPackageMasterLbl: Label 'Manufacturing test: master data (small)';
+        ManufacturingPackageUnpostedLbl: Label 'Manufacturing test: unposted documents (small)';
+        ManufacturingPackagePostedLbl: Label 'Manufacturing test: posted documents with material build-up (small)';
+        ManufacturingPackageFollowUpLbl: Label 'Manufacturing test: payments, application and production orders (small)';
         DistributionPackageMasterLbl: Label 'Distribution test: master data (small)';
         DistributionPackageUnpostedLbl: Label 'Distribution test: unposted documents (small)';
         DistributionPackagePostedLbl: Label 'Distribution test: posted documents with stock build-up (small)';

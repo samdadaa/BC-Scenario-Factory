@@ -139,9 +139,10 @@ codeunit 90429 "BCSF Sales Setup"
       (Contract.GetText(Context, 'profileVersion') in ['5', '6'])) or
       ((Contract.GetText(Context, 'profileCode') = 'ECOMMERCE') and (Contract.GetText(Context, 'profileVersion') = '1')) or
       ((Contract.GetText(Context, 'profileCode') = 'CONSULTING') and (Contract.GetText(Context, 'profileVersion') = '4')) or
-      ((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') = '4')) or
-      ((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') = '4')) or
-      ((Contract.GetText(Context, 'profileCode') = 'DISTRIBUTION') and (Contract.GetText(Context, 'profileVersion') = '4'))) then begin
+      ((Contract.GetText(Context, 'profileCode') = 'CONSTRUCTION') and (Contract.GetText(Context, 'profileVersion') in ['4', '5'])) or
+      ((Contract.GetText(Context, 'profileCode') = 'SERVICE') and (Contract.GetText(Context, 'profileVersion') in ['4', '5'])) or
+      ((Contract.GetText(Context, 'profileCode') = 'DISTRIBUTION') and (Contract.GetText(Context, 'profileVersion') = '4')) or
+      ((Contract.GetText(Context, 'profileCode') = 'MANUFACTURING') and (Contract.GetText(Context, 'profileVersion') = '4'))) then begin
       // V6 includes every generated item; V5 snapshots retain their historical
       // candidate cap, which is part of the immutable selection contract.
       if (Contract.GetText(Context, 'profileVersion') = '5') and
@@ -524,6 +525,9 @@ codeunit 90429 "BCSF Sales Setup"
     Demand: Decimal;
     Quantity: Decimal;
   begin
+    // Service items of mixed documents have no stock to check.
+    if Item.Type <> Item.Type::Inventory then
+      exit;
     // Wholesale multi-position sales verify availability immediately before posting
     // each line. The old modulo-based forecast is invalid for this assortment.
     // Existing company data is not required to have stock for every item.

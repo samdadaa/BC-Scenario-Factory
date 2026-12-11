@@ -18,7 +18,7 @@ codeunit 90153 "BCSF Wholesale Profile"
   /// <summary>Selects the industry package for the following calls. Blank selects the original wholesale package.</summary>
   procedure UseIndustry(NewIndustryCode: Code[20])
   begin
-    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION', 'SERVICE', 'DISTRIBUTION']) then
+    if not (NewIndustryCode in ['', 'TRADE', 'ECOMMERCE', 'CONSULTING', 'CONSTRUCTION', 'SERVICE', 'DISTRIBUTION', 'MANUFACTURING']) then
       Error(IndustryErr);
     IndustryCode := NewIndustryCode;
   end;
@@ -41,7 +41,10 @@ codeunit 90153 "BCSF Wholesale Profile"
     if IndustryCodeOrDefault() = 'ECOMMERCE' then
       exit('1');
     // CONSULTING versions 1 to 3 are older technical planning templates; version 4 is the consulting package.
-    if IndustryCodeOrDefault() in ['CONSULTING', 'CONSTRUCTION', 'SERVICE', 'DISTRIBUTION'] then
+    // SERVICE and CONSTRUCTION version 5 add service items and mixed sales documents (SF-069A); version 4 stays stock only.
+    if IndustryCodeOrDefault() in ['CONSTRUCTION', 'SERVICE'] then
+      exit('5');
+    if IndustryCodeOrDefault() in ['CONSULTING', 'DISTRIBUTION', 'MANUFACTURING'] then
       exit('4');
     exit('6');
   end;
@@ -58,6 +61,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ServiceLbl);
     if IndustryCodeOrDefault() = 'DISTRIBUTION' then
       exit(DistributionLbl);
+    if IndustryCodeOrDefault() = 'MANUFACTURING' then
+      exit(ManufacturingLbl);
     exit(WholesaleLbl);
   end;
 
@@ -68,6 +73,9 @@ codeunit 90153 "BCSF Wholesale Profile"
     // The drugstore package always works with a warehouse location.
     // The distribution package works with several locations and transfers; the warehouse module is part of it.
     if (IndustryCodeOrDefault() in ['ECOMMERCE', 'DISTRIBUTION']) and (ModuleType = ModuleType::Warehouse) then
+      exit(true);
+    // The manufacturing package works with production orders and production BOMs (Business Central Premium objects).
+    if (IndustryCodeOrDefault() = 'MANUFACTURING') and (ModuleType = ModuleType::Manufacturing) then
       exit(true);
     // Projects are the core process of a consultancy: engagements, resources, hours and billing.
     // Construction sites are projects as well: material, purchasing and invoicing per site.
@@ -182,6 +190,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       exit(ServiceQuantity(Size, Entity));
     if IndustryCodeOrDefault() = 'DISTRIBUTION' then
       exit(DistributionQuantity(Size, Entity));
+    if IndustryCodeOrDefault() = 'MANUFACTURING' then
+      exit(ManufacturingQuantity(Size, Entity));
     case Entity of
       Entity::Customer: exit(20 * Factor);
       Entity::Vendor: exit(5 * Factor);
@@ -237,7 +247,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       Entity::Customer: exit(ChooseSize(Size, 15, 80, 400));
       // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
       Entity::Vendor: exit(ChooseSize(Size, 6, 24, 48));
-      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      // 24/72/144 stock items plus four service items for mixed documents (SF-069A).
+      Entity::Item: exit(ChooseSize(Size, 28, 76, 148));
       Entity::PurchaseOrder: exit(ChooseSize(Size, 12, 40, 80));
       Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
       Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
@@ -254,7 +265,8 @@ codeunit 90153 "BCSF Wholesale Profile"
       Entity::Customer: exit(ChooseSize(Size, 20, 100, 500));
       // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
       Entity::Vendor: exit(ChooseSize(Size, 4, 12, 24));
-      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      // 24/72/144 stock items plus four service items for mixed documents (SF-069A).
+      Entity::Item: exit(ChooseSize(Size, 28, 76, 148));
       Entity::PurchaseOrder: exit(ChooseSize(Size, 10, 36, 72));
       Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
       Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
@@ -265,6 +277,23 @@ codeunit 90153 "BCSF Wholesale Profile"
   end;
 
   // Distribution and logistics: B2B trade customers, supplier network, 144 logistics supplies, high order volume.
+  // Manufacturer: industrial customers, material and component suppliers, 144 raw materials and bought-in parts.
+  local procedure ManufacturingQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
+  begin
+    case Entity of
+      Entity::Customer: exit(ChooseSize(Size, 20, 100, 500));
+      // The vendor count must divide the item count: purchase positions follow each item's primary vendor.
+      Entity::Vendor: exit(ChooseSize(Size, 6, 24, 48));
+      Entity::Item: exit(ChooseSize(Size, 24, 72, 144));
+      Entity::PurchaseOrder: exit(ChooseSize(Size, 12, 40, 80));
+      Entity::SalesQuote: exit(ChooseSize(Size, 6, 30, 120));
+      Entity::SalesBlanketOrder: exit(ChooseSize(Size, 3, 8, 16));
+      Entity::SalesOrder: exit(ChooseSize(Size, 10, 50, 200));
+      Entity::SalesInvoice: exit(ChooseSize(Size, 5, 25, 100));
+    end;
+    Error(SizeErr);
+  end;
+
   local procedure DistributionQuantity(Size: Integer; Entity: Enum "BCSF Entity Type"): Integer
   begin
     case Entity of
@@ -567,6 +596,7 @@ codeunit 90153 "BCSF Wholesale Profile"
     ConstructionLbl: Label 'Construction company';
     ServiceLbl: Label 'Service and maintenance company';
     DistributionLbl: Label 'Distribution and logistics company';
+    ManufacturingLbl: Label 'Manufacturing company';
     ConsultingPaymentsErr: Label 'The consulting package posts project hours and project invoices but does not create payments or application. Select master data, unposted documents or posted documents.';
     SizeErr: Label 'Select Small, Medium or Large for the selected industry package.';
     PostingErr: Label 'Select master data, unposted documents, posted documents or approved payments and application for wholesale.';
